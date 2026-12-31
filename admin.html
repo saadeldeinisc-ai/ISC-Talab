@@ -3193,21 +3193,27 @@
       <button class="btn btn-amber" style="width:100%;padding:10px;" onclick="executeTrialResetFromDate()">🧪 تنفيذ تصفير بيانات التجربة من هذا التاريخ</button>
     </div>
 
-    <!-- القسم الثاني: التفريغ الكلي -->
+    <!-- القسم الثاني: التفريغ الانتقائي المرن -->
     <div class="section-box" style="background:#fef2f2;border-color:#fca5a5;margin-bottom:0;">
       <div class="section-hd">
-        <b style="color:#991b1b;">2) تفريغ كلي لقاعدة البيانات (حذف نهائي):</b>
+        <b style="color:#991b1b;">2) تفريغ انتقائي لقاعدة البيانات (أنت تتحكم بكل بند بحرية):</b>
+      </div>
+      <div style="font-size:11.5px;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:6px 9px;margin-bottom:9px;font-weight:800;">
+        🛡️ أمان إضافي: يأخذ السيرفر نسخة احتياطية تلقائية في Google Drive قبل تنفيذ أي تفريغ، ولن تُحذف الصيدليات إلا إذا حدّدت خيارها يدوياً.
       </div>
       <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;font-size:12.5px;">
-        <label><input type="checkbox" checked disabled> تفريغ جدول الصيدليات بالكامل</label>
-        <label><input type="checkbox" id="chkClearOrders" checked> تفريغ جدول الطلبيات والدفعات</label>
-        <label><input type="checkbox" id="chkClearRegs" checked> تفريغ جدول المناطق</label>
-        <label><input type="checkbox" id="chkClearBlocks"> تفريغ جدول الكتل الجغرافية</label>
-        <label><input type="checkbox" id="chkClearReps"> تفريغ جدول المندوبين أيضاً</label>
-        <label><input type="checkbox" id="chkClearEntities" checked> تفريغ جدول الوكالات والشركات</label>
-        <label><input type="checkbox" id="chkClearProducts" checked> تفريغ جدول الأصناف والحصص</label>
+        <label style="color:#991b1b;font-weight:800;cursor:pointer;"><input type="checkbox" id="chkClearPharms"> تفريغ جدول الصيدليات بالكامل (غير محدد افتراضياً لحماية الصيادلة)</label>
+        <label style="color:#0369a1;font-weight:800;cursor:pointer;"><input type="checkbox" id="chkResetVisitsOnly"> تصفير الزيارات والتفعيل والملاحظات وGPS فقط (مع إبقاء جميع الصيدليات)</label>
+        <label style="cursor:pointer;"><input type="checkbox" id="chkClearOrders"> تفريغ جدول الطلبيات والدفعات</label>
+        <label style="cursor:pointer;"><input type="checkbox" id="chkClearAppUsers"> تفريغ حسابات تطبيق الصيادلة، الإشعارات، الحسومات، وبطاقات الولاء</label>
+        <label style="cursor:pointer;"><input type="checkbox" id="chkClearFinance"> تفريغ المشتريات، دفعات الموردين، المصاريف، ورأس المال</label>
+        <label style="cursor:pointer;"><input type="checkbox" id="chkClearRegs"> تفريغ جدول المناطق</label>
+        <label style="cursor:pointer;"><input type="checkbox" id="chkClearBlocks"> تفريغ جدول الكتل الجغرافية</label>
+        <label style="cursor:pointer;"><input type="checkbox" id="chkClearReps"> تفريغ جدول المندوبين أيضاً</label>
+        <label style="cursor:pointer;"><input type="checkbox" id="chkClearEntities"> تفريغ جدول الوكالات والشركات</label>
+        <label style="cursor:pointer;"><input type="checkbox" id="chkClearProducts"> تفريغ جدول الأصناف والحصص</label>
       </div>
-      <button class="btn btn-red" style="width:100%;padding:9px;" onclick="executeClearCloud()">🧹 تأكيد التفريغ الكلي النهائي</button>
+      <button class="btn btn-red" style="width:100%;padding:9px;" onclick="executeClearCloud()">🧹 تنفيذ التفريغ للبنود المحددة فقط</button>
     </div>
   </div>
 </div>
@@ -3768,11 +3774,11 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
       <!-- تطبيق الصيدلاني -->
       <div class="section-box" style="margin:0;border-top:3px solid #059669;">
-        <b style="font-size:14px;color:#065f46;display:block;margin-bottom:8px;">📱 تطبيق الصيدلاني (الإصدار المضمن: 7.2)</b>
+        <b style="font-size:14px;color:#065f46;display:block;margin-bottom:8px;">📱 تطبيق الصيدلاني (الإصدار المضمن: 7.3)</b>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">
           <div>
             <label class="pf-lbl">الإصدار المطلوب:</label>
-            <input id="auPharmVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="7.2" placeholder="7.2">
+            <input id="auPharmVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="7.3" placeholder="7.3">
           </div>
           <div style="display:flex;align-items:flex-end;">
             <label style="display:flex;align-items:center;gap:5px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:7px 9px;border-radius:8px;font-size:12px;font-weight:900;width:100%;cursor:pointer;">
@@ -5937,17 +5943,51 @@ async function mergeDuplicatesSmart() {
   }
 }
 async function executeClearCloud() {
-  if (!confirm("تأكيد نهائي: هل أنت متأكد من تفريغ البيانات السحابية؟")) return;
-  const res = await apiPost({
+  const payload = {
     action: "admin_clear_all",
-    clear_orders: document.getElementById("chkClearOrders").checked,
-    clear_regions: document.getElementById("chkClearRegs").checked,
-    clear_blocks: document.getElementById("chkClearBlocks").checked,
-    clear_reps: document.getElementById("chkClearReps").checked,
-    clear_entities: document.getElementById("chkClearEntities").checked,
-    clear_products: document.getElementById("chkClearProducts").checked
-  });
-  if (res.ok) { activeRepFilter = "الكل"; selectedPharmId = null; closeModal("clearCloudModal"); showToast("تم تفريغ السحابة بنجاح!"); await loadAllData(true); }
+    clear_pharmacies: Boolean(document.getElementById("chkClearPharms")?.checked),
+    reset_visits_only: Boolean(document.getElementById("chkResetVisitsOnly")?.checked),
+    clear_orders: Boolean(document.getElementById("chkClearOrders")?.checked),
+    clear_app_users: Boolean(document.getElementById("chkClearAppUsers")?.checked),
+    clear_finance: Boolean(document.getElementById("chkClearFinance")?.checked),
+    clear_regions: Boolean(document.getElementById("chkClearRegs")?.checked),
+    clear_blocks: Boolean(document.getElementById("chkClearBlocks")?.checked),
+    clear_reps: Boolean(document.getElementById("chkClearReps")?.checked),
+    clear_entities: Boolean(document.getElementById("chkClearEntities")?.checked),
+    clear_products: Boolean(document.getElementById("chkClearProducts")?.checked)
+  };
+  const chosenLabels = [];
+  if (payload.clear_pharmacies) chosenLabels.push("⚠️ حذف جدول الصيدليات بالكامل");
+  if (payload.reset_visits_only && !payload.clear_pharmacies) chosenLabels.push("تصفير الزيارات والتفعيل والملاحظات (مع إبقاء الصيدليات)");
+  if (payload.clear_orders) chosenLabels.push("حذف الطلبيات والدفعات");
+  if (payload.clear_app_users) chosenLabels.push("حذف حسابات تطبيق الصيادلة والإشعارات والحسومات والولاء");
+  if (payload.clear_finance) chosenLabels.push("حذف المشتريات والمصاريف ورأس المال");
+  if (payload.clear_regions) chosenLabels.push("حذف المناطق");
+  if (payload.clear_blocks) chosenLabels.push("حذف الكتل");
+  if (payload.clear_reps) chosenLabels.push("حذف المندوبين");
+  if (payload.clear_entities) chosenLabels.push("حذف الوكالات والشركات");
+  if (payload.clear_products) chosenLabels.push("حذف الأصناف والحصص");
+
+  if (chosenLabels.length === 0) {
+    alert("لم تقم بتحديد أي بند للتفريغ — ضع علامة صح بجانب البنود التي تريد حذفها فقط.");
+    return;
+  }
+  const phStatusLine = payload.clear_pharmacies
+    ? "⚠️ تنبيه: سيتم حذف جدول الصيدليات بالكامل!"
+    : "✅ جدول الصيدليات محفوظ بالكامل ولن يُحذف.";
+  if (!confirm(`تأكيد التفريغ الانتقائي للبنود التالية:\n• ${chosenLabels.join("\n• ")}\n\n${phStatusLine}\n(سيتم حفظ نسخة احتياطية تلقائية على Drive أولاً)`)) return;
+
+  showToast("⏳ جاري حفظ نسخة احتياطية وتفريغ البنود المحددة فقط...");
+  const res = await apiPost(payload);
+  if (res.ok) {
+    activeRepFilter = "الكل";
+    selectedPharmId = null;
+    closeModal("clearCloudModal");
+    showToast("✅ تم تفريغ البنود المحددة بنجاح!");
+    await loadAllData(true);
+  } else {
+    alert("تعذر التنفيذ: " + (res.message || "تأكد من تحديث السيرفر إلى V32"));
+  }
 }
 
 function openMgmtReportModal() {

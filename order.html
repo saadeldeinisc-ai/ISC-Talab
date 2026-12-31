@@ -1464,7 +1464,7 @@ if (profile.pharmacy_name) loadCatalog(false);
 else openProfileModal();
 
 // ==================== V5 Live-APK Engine: Zero-Cache Updates + Auto Live Sync + Flash Offer Popup + WebView-Safe Loyalty Export ====================
-const APP_VERSION = "7.2";
+const APP_VERSION = "7.3";
 let pendingFlashOfferNotif = null;
 
 function compareSemVer(a, b) {
@@ -2532,6 +2532,19 @@ setInterval(() => {
     pendingFlashOfferNotif = null;
   }
 }, 30000);
+
+
+// ==================== V7.3: إلزام إدخال المنطقة عند التسجيل لمطابقة دقيقة ومنع تداخل المناطق ====================
+const _origSaveProfileV6 = saveProfile;
+saveProfile = function() {
+  const regVal = (document.getElementById("profRegion")?.value || "").trim();
+  if (!regVal) {
+    alert("يرجى إدخال اسم المنطقة (مثال: ضاحية قدسيا / المزة) لضمان مطابقة الصيدلية مع المندوب الصحيح.");
+    document.getElementById("profRegion")?.focus();
+    return;
+  }
+  _origSaveProfileV6();
+};
 
 </script>
 </body>
