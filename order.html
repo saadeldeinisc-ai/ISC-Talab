@@ -1446,7 +1446,7 @@ if (profile.pharmacy_name) loadCatalog(false);
 else openProfileModal();
 
 // ==================== V5 Live-APK Engine: Zero-Cache Updates + Auto Live Sync + Flash Offer Popup + WebView-Safe Loyalty Export ====================
-const APP_VERSION = "7.0";
+const APP_VERSION = "7.1";
 let pendingFlashOfferNotif = null;
 
 function compareSemVer(a, b) {
@@ -2121,6 +2121,109 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw-order.js').catch(() => {});
   });
 }
+
+
+// ==================== V7.1: إخفاء بطاقة كود الحسم تماماً فور استهلاك عدد مرات الاستخدام المسموح ====================
+function isDiscountExhaustedV71(d) {
+  if (!d) return false;
+  const maxU = Number(d.max_uses_per_pharm || 0);
+  const used = Number(d.used_count || 0);
+  return maxU > 0 && used >= maxU;
+}
+
+function isPromoCodeExhaustedV71(code) {
+  const cu = String(code || "").trim().toUpperCase();
+  if (!cu) return false;
+  const rule = (catalog.discounts || []).find(d => String(d.code || "").trim().toUpperCase() === cu);
+  return rule ? isDiscountExhaustedV71(rule) : false;
+}
+
+// 1) إخفاء أي كود مستهلك تماماً من تبويب (🔥 الحسومات)
+renderOffersTab = function() {
+  const ds = (catalog.discounts || []).filter(d => !isDiscountExhaustedV71(d));
+  const modeLbls = { promo_code: "🎟️ رمز حسم خاص", streak: "🎯 حسم تكرار الطلبات", item_direct: "🔥 حسم مباشر على صنف", cart_tier: "🚀 حسم قيمة الفاتورة" };
+  document.getElementById("appDiscountsList").innerHTML = ds.length > 0
+    ? ds.map(d => {
+        const valStr = d.discount_type === "fixed" ? (fmtInt(d.discount_value) + " ل.س") : (d.discount_value + "%");
+        const remUses = Number(d.max_uses_per_pharm || 0) > 0
+          ? Math.max(0, Number(d.max_uses_per_pharm) - Number(d.used_count || 0))
+          : 0;
+        const usesBadge = Number(d.max_uses_per_pharm || 0) === 1
+          ? ` • 🎁 لمرة واحدة فقط`
+          : (remUses > 0 ? ` • متبقي ${fmtInt(remUses)} استخدام` : "");
+        return `<div class="box-card" style="border-right:4px solid var(--accent);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <b>${esc(d.title || modeLbls[d.mode])}</b>
+            <span style="background:#dc2626;color:#fff;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:900;">حسم ${valStr}</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">
+            ${modeLbls[d.mode] || ''} ${d.target_item ? ' • الصنف: ' + esc(d.target_item) : (d.target_company ? ' • الشركة: ' + esc(d.target_company) : '')}
+            ${d.min_order_amount > 0 ? ' • حد أدنى: ' + fmtInt(d.min_order_amount) + ' ل.س' : ''}${usesBadge}
+            ${d.expires_at ? ' • ينتهي: ' + esc(d.expires_at.slice(0,10)) : ''}
+          </div>
+          ${d.code ? `<div style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+            <span style="font-family:Consolas;font-weight:900;background:var(--card-2);border:1.5px dashed var(--accent);padding:4px 12px;border-radius:8px;direction:ltr;">${esc(d.code)}</span>
+            <button class="btn btn-amber" style="padding:5px 11px;font-size:11.5px;" onclick="copyAndApplyPromo('${esc(d.code)}')">✨ تطبيق بالسلة</button>
+          </div>` : ''}
+        </div>`;
+      }).join("")
+    : `<div class="box-card" style="text-align:center;color:var(--muted);">لا توجد حسومات مفاجئة حالياً — تابع الإشعارات باستمرار!</div>`;
+
+  const feat = (catalog.products || []).filter(p => (p.offers && p.offers.length > 0) || p.offer_text || getDirectItemDiscount(p));
+  document.getElementById("featuredOffersGrid").innerHTML = feat.map(productCardHtml).join("") || `<div class="box-card" style="text-align:center;color:var(--muted);">لا توجد أصناف بعروض حالياً.</div>`;
+};
+
+// 2) عدم إظهار النافذة المنبثقة (Flash Pop-up) أو شارة الإشعار لكود تم استخدامه مسبقاً
+renderNotificationsBadge = function() {
+  const ns = (catalog.notifications || []).filter(n => !n.promo_code || !isPromoCodeExhaustedV71(n.promo_code));
+  const unread = ns.filter(n => !seenNotifs.includes(String(n.notif_id))).length;
+  const dot = document.getElementById("notifDot");
+  if (dot) { dot.textContent = fmtInt(unread); dot.style.display = unread > 0 ? "inline-block" : "none"; }
+};
+
+checkAndShowFlashOfferPopup = function() {
+  const ns = (catalog.notifications || []).filter(n => !n.promo_code || !isPromoCodeExhaustedV71(n.promo_code));
+  if (ns.length === 0) return;
+  const latestUnread = ns.find(n => !seenNotifs.includes(String(n.notif_id)));
+  if (!latestUnread) return;
+  pendingFlashOfferNotif = latestUnread;
+  document.getElementById("foTitle").textContent = latestUnread.title || "عرض خاص جديد!";
+  document.getElementById("foBody").textContent = latestUnread.body || "";
+  const codeArea = document.getElementById("foCodeArea");
+  const applyBtn = document.getElementById("foApplyBtn");
+  if (latestUnread.promo_code) {
+    document.getElementById("foCodeVal").textContent = latestUnread.promo_code;
+    codeArea.style.display = "block";
+    applyBtn.style.display = "block";
+  } else {
+    codeArea.style.display = "none";
+    applyBtn.style.display = "none";
+  }
+  document.getElementById("flashOfferModal").classList.add("open");
+};
+
+// 3) إخفاء إشعارات الأكواد المستهلكة من نافذة الإشعارات أيضاً
+openNotifsModal = function() {
+  const allNs = catalog.notifications || [];
+  seenNotifs = allNs.map(n => String(n.notif_id));
+  localStorage.setItem("ISC_PHARM_SEEN_NOTIFS", JSON.stringify(seenNotifs));
+  renderNotificationsBadge();
+  const visibleNs = allNs.filter(n => !n.promo_code || !isPromoCodeExhaustedV71(n.promo_code));
+  document.getElementById("notifsListWrap").innerHTML = visibleNs.length > 0
+    ? visibleNs.map(n => `<div class="box-card" style="padding:10px;border-right:4px solid var(--accent);">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;">
+          <span>${n.type === 'offer' ? '🎁' : (n.type === 'new_stock' ? '🆕' : '📢')} ${esc(n.title)}</span>
+          <span style="font-size:10px;color:var(--muted);direction:ltr;">${esc(String(n.created_at || '').slice(0,10))}</span>
+        </div>
+        <div style="font-size:12px;margin-top:4px;line-height:1.5;">${esc(n.body)}</div>
+        ${n.promo_code ? `<div style="margin-top:8px;display:flex;gap:7px;align-items:center;">
+          <span style="font-family:Consolas;font-weight:900;padding:3px 10px;border:1.5px dashed var(--accent);border-radius:8px;direction:ltr;">${esc(n.promo_code)}</span>
+          <button class="btn btn-amber" style="padding:5px 10px;font-size:11.5px;" onclick="copyAndApplyPromo('${esc(n.promo_code)}')">✨ انسخ وطبّق الكود</button>
+        </div>` : ''}
+      </div>`).join("")
+    : `<div style="text-align:center;color:var(--muted);padding:18px;">لا توجد إشعارات حالياً.</div>`;
+  document.getElementById("notifsModal").classList.add("open");
+};
 
 </script>
 </body>
