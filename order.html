@@ -439,6 +439,24 @@
   .ord-step.active { background: #0284c7; color: #fff; border-color: #0284c7; box-shadow: 0 2px 6px rgba(2,132,199,0.28); }
   [data-mode="dark"] .ord-step.done { background: #064e3b; color: #a7f3d0; border-color: #059669; }
 
+
+  /* === V7.2: شارة العد التنازلي للعروض المؤقتة + شارة عدد الاستخدامات المتبقية === */
+  .countdown-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e;
+    border: 1px solid #f59e0b; border-radius: 99px;
+    padding: 2px 8px; font-size: 10.5px; font-weight: 900;
+  }
+  .countdown-pill.urgent {
+    background: linear-gradient(135deg, #fee2e2, #fecaca); color: #b91c1c; border-color: #ef4444;
+  }
+  .uses-pill {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc;
+    border-radius: 99px; padding: 2px 8px; font-size: 10.5px; font-weight: 900;
+  }
+  [data-mode="dark"] .uses-pill { background: #0c4a6e; color: #bae6fd; border-color: #0284c7; }
+
 </style>
 </head>
 <body>
@@ -621,7 +639,7 @@
   <div class="fu-card">
     <div style="font-size:44px;margin-bottom:6px;">🚀</div>
     <h2 style="margin:0 0 6px 0;font-size:19px;color:#fde047;" id="fuTitle">يتوفر تحديث جديد للتطبيق!</h2>
-    <div style="font-size:12.5px;color:#93c5fd;font-weight:800;" id="fuVerLbl">الإصدار الحالي: 7.0 → الإصدار الجديد: 7.1</div>
+    <div style="font-size:12.5px;color:#93c5fd;font-weight:800;" id="fuVerLbl">الإصدار الحالي: 7.2 → الإصدار الجديد: 7.3</div>
     <div class="fu-notes" id="fuNotesBox"></div>
     <a id="fuApkLink" href="#" target="_blank" class="btn btn-green" style="display:none;width:100%;text-decoration:none;text-align:center;margin-bottom:8px;padding:13px;">⬇️ تحميل وتثبيت التحديث الجديد (APK)</a>
     <button class="btn btn-amber" style="width:100%;padding:12px;margin-bottom:8px;" onclick="forceCacheReloadNow()">🔄 تحديث التطبيق الآن (تحديث مباشر)</button>
@@ -1446,7 +1464,7 @@ if (profile.pharmacy_name) loadCatalog(false);
 else openProfileModal();
 
 // ==================== V5 Live-APK Engine: Zero-Cache Updates + Auto Live Sync + Flash Offer Popup + WebView-Safe Loyalty Export ====================
-const APP_VERSION = "7.1";
+const APP_VERSION = "7.2";
 let pendingFlashOfferNotif = null;
 
 function compareSemVer(a, b) {
@@ -2224,6 +2242,296 @@ openNotifsModal = function() {
     : `<div style="text-align:center;color:var(--muted);padding:18px;">لا توجد إشعارات حالياً.</div>`;
   document.getElementById("notifsModal").classList.add("open");
 };
+
+
+// ==================== V7.2: محرك انتهاء العروض التلقائي بالوقت الحقيقي + عد تنازلي + دعم استخدام (1 / 2 / 3+ مرات) ====================
+function parseExpiryMsV72(rawExp) {
+  const s = String(rawExp || "").trim();
+  if (!s) return 0;
+  // Support "YYYY-MM-DD HH:mm:ss", "YYYY-MM-DDTHH:mm", and "YYYY-MM-DD"
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?/);
+  if (m) {
+    // Parse as Damascus time (+03:00) so countdown matches warehouse server clock accurately
+    const iso = `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6] || '59'}+03:00`;
+    const t = Date.parse(iso);
+    if (!isNaN(t)) return t;
+  }
+  m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (m) {
+    const t = Date.parse(`${m[1]}-${m[2]}-${m[3]}T23:59:59+03:00`);
+    if (!isNaN(t)) return t;
+  }
+  return 0;
+}
+
+function isExpiryValidNowV72(rawExp) {
+  const ms = parseExpiryMsV72(rawExp);
+  if (!ms) return true;
+  return Date.now() <= ms;
+}
+
+function formatRemainingCountdownV72(rawExp) {
+  const ms = parseExpiryMsV72(rawExp);
+  if (!ms) return null;
+  const diff = ms - Date.now();
+  if (diff <= 0) return { expired: true, text: "منتهي", urgent: true };
+  const totalMins = Math.floor(diff / 60000);
+  const days = Math.floor(totalMins / 1440);
+  const hrs = Math.floor((totalMins % 1440) / 60);
+  const mins = totalMins % 60;
+  let txt = "";
+  if (days > 0) txt = `${fmtInt(days)} يوم${hrs > 0 ? ' و' + fmtInt(hrs) + 'س' : ''}`;
+  else if (hrs > 0) txt = `${fmtInt(hrs)}س ${fmtInt(mins)}د`;
+  else txt = `${fmtInt(Math.max(1, mins))} دقيقة`;
+  return { expired: false, text: txt, urgent: diff < 6 * 3600000 };
+}
+
+function formatUsesLabelV72(d) {
+  const maxU = Number(d.max_uses_per_pharm || 0);
+  const used = Number(d.used_count || 0);
+  if (maxU <= 0) return "";
+  const rem = Math.max(0, maxU - used);
+  if (maxU === 1) return "🎁 لمرة واحدة فقط";
+  if (used === 0) return `🎁 متاح حتى ${fmtInt(maxU)} مرات`;
+  return `🎁 متبقي ${fmtInt(rem)} من ${fmtInt(maxU)} استخدامات`;
+}
+
+function isDiscountAvailableNowV72(d) {
+  if (!d) return false;
+  if (!isExpiryValidNowV72(d.expires_at)) return false;
+  const maxU = Number(d.max_uses_per_pharm || 0);
+  const used = Number(d.used_count || 0);
+  if (maxU > 0 && used >= maxU) return false;
+  return true;
+}
+
+function isNotifVisibleNowV72(n) {
+  if (!n) return false;
+  if (!isExpiryValidNowV72(n.expires_at)) return false;
+  const codeU = String(n.promo_code || "").trim().toUpperCase();
+  const exhList = (catalog.exhausted_codes || []).map(x => String(x || "").toUpperCase());
+  if (codeU && exhList.includes(codeU)) return false;
+  if (n.discount_id) {
+    const matchById = (catalog.discounts || []).find(d => String(d.discount_id) === String(n.discount_id));
+    if (matchById && !isDiscountAvailableNowV72(matchById)) return false;
+  }
+  if (codeU) {
+    const matchByCode = (catalog.discounts || []).find(d => String(d.code || "").trim().toUpperCase() === codeU);
+    if (matchByCode && !isDiscountAvailableNowV72(matchByCode)) return false;
+  }
+  return true;
+}
+
+// Override getDirectItemDiscount to ignore live-expired or exhausted direct discounts
+getDirectItemDiscount = function(pr) {
+  const dList = (catalog.discounts || []).filter(isDiscountAvailableNowV72);
+  return dList.find(d =>
+    d.mode === "item_direct" && (
+      (d.target_item && normAr(d.target_item) === normAr(pr.item_name)) ||
+      (!d.target_item && d.target_company && normAr(d.target_company) === normAr(pr.company_name))
+    )
+  ) || null;
+};
+
+// Override renderOffersTab: show live countdown + remaining uses, hide expired & exhausted automatically
+renderOffersTab = function() {
+  const ds = (catalog.discounts || []).filter(isDiscountAvailableNowV72);
+  const modeLbls = { promo_code: "🎟️ رمز حسم خاص", streak: "🎯 حسم تكرار الطلبات", item_direct: "🔥 حسم مباشر على صنف", cart_tier: "🚀 حسم قيمة الفاتورة" };
+  document.getElementById("appDiscountsList").innerHTML = ds.length > 0
+    ? ds.map(d => {
+        const valStr = d.discount_type === "fixed" ? (fmtInt(d.discount_value) + " ل.س") : (d.discount_value + "%");
+        const cd = formatRemainingCountdownV72(d.expires_at);
+        const cdBadge = cd && !cd.expired
+          ? `<span class="countdown-pill ${cd.urgent ? 'urgent' : ''}">⏳ ينتهي خلال ${cd.text}</span>`
+          : "";
+        const uTxt = formatUsesLabelV72(d);
+        const uBadge = uTxt ? `<span class="uses-pill">${uTxt}</span>` : "";
+        return `<div class="box-card" style="border-right:4px solid var(--accent);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <b>${esc(d.title || modeLbls[d.mode])}</b>
+            <span style="background:#dc2626;color:#fff;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:900;">حسم ${valStr}</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">
+            ${modeLbls[d.mode] || ''} ${d.target_item ? ' • الصنف: ' + esc(d.target_item) : (d.target_company ? ' • الشركة: ' + esc(d.target_company) : '')}
+            ${d.min_order_amount > 0 ? ' • حد أدنى: ' + fmtInt(d.min_order_amount) + ' ل.س' : ''}
+          </div>
+          ${(cdBadge || uBadge) ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">${cdBadge}${uBadge}</div>` : ''}
+          ${d.code ? `<div style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+            <span style="font-family:Consolas;font-weight:900;background:var(--card-2);border:1.5px dashed var(--accent);padding:4px 12px;border-radius:8px;direction:ltr;">${esc(d.code)}</span>
+            <button class="btn btn-amber" style="padding:5px 11px;font-size:11.5px;" onclick="copyAndApplyPromo('${esc(d.code)}')">✨ تطبيق بالسلة</button>
+          </div>` : ''}
+        </div>`;
+      }).join("")
+    : `<div class="box-card" style="text-align:center;color:var(--muted);">لا توجد حسومات فعالة حالياً — تابع الإشعارات باستمرار!</div>`;
+
+  const feat = (catalog.products || []).filter(p => {
+    const validOffs = (p.offers || []).filter(o => o.audience !== "rep" && isExpiryValidNowV72(o.expires_at));
+    return validOffs.length > 0 || p.offer_text || getDirectItemDiscount(p);
+  });
+  document.getElementById("featuredOffersGrid").innerHTML = feat.map(productCardHtml).join("") || `<div class="box-card" style="text-align:center;color:var(--muted);">لا توجد أصناف بعروض حالياً.</div>`;
+};
+
+// Override productCardHtml to filter out live-expired product offers and display countdown on timed offers
+const _origProdCardV6 = productCardHtml;
+productCardHtml = function(pr) {
+  const cleanPr = Object.assign({}, pr, {
+    offers: (pr.offers || []).filter(o => isExpiryValidNowV72(o && o.expires_at))
+  });
+  let html = _origProdCardV6(cleanPr);
+  // Append subtle countdown badge inside any timed offer row
+  const visibleOffs = cleanPr.offers.filter(o => o.audience !== "rep");
+  const timedOff = visibleOffs.find(o => o.expires_at && isExpiryValidNowV72(o.expires_at));
+  if (timedOff) {
+    const cd = formatRemainingCountdownV72(timedOff.expires_at);
+    if (cd && !cd.expired) {
+      html = html.replace('<div class="offer-box-v6">', `<div class="offer-box-v6"><div style="margin-bottom:4px;text-align:center;"><span class="countdown-pill ${cd.urgent ? 'urgent' : ''}">⏳ عرض مؤقت — متبقي ${cd.text}</span></div>`);
+    }
+  }
+  return html;
+};
+
+// Override computeCartBreakdown to check exhausted_codes + exact live expiry on all 4 discount modes
+computeCartBreakdown = function() {
+  const items = Object.values(cart).filter(x => Number(x.qty || 0) > 0);
+  let gross = 0, lineDisc = 0;
+  const reasons = [];
+  items.forEach(it => {
+    const pr = findProduct(it.company_name, it.item_name);
+    const lGross = Number(it.qty) * Number(it.net_price);
+    gross += lGross;
+    let dAmt = 0;
+    const dd = pr ? getDirectItemDiscount(pr) : null;
+    if (dd) {
+      dAmt = dd.discount_type === "fixed" ? Math.min(lGross, Number(dd.discount_value) * Number(it.qty)) : Math.round(lGross * Number(dd.discount_value) / 100);
+      if (dAmt > 0) reasons.push(`حسم صنف ${it.item_name}: -${fmtInt(dAmt)}`);
+    }
+    const oDisc = Number(it.extra_disc_pct || 0) > 0 ? Math.round((lGross - dAmt) * Number(it.extra_disc_pct) / 100) : 0;
+    if (oDisc > 0) reasons.push(`حسم عرض ${it.offer_label}: -${fmtInt(oDisc)}`);
+    lineDisc += (dAmt + oDisc);
+  });
+
+  let orderDisc = 0;
+  const afterLine = Math.max(0, gross - lineDisc);
+  const codeVal = (document.getElementById("promoCodeInp")?.value || "").trim().toUpperCase();
+  let promoMsg = "";
+  const ds = (catalog.discounts || []).filter(isDiscountAvailableNowV72);
+  const exhList = (catalog.exhausted_codes || []).map(x => String(x || "").toUpperCase());
+
+  if (codeVal) {
+    if (exhList.includes(codeVal)) {
+      promoMsg = "⚠️ تم استنفاد الحد الأقصى لاستخدام هذا الرمز لصيدليتك.";
+    } else {
+      const pRule = ds.find(d => String(d.code || "").toUpperCase() === codeVal);
+      if (!pRule) promoMsg = "❌ رمز الحسم غير صالح أو انتهت مدته.";
+      else if (gross < Number(pRule.min_order_amount || 0)) promoMsg = `⚠️ الحد الأدنى لتفعيل الرمز هو ${fmtInt(pRule.min_order_amount)} ل.س.`;
+      else {
+        let base = afterLine;
+        if (pRule.target_item) base = items.filter(l => normAr(l.item_name) === normAr(pRule.target_item)).reduce((s, l) => s + l.qty * l.net_price, 0);
+        else if (pRule.target_company) base = items.filter(l => normAr(l.company_name) === normAr(pRule.target_company)).reduce((s, l) => s + l.qty * l.net_price, 0);
+        if (base <= 0) promoMsg = `⚠️ هذا الكود مخصص لـ (${pRule.target_item || pRule.target_company}) غير الموجود بالسلة.`;
+        else {
+          const pd = pRule.discount_type === "fixed" ? Math.min(base, Number(pRule.discount_value)) : Math.round(base * Number(pRule.discount_value) / 100);
+          orderDisc += pd;
+          reasons.push(`رمز [${codeVal}]: -${fmtInt(pd)}`);
+          promoMsg = `✅ تم تفعيل الرمز [${codeVal}] بخصم ${fmtInt(pd)} ل.س!`;
+        }
+      }
+    }
+  }
+
+  // Streak (respecting expiry & usage limit)
+  const sRule = ds.filter(d => d.mode === "streak" && (Number(catalog.app_orders_this_month || 0) + 1) >= Number(d.min_orders_count || 1) && gross >= Number(d.min_order_amount || 0)).sort((a,b) => b.discount_value - a.discount_value)[0];
+  if (sRule) {
+    const rem = Math.max(0, afterLine - orderDisc);
+    const sd = sRule.discount_type === "fixed" ? Math.min(rem, Number(sRule.discount_value)) : Math.round(rem * Number(sRule.discount_value) / 100);
+    if (sd > 0) { orderDisc += sd; reasons.push(`حسم تكرار الطلبات: -${fmtInt(sd)}`); }
+  }
+
+  // Cart Tier (respecting expiry & usage limit)
+  const tierRules = ds.filter(d => d.mode === "cart_tier").sort((a, b) => Number(a.min_order_amount) - Number(b.min_order_amount));
+  const bestTier = tierRules.filter(d => gross >= Number(d.min_order_amount || 0)).pop();
+  const nextTier = tierRules.find(d => gross < Number(d.min_order_amount || 0));
+  if (bestTier) {
+    const rem = Math.max(0, afterLine - orderDisc);
+    const td = bestTier.discount_type === "fixed" ? Math.min(rem, Number(bestTier.discount_value)) : Math.round(rem * Number(bestTier.discount_value) / 100);
+    if (td > 0) { orderDisc += td; reasons.push(`حسم شريحة السلة: -${fmtInt(td)}`); }
+  }
+
+  const totalDisc = Math.min(gross, lineDisc + orderDisc);
+  return { items, gross, totalDisc, net: Math.max(0, gross - totalDisc), reasons, promoMsg, nextTier };
+};
+
+// Override notification badge, flash popup, and notifications modal to auto-hide expired/exhausted items in real time!
+renderNotificationsBadge = function() {
+  const ns = (catalog.notifications || []).filter(isNotifVisibleNowV72);
+  const unread = ns.filter(n => !seenNotifs.includes(String(n.notif_id))).length;
+  const dot = document.getElementById("notifDot");
+  if (dot) { dot.textContent = fmtInt(unread); dot.style.display = unread > 0 ? "inline-block" : "none"; }
+};
+
+checkAndShowFlashOfferPopup = function() {
+  const ns = (catalog.notifications || []).filter(isNotifVisibleNowV72);
+  if (ns.length === 0) return;
+  const latestUnread = ns.find(n => !seenNotifs.includes(String(n.notif_id)));
+  if (!latestUnread) return;
+  pendingFlashOfferNotif = latestUnread;
+  document.getElementById("foTitle").textContent = latestUnread.title || "عرض خاص جديد!";
+  const cd = formatRemainingCountdownV72(latestUnread.expires_at);
+  const cdLine = (cd && !cd.expired) ? `\n\n⏳ ينتهي العرض تلقائياً خلال: ${cd.text}` : "";
+  document.getElementById("foBody").textContent = (latestUnread.body || "") + cdLine;
+  const codeArea = document.getElementById("foCodeArea");
+  const applyBtn = document.getElementById("foApplyBtn");
+  if (latestUnread.promo_code) {
+    document.getElementById("foCodeVal").textContent = latestUnread.promo_code;
+    codeArea.style.display = "block";
+    applyBtn.style.display = "block";
+  } else {
+    codeArea.style.display = "none";
+    applyBtn.style.display = "none";
+  }
+  document.getElementById("flashOfferModal").classList.add("open");
+};
+
+openNotifsModal = function() {
+  const allNs = catalog.notifications || [];
+  seenNotifs = allNs.map(n => String(n.notif_id));
+  localStorage.setItem("ISC_PHARM_SEEN_NOTIFS", JSON.stringify(seenNotifs));
+  renderNotificationsBadge();
+  const visibleNs = allNs.filter(isNotifVisibleNowV72);
+  document.getElementById("notifsListWrap").innerHTML = visibleNs.length > 0
+    ? visibleNs.map(n => {
+        const cd = formatRemainingCountdownV72(n.expires_at);
+        const cdBadge = (cd && !cd.expired) ? `<div style="margin-top:5px;"><span class="countdown-pill ${cd.urgent ? 'urgent' : ''}">⏳ متبقي: ${cd.text}</span></div>` : "";
+        return `<div class="box-card" style="padding:10px;border-right:4px solid var(--accent);">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;">
+            <span>${n.type === 'offer' ? '🎁' : (n.type === 'new_stock' ? '🆕' : '📢')} ${esc(n.title)}</span>
+            <span style="font-size:10px;color:var(--muted);direction:ltr;">${esc(String(n.created_at || '').slice(0,10))}</span>
+          </div>
+          <div style="font-size:12px;margin-top:4px;line-height:1.5;">${esc(n.body)}</div>
+          ${cdBadge}
+          ${n.promo_code ? `<div style="margin-top:8px;display:flex;gap:7px;align-items:center;">
+            <span style="font-family:Consolas;font-weight:900;padding:3px 10px;border:1.5px dashed var(--accent);border-radius:8px;direction:ltr;">${esc(n.promo_code)}</span>
+            <button class="btn btn-amber" style="padding:5px 10px;font-size:11.5px;" onclick="copyAndApplyPromo('${esc(n.promo_code)}')">✨ انسخ وطبّق الكود</button>
+          </div>` : ''}
+        </div>`;
+      }).join("")
+    : `<div style="text-align:center;color:var(--muted);padding:18px;">لا توجد إشعارات فعالة حالياً.</div>`;
+  document.getElementById("notifsModal").classList.add("open");
+};
+
+// Live 30-second countdown & auto-expiry sweep (auto-removes expired offers even if user never refreshes!)
+setInterval(() => {
+  if (!profile.pharmacy_name || !catalog) return;
+  renderOffersTab();
+  renderNotificationsBadge();
+  if (document.getElementById("pane_cart")?.classList.contains("active")) renderCart();
+  if (activeCompany) renderActiveProducts();
+  // Auto-close flash modal if its offer expired while open
+  if (pendingFlashOfferNotif && !isNotifVisibleNowV72(pendingFlashOfferNotif)) {
+    document.getElementById("flashOfferModal")?.classList.remove("open");
+    pendingFlashOfferNotif = null;
+  }
+}, 30000);
 
 </script>
 </body>

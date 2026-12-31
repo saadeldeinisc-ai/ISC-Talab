@@ -2190,16 +2190,24 @@
             <button class="btn btn-teal" style="padding:5px 9px;font-size:11.5px;" onclick="exportPharmAppNotifsXlsx()">📥 Excel</button>
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:150px 1fr 1.6fr 140px auto;gap:8px;align-items:center;background:#f0f9ff;padding:10px;border-radius:10px;border:1px solid #bae6fd;">
+        <div style="display:grid;grid-template-columns:135px 1fr 1.4fr 125px 135px auto;gap:7px;align-items:center;background:#f0f9ff;padding:10px;border-radius:10px;border:1px solid #bae6fd;">
           <select id="paNotifType" class="select" style="font-weight:800;">
             <option value="offer">🎁 عرض خاص</option>
             <option value="new_stock">🆕 وصول بضاعة جديدة</option>
             <option value="alert">📢 تنبيه هام</option>
           </select>
-          <input id="paNotifTitle" class="input" placeholder="عنوان الإشعار (مثال: عرض خاص لمدة 24 ساعة)">
+          <input id="paNotifTitle" class="input" placeholder="عنوان الإشعار (مثال: عرض 24 ساعة)">
           <input id="paNotifBody" class="input" placeholder="تفاصيل العرض أو الرسالة للصيادلة...">
-          <input id="paNotifPromoCode" class="input" dir="ltr" style="text-align:center;font-weight:900;text-transform:uppercase;background:#fefce8;" placeholder="كود حسم (اختياري)">
-          <button class="btn btn-green" onclick="sendPharmacyNotification()">📤 إرسال للصيادلة</button>
+          <input id="paNotifPromoCode" class="input" dir="ltr" style="text-align:center;font-weight:900;text-transform:uppercase;background:#fefce8;" placeholder="كود (اختياري)">
+          <select id="paNotifDuration" class="select" style="font-weight:800;background:#fffbeb;" title="يختفي الإشعار تلقائياً بعد هذه المدة">
+            <option value="0">♾️ مدة مفتوحة</option>
+            <option value="12">⏱️ 12 ساعة</option>
+            <option value="24" selected>⏱️ 24 ساعة</option>
+            <option value="72">📅 3 أيام</option>
+            <option value="168">📅 أسبوع</option>
+            <option value="720">📅 شهر</option>
+          </select>
+          <button class="btn btn-green" onclick="sendPharmacyNotification()">📤 إرسال</button>
         </div>
         <div style="overflow:auto;max-height:220px;border:1px solid #cbd5e1;border-radius:10px;">
           <table>
@@ -2755,8 +2763,8 @@
                 <input id="dlDiscVal" type="number" min="0" step="any" class="input" style="width:100%;font-weight:900;" placeholder="مثال: 3">
               </div>
               <div>
-                <label class="pf-lbl">تاريخ انتهاء العرض:</label>
-                <input id="dlExpiresAt" type="date" class="input" style="width:100%;font-weight:700;">
+                <label class="pf-lbl">انتهاء العرض تلقائياً (تاريخ وساعة):</label>
+                <input id="dlExpiresAt" type="datetime-local" class="input" style="width:100%;font-weight:700;font-size:12px;">
               </div>
             </div>
 
@@ -2787,6 +2795,20 @@
               </div>
             </div>
 
+            <div class="toolbar-row" style="background:#ffffff;border:1px dashed #d97706;border-radius:9px;padding:6px 9px;margin-bottom:8px;gap:5px;">
+              <span class="pf-lbl" style="font-size:11.5px;color:#92400e;">⏱️ مدة سريعة:</span>
+              <button type="button" class="btn btn-soft" style="padding:3px 8px;font-size:11px;" onclick="setDlDurationHours(12)">12 ساعة</button>
+              <button type="button" class="btn btn-amber" style="padding:3px 8px;font-size:11px;" onclick="setDlDurationHours(24)">24 ساعة</button>
+              <button type="button" class="btn btn-soft" style="padding:3px 8px;font-size:11px;" onclick="setDlDurationHours(72)">3 أيام</button>
+              <button type="button" class="btn btn-soft" style="padding:3px 8px;font-size:11px;" onclick="setDlDurationHours(168)">أسبوع (7 أيام)</button>
+              <button type="button" class="btn btn-soft" style="padding:3px 8px;font-size:11px;" onclick="setDlDurationHours(720)">شهر (30 يوم)</button>
+              <button type="button" class="btn btn-soft" style="padding:3px 8px;font-size:11px;" onclick="setDlDurationHours(0)">♾️ مفتوح</button>
+              <span class="pf-lbl" style="font-size:11.5px;color:#0369a1;margin-right:8px;">🔁 الاستخدام لكل صيدلية:</span>
+              <button type="button" class="btn btn-blue" style="padding:3px 8px;font-size:11px;" onclick="document.getElementById('dlMaxUses').value=1">مرة (1)</button>
+              <button type="button" class="btn btn-soft" style="padding:3px 8px;font-size:11px;" onclick="document.getElementById('dlMaxUses').value=2">مرتان (2)</button>
+              <button type="button" class="btn btn-soft" style="padding:3px 8px;font-size:11px;" onclick="document.getElementById('dlMaxUses').value=3">3 مرات</button>
+              <button type="button" class="btn btn-soft" style="padding:3px 8px;font-size:11px;" onclick="document.getElementById('dlMaxUses').value=0">♾️ مفتوح</button>
+            </div>
             <div class="toolbar-row">
               <input id="dlNotes" class="input" style="flex:1;min-width:180px;" placeholder="نص الرسالة التحفيزية (عند إرسال إشعار للصيادلة)...">
               <button class="btn btn-green" onclick="saveAppDiscountRule(false)">💾 حفظ الحسم</button>
@@ -2824,7 +2846,7 @@
           <div style="overflow:auto;max-height:38vh;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;">
             <table>
               <thead>
-                <tr><th>#</th><th>تسمية العرض</th><th>النوع</th><th>الكمية الأساسية</th><th>البونص (+)</th><th>حسم إضافي %</th><th>يظهر لمن؟</th><th>حذف</th></tr>
+                <tr><th>#</th><th>تسمية العرض</th><th>النوع</th><th>الكمية الأساسية</th><th>البونص (+)</th><th>حسم إضافي %</th><th>يظهر لمن؟</th><th>انتهاء العرض تلقائياً</th><th>حذف</th></tr>
               </thead>
               <tbody id="moRowsTbody"></tbody>
             </table>
@@ -3746,11 +3768,11 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
       <!-- تطبيق الصيدلاني -->
       <div class="section-box" style="margin:0;border-top:3px solid #059669;">
-        <b style="font-size:14px;color:#065f46;display:block;margin-bottom:8px;">📱 تطبيق الصيدلاني (الإصدار المضمن: 7.0)</b>
+        <b style="font-size:14px;color:#065f46;display:block;margin-bottom:8px;">📱 تطبيق الصيدلاني (الإصدار المضمن: 7.2)</b>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">
           <div>
             <label class="pf-lbl">الإصدار المطلوب:</label>
-            <input id="auPharmVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="7.0" placeholder="7.0">
+            <input id="auPharmVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="7.2" placeholder="7.2">
           </div>
           <div style="display:flex;align-items:flex-end;">
             <label style="display:flex;align-items:center;gap:5px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:7px 9px;border-radius:8px;font-size:12px;font-weight:900;width:100%;cursor:pointer;">
@@ -3770,11 +3792,11 @@
 
       <!-- تطبيق المندوبين -->
       <div class="section-box" style="margin:0;border-top:3px solid #0284c7;">
-        <b style="font-size:14px;color:#0369a1;display:block;margin-bottom:8px;">🚚 تطبيق المندوبين (الإصدار المضمن: 23.0)</b>
+        <b style="font-size:14px;color:#0369a1;display:block;margin-bottom:8px;">🚚 تطبيق المندوبين (الإصدار المضمن: 23.1)</b>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">
           <div>
             <label class="pf-lbl">الإصدار المطلوب:</label>
-            <input id="auRepVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="23.0" placeholder="23.0">
+            <input id="auRepVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="23.1" placeholder="23.1">
           </div>
           <div style="display:flex;align-items:flex-end;">
             <label style="display:flex;align-items:center;gap:5px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:7px 9px;border-radius:8px;font-size:12px;font-weight:900;width:100%;cursor:pointer;">
@@ -15549,6 +15571,270 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     });
   }
 })();
+
+
+// ==================== V46 Engine: العروض المؤقتة بالساعة واليوم + عداد الاستخدامات (1 / 2 / 3+) + الإخفاء التلقائي ====================
+function formatDatetimeLocalFromNow(hours) {
+  if (!hours || Number(hours) <= 0) return "";
+  const d = new Date(Date.now() + Number(hours) * 3600000);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
+function normalizeDatetimeLocalInputVal(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  const mFull = s.match(/^(\d{4}-\d{2}-\d{2})[T\s](\d{2}:\d{2})/);
+  if (mFull) return `${mFull[1]}T${mFull[2]}`;
+  const mDate = s.match(/^(\d{4}-\d{2}-\d{2})$/);
+  if (mDate) return `${mDate[1]}T23:59`;
+  return "";
+}
+
+function isExpiryValidAdminV46(rawExp) {
+  const s = String(rawExp || "").trim();
+  if (!s) return true;
+  let iso = "";
+  const mFull = s.match(/^(\d{4}-\d{2}-\d{2})[T\s](\d{2}:\d{2})(?::(\d{2}))?/);
+  if (mFull) iso = `${mFull[1]}T${mFull[2]}:${mFull[3] || '59'}+03:00`;
+  else if (/^\d{4}-\d{2}-\d{2}$/.test(s)) iso = `${s}T23:59:59+03:00`;
+  if (!iso) return true;
+  const t = Date.parse(iso);
+  return isNaN(t) ? true : (Date.now() <= t);
+}
+
+function formatExpiryReadableV46(rawExp) {
+  const s = String(rawExp || "").trim();
+  if (!s) return "مفتوح";
+  const mFull = s.match(/^(\d{4}-\d{2}-\d{2})[T\s](\d{2}:\d{2})/);
+  if (mFull) return `${mFull[1]} ${mFull[2]}`;
+  return s.slice(0, 10);
+}
+
+function setDlDurationHours(hours) {
+  const el = document.getElementById("dlExpiresAt");
+  if (!el) return;
+  el.value = formatDatetimeLocalFromNow(hours);
+  showToast(hours > 0 ? `⏱️ تم ضبط انتهاء العرض تلقائياً بعد ${hours >= 24 ? (hours / 24) + ' يوم' : hours + ' ساعة'}` : "♾️ تم ضبط العرض بمدة مفتوحة");
+}
+
+function setMoRowDuration(sel) {
+  const tr = sel.closest("tr");
+  const inp = tr?.querySelector(".mo-exp");
+  if (!inp) return;
+  const h = Number(sel.value || 0);
+  if (h >= 0) inp.value = formatDatetimeLocalFromNow(h);
+}
+
+// Override editAppDiscountRule to populate datetime-local cleanly
+const _origEditDiscV46 = typeof editAppDiscountRule === "function" ? editAppDiscountRule : null;
+if (_origEditDiscV46) {
+  editAppDiscountRule = function(id) {
+    _origEditDiscV46(id);
+    const d = (db.app_discounts || []).find(x => String(x.discount_id) === String(id));
+    if (d && document.getElementById("dlExpiresAt")) {
+      document.getElementById("dlExpiresAt").value = normalizeDatetimeLocalInputVal(d.expires_at);
+    }
+  };
+}
+
+// Override saveAppDiscountRule so linked notification inherits exact expires_at + discount_id + human-friendly duration & uses text
+saveAppDiscountRule = async function(andSendNotif = false) {
+  const mode = document.getElementById("dlMode").value;
+  const val = Number(document.getElementById("dlDiscVal").value || 0);
+  if (val <= 0) { alert("أدخل قيمة حسم صالحة أكبر من صفر"); return; }
+  const code = (document.getElementById("dlCode").value || "").trim().toUpperCase();
+  if (mode === "promo_code" && !code) { alert("أدخل رمز الحسم (أو اضغط 🎲 لتوليده تلقائياً)"); return; }
+  const title = (document.getElementById("dlTitle").value || "").trim() || (code ? ("عرض خاص برمز " + code) : "حسم تطبيق الصيادلة");
+  const discType = document.getElementById("dlDiscType").value;
+  const targetItem = (document.getElementById("dlTargetItem").value || "").trim();
+  const targetComp = document.getElementById("dlTargetComp").value || "";
+  const maxUses = Math.max(0, Number(document.getElementById("dlMaxUses").value || 0));
+  const rawExp = (document.getElementById("dlExpiresAt").value || "").trim();
+  const expIso = rawExp ? rawExp.replace("T", " ") + (rawExp.length === 16 ? ":00" : "") : "";
+  const notes = (document.getElementById("dlNotes").value || "").trim();
+
+  showToast("⏳ جاري حفظ الحسم في السحابة...");
+  const res = await apiPost({
+    action: "admin_save_discount",
+    discount_id: document.getElementById("dlEditId").value || "",
+    mode, title, code,
+    discount_type: discType,
+    discount_value: val,
+    target_pharmacy: (document.getElementById("dlTargetPharm").value || "").trim(),
+    target_company: targetComp,
+    target_item: targetItem,
+    min_orders_count: Number(document.getElementById("dlMinOrders").value || 0),
+    min_order_amount: Number(document.getElementById("dlMinAmt").value || 0),
+    max_uses_per_pharm: maxUses,
+    expires_at: expIso,
+    is_active: true,
+    notes
+  });
+  if (res.ok) {
+    if (andSendNotif) {
+      const valStr = discType === "fixed" ? (fmtInt(val) + " ل.س جديدة") : (val + "%");
+      const usesStr = maxUses === 1 ? " (للاستخدام مرة واحدة)" : (maxUses > 1 ? ` (متاح حتى ${maxUses} مرات)` : "");
+      const expStr = expIso ? ` — ساري حتى ${formatExpiryReadableV46(expIso)}` : "";
+      const msgBody = notes || `استفد من حسم خاص بقيمة ${valStr}${targetItem ? (' على صنف ' + targetItem) : (targetComp ? (' على أصناف ' + targetComp) : '')}${code ? (' باستخدام الرمز: ' + code) : ''}${usesStr}${expStr}`;
+      await apiPost({
+        action: "admin_save_pharmacy_notification",
+        type: "offer",
+        title: "🔥 " + title,
+        body: msgBody,
+        promo_code: code,
+        expires_at: expIso,
+        discount_id: String(res.discount_id || "")
+      });
+    }
+    clearAppDiscountForm();
+    showToast(andSendNotif ? "✅ تم حفظ الحسم وإرسال الإشعار المؤقت للصيادلة!" : "✅ تم حفظ الحسم بنجاح!");
+    await loadAllData(true);
+    renderDiscountsLoyaltyHub();
+  } else {
+    alert("تعذر الحفظ: " + (res.message || "تأكد من تحديث السيرفر السحابي إلى V31"));
+  }
+};
+
+pushDiscountNotifById = async function(id) {
+  const d = (db.app_discounts || []).find(x => String(x.discount_id) === String(id));
+  if (!d) return;
+  const valStr = d.discount_type === "fixed" ? (fmtInt(d.discount_value) + " ل.س") : (d.discount_value + "%");
+  const maxU = Number(d.max_uses_per_pharm || 0);
+  const usesStr = maxU === 1 ? " (لمرة واحدة)" : (maxU > 1 ? ` (حتى ${maxU} مرات)` : "");
+  const body = d.notes || `عرض حسم خاص (${valStr})${d.target_item ? (' على ' + d.target_item) : (d.target_company ? (' على ' + d.target_company) : '')}${d.code ? (' — استخدم الرمز ' + d.code) : ''}${usesStr}`;
+  const res = await apiPost({
+    action: "admin_save_pharmacy_notification",
+    type: "offer",
+    title: "🔥 " + (d.title || "عرض خاص"),
+    body,
+    promo_code: d.code || "",
+    expires_at: d.expires_at || "",
+    discount_id: String(d.discount_id || "")
+  });
+  if (res.ok) { showToast("📤 تم إرسال رسالة العرض لتطبيق الصيادلة!"); await loadAllData(true); }
+};
+
+// Upgrade Discounts Table rendering to clearly display live expired status, exact end datetime, and usage count limit
+const _origRenderDlHubV46 = renderDiscountsLoyaltyHub;
+renderDiscountsLoyaltyHub = function() {
+  _origRenderDlHubV46();
+  const list = (db.app_discounts || []).slice().reverse();
+  const modeLbls = { promo_code: "🎟️ رمز خاص", streak: "🎯 تكرار طلبات", item_direct: "🔥 حسم صنف", cart_tier: "🚀 شريحة سلة" };
+  document.getElementById("dlDiscountsTbody").innerHTML = list.length > 0
+    ? list.map((d, i) => {
+        const isAct = (d.is_active === undefined || d.is_active === "" || d.is_active === true || String(d.is_active).toLowerCase() === "true");
+        const isNotExp = isExpiryValidAdminV46(d.expires_at);
+        const valStr = d.discount_type === "fixed" ? (fmtInt(d.discount_value) + " ل.س") : (d.discount_value + "%");
+        const scope = [d.target_pharmacy ? "🏥 " + d.target_pharmacy : "الكل", d.target_company ? "🏭 " + d.target_company : "", d.target_item ? "📦 " + d.target_item : ""].filter(Boolean).join(" | ");
+        const maxU = Number(d.max_uses_per_pharm || 0);
+        const usesLbl = maxU === 1 ? "مرة واحدة" : (maxU === 2 ? "مرتان" : (maxU > 2 ? `${maxU} مرات` : "استخدام مفتوح"));
+        const expLbl = d.expires_at ? ("حتى " + formatExpiryReadableV46(d.expires_at)) : "مدة مفتوحة";
+        const conds = [d.min_orders_count > 0 ? ("طلب #" + d.min_orders_count) : "", d.min_order_amount > 0 ? ("حد أدنى " + fmtInt(d.min_order_amount)) : "", usesLbl, expLbl].filter(Boolean).join(" • ");
+        const statusHtml = !isAct
+          ? `<span style="color:#dc2626;font-weight:800;">⏸️ موقوف</span>`
+          : (!isNotExp
+              ? `<span style="color:#b45309;font-weight:900;background:#fef3c7;padding:2px 7px;border-radius:99px;font-size:11px;">⌛ منتهي تلقائياً</span>`
+              : `<span style="color:#059669;font-weight:900;">🟢 فعّال</span>`);
+        return `<tr style="${(!isAct || !isNotExp) ? 'opacity:0.68;background:#fef2f2;' : ''}">
+          <td>${i + 1}</td>
+          <td style="font-weight:800;">${modeLbls[d.mode] || d.mode}</td>
+          <td><b>${escHtml(d.title || '')}</b>${d.code ? `<div style="margin-top:2px;"><span class="disc-code-pill">${escHtml(d.code)}</span></div>` : ''}</td>
+          <td style="font-weight:900;color:#dc2626;">${escHtml(valStr)}</td>
+          <td style="font-size:11.5px;">${escHtml(scope)}</td>
+          <td style="font-size:11.5px;">${escHtml(conds)}</td>
+          <td style="text-align:center;">${statusHtml}</td>
+          <td>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <button class="btn btn-amber" style="padding:3px 7px;font-size:11px;" title="إرسال إشعار فوري بهذا العرض" onclick="pushDiscountNotifById('${d.discount_id}')">📤</button>
+              <button class="btn btn-blue" style="padding:3px 7px;font-size:11px;" onclick="editAppDiscountRule('${d.discount_id}')">تعديل</button>
+              <button class="btn ${isAct ? 'btn-slate' : 'btn-green'}" style="padding:3px 7px;font-size:11px;" onclick="toggleAppDiscountActive('${d.discount_id}', ${!isAct})">${isAct ? 'إيقاف' : 'تفعيل'}</button>
+              <button class="btn btn-red" style="padding:3px 7px;font-size:11px;" onclick="deleteAppDiscountRule('${d.discount_id}')">🗑️</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join("")
+    : `<tr><td colspan="8" style="text-align:center;color:#64748b;padding:16px;">لا توجد حسومات مسجلة بعد — أنشئ أول عرض حسم من النموذج أعلاه.</td></tr>`;
+};
+
+// Upgrade Product Multi-Offers row editor & save to include exact expiry datetime + quick presets!
+addMultiOfferRowUI = function(prefill = null) {
+  const tb = document.getElementById("moRowsTbody");
+  const idx = tb.children.length + 1;
+  const tr = document.createElement("tr");
+  const o = prefill || { label: "عرض إضافي", type: "exceptional", qty: 20, bonus: 3, extra_disc_pct: 0, audience: "all", expires_at: "" };
+  const expVal = normalizeDatetimeLocalInputVal(o.expires_at);
+  tr.innerHTML = `
+    <td style="text-align:center;font-weight:800;">${idx}</td>
+    <td><input class="input mo-lbl" value="${escHtml(o.label || '')}" style="width:125px;" placeholder="أساسي / استثنائي"></td>
+    <td><select class="select mo-type" style="width:105px;"><option value="basic" ${o.type==='basic'?'selected':''}>🎁 أساسي</option><option value="exceptional" ${o.type==='exceptional'?'selected':''}>🌟 استثنائي</option></select></td>
+    <td><input type="number" min="1" class="input mo-qty" value="${Number(o.qty || 10)}" style="width:72px;font-weight:800;text-align:center;"></td>
+    <td><input type="number" min="0" class="input mo-bon" value="${Number(o.bonus || 0)}" style="width:72px;font-weight:800;text-align:center;"></td>
+    <td><input type="number" min="0" step="any" class="input mo-disc" value="${Number(o.extra_disc_pct || 0)}" style="width:68px;font-weight:800;text-align:center;"></td>
+    <td><select class="select mo-aud" style="width:115px;"><option value="all" ${o.audience==='all'?'selected':''}>الكل</option><option value="pharm_app" ${o.audience==='pharm_app'?'selected':''}>الصيدلي فقط</option><option value="rep" ${o.audience==='rep'?'selected':''}>المندوب فقط</option></select></td>
+    <td>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <select class="select" style="width:92px;font-size:11px;padding:4px;" onchange="setMoRowDuration(this)">
+          <option value="-1">مدة سريعة</option>
+          <option value="0">♾️ مفتوح</option>
+          <option value="24">24 ساعة</option>
+          <option value="72">3 أيام</option>
+          <option value="168">أسبوع</option>
+        </select>
+        <input type="datetime-local" class="input mo-exp" value="${escHtml(expVal)}" style="width:162px;font-size:11px;padding:4px;">
+      </div>
+    </td>
+    <td style="text-align:center;"><button class="btn btn-red" style="padding:3px 7px;font-size:11px;" onclick="this.closest('tr').remove()">✕</button></td>`;
+  tb.appendChild(tr);
+};
+
+saveSelectedItemMultiOffers = async function() {
+  const val = document.getElementById("moItemSel")?.value || "";
+  const [company_name, item_name] = val.split("||");
+  if (!item_name) { alert("اختر صنفاً أولاً"); return; }
+  const offers = [...document.querySelectorAll("#moRowsTbody tr")].map(tr => {
+    const rawExp = (tr.querySelector(".mo-exp")?.value || "").trim();
+    const expIso = rawExp ? rawExp.replace("T", " ") + (rawExp.length === 16 ? ":00" : "") : "";
+    return {
+      label: (tr.querySelector(".mo-lbl")?.value || "").trim() || "عرض",
+      type: tr.querySelector(".mo-type")?.value || "basic",
+      qty: Math.max(1, Number(tr.querySelector(".mo-qty")?.value || 1)),
+      bonus: Math.max(0, Number(tr.querySelector(".mo-bon")?.value || 0)),
+      extra_disc_pct: Math.max(0, Number(tr.querySelector(".mo-disc")?.value || 0)),
+      audience: tr.querySelector(".mo-aud")?.value || "all",
+      expires_at: expIso
+    };
+  });
+  showToast(`⏳ جاري حفظ ${fmtInt(offers.length)} عروض للصنف [${item_name}]...`);
+  const res = await apiPost({ action: "admin_save_product_offers", company_name, item_name, offers });
+  if (res.ok) {
+    showToast("✅ تم حفظ العروض المتعددة المؤقتة وتحديث تطبيق الصيدلي والمندوب!");
+    await loadAllData(true);
+  } else {
+    alert("تعذر الحفظ: " + (res.message || "تأكد من تحديث السيرفر إلى V31"));
+  }
+};
+
+// Upgrade sendPharmacyNotification to include promo_code & auto-expiry duration!
+sendPharmacyNotification = async function() {
+  const type = document.getElementById("paNotifType")?.value || "offer";
+  const title = (document.getElementById("paNotifTitle")?.value || "").trim();
+  const body = (document.getElementById("paNotifBody")?.value || "").trim();
+  const promo_code = (document.getElementById("paNotifPromoCode")?.value || "").trim().toUpperCase();
+  const durH = Number(document.getElementById("paNotifDuration")?.value || 0);
+  const rawExp = durH > 0 ? formatDatetimeLocalFromNow(durH) : "";
+  const expires_at = rawExp ? (rawExp.replace("T", " ") + ":00") : "";
+  if (!title && !body) { alert("أدخل عنوان أو نص الإشعار أولاً"); return; }
+  showToast("⏳ جاري إرسال الإشعار لتطبيق الصيادلة...");
+  const res = await apiPost({ action: "admin_save_pharmacy_notification", type, title, body, promo_code, expires_at });
+  if (res.ok) {
+    document.getElementById("paNotifTitle").value = "";
+    document.getElementById("paNotifBody").value = "";
+    if (document.getElementById("paNotifPromoCode")) document.getElementById("paNotifPromoCode").value = "";
+    showToast(durH > 0 ? `✅ تم نشر الإشعار وسيختفي تلقائياً بعد ${durH >= 24 ? (durH / 24) + ' يوم' : durH + ' ساعة'}!` : "✅ تم نشر الإشعار وسيظهر للصيادلة فوراً!");
+    await loadAllData(true);
+    if (typeof renderPharmacyNotificationsAdmin === "function") renderPharmacyNotificationsAdmin();
+  }
+};
 
 </script>
 </body>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'isc-talab-rep-v23';
+const CACHE_NAME = 'isc-talab-rep-v23-1';
 const SHELL_FILES = [
   './',
   './index.html',

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'isc-talab-admin-v45';
+const CACHE_NAME = 'isc-talab-admin-v46';
 const SHELL_FILES = [
   './admin.html',
   './manifest-admin.json',
