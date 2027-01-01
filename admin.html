@@ -3954,8 +3954,9 @@
 <div id="piSuggestBox" class="pi-suggest-box"></div>
 <div class="toast" id="toast"></div>
 
+<script src="./config.js"></script>
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbxXX-qw_H4-hb4zmgDQ5uca_r2JXRA0z-w-ft6g59msv8DYcDo1LIzjtihgG-keDBy_/exec";
+const API_URL = ((window.SKINITY_CONFIG && window.SKINITY_CONFIG.API_URL) || window.ISC_API_URL || "https://script.google.com/macros/s/AKfycbxXX-qw_H4-hb4zmgDQ5uca_r2JXRA0z-w-ft6g59msv8DYcDo1LIzjtihgG-keDBy_/exec").trim();
 let adminPassword = "";
 let db = { settings: {}, entities: [], reps: [], blocks: [], regions: [], pharmacies: [], products: [], quotas: [], orders: [], payments: [] };
 let activeRepFilter = "الكل";

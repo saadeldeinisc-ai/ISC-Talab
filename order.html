@@ -685,8 +685,9 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="./config.js"></script>
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbxXX-qw_H4-hb4zmgDQ5uca_r2JXRA0z-w-ft6g59msv8DYcDo1LIzjtihgG-keDBy_/exec";
+const API_URL = ((window.SKINITY_CONFIG && window.SKINITY_CONFIG.API_URL) || window.ISC_API_URL || "https://script.google.com/macros/s/AKfycbxXX-qw_H4-hb4zmgDQ5uca_r2JXRA0z-w-ft6g59msv8DYcDo1LIzjtihgG-keDBy_/exec").trim();
 let profile = JSON.parse(localStorage.getItem("ISC_PHARM_PROFILE_V4") || localStorage.getItem("ISC_PHARM_PROFILE") || "null") || { pharmacy_name: "", region_name: "", address: "", phone: "" };
 let catalog = { warehouse_name: "شركة ISC التجارية", warehouse_logo: "", warehouse_phone: "", companies: [], products: [], balance: 0, rep_name: "", orders: [], notifications: [], discounts: [], app_orders_this_month: 0, total_saved: 0, loyalty_config: null, loyalty_card: null, completed_cards_count: 0 };
 let cart = JSON.parse(localStorage.getItem("ISC_PHARM_CART_V4") || "{}");

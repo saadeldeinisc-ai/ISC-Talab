@@ -1,6 +1,7 @@
-const CACHE_NAME = 'isc-talab-admin-v48';
+const CACHE_NAME = 'isc-talab-admin-v49';
 const SHELL_FILES = [
   './admin.html',
+  './config.js',
   './manifest-admin.json',
   './icon-180.png',
   './icon-192.png',
@@ -17,7 +18,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME && k.startsWith('isc-admin-pwa-')).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE_NAME && (k.startsWith('isc-admin-pwa-') || k.startsWith('isc-talab-admin-'))).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
@@ -26,6 +27,20 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || req.url.includes('script.google.com') || req.url.includes('googleusercontent.com')) {
+    return;
+  }
+  if (req.url.includes('config.js')) {
+    event.respondWith(
+      fetch(new Request(req.url, { cache: 'no-store' }))
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./config.js', copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match('./config.js'))
+    );
     return;
   }
   event.respondWith(
