@@ -933,6 +933,8 @@
     <input type="password" id="admPass" class="input" placeholder="كلمة المرور (المدير: 123)" style="width:100%;margin-bottom:10px;text-align:center;" onkeydown="if(event.key==='Enter')loginAdmin()">
     <div id="admErr" style="color:#dc2626;font-size:13px;font-weight:700;min-height:20px;margin-bottom:8px;"></div>
     <button class="btn btn-blue" style="width:100%;padding:11px;font-size:14px;" onclick="loginAdmin()">دخول ومزامنة</button>
+    <button class="btn btn-amber" id="btnOfflineLocalOpen" style="display:none;width:100%;padding:9px;font-size:13px;margin-top:8px;" onclick="requestOfflineLocalMirror()">📂 فتح آخر نسخة محفوظة على الهارد (أوفلاين)</button>
+    <div id="loginBackupHint" style="font-size:11.5px;color:#059669;font-weight:700;margin-top:8px;min-height:16px;"></div>
   </div>
 </div>
 
@@ -1001,6 +1003,10 @@
 
   <!-- المساحة الرئيسية -->
   <main class="main-area">
+    <div id="offlineModeBanner" style="display:none;background:linear-gradient(135deg,#92400e,#b45309);color:#fff;border-radius:12px;padding:9px 14px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:800;box-shadow:0 4px 14px rgba(180,83,9,0.28);">
+      <span id="offlineBannerText">⚠️ وضع القراءة أوفلاين — يتم عرض آخر نسخة محفوظة محلياً على الهارد.</span>
+      <button class="btn btn-green" style="padding:5px 12px;font-size:12px;" onclick="retryReconnectOnline()">🔄 إعادة الاتصال بالسحابة</button>
+    </div>
     <!-- 1. الترويسة العلوية الموحدة (سطر واحد أنيق) -->
     <div class="top-header-bar">
       <div class="th-brand">
@@ -1015,6 +1021,7 @@
 
       <div class="th-actions">
         <button class="btn btn-teal" onclick="loadAllData()">🔄 مزامنة</button>
+        <button class="btn btn-soft" id="desktopBackupPill" style="display:none;background:#ecfdf5;border-color:#6ee7b7;color:#065f46;font-size:11.5px;padding:6px 10px;" onclick="openBackupRestoreModal()" title="إدارة الحفظ التلقائي على الهارد واستعادة النسخة الاحتياطية">💾 محفوظ على الهارد</button>
         <span class="auto-sync-chip" title="المزامنة التلقائية">
           ⏱️
           <select id="autoSyncIntervalSel" onchange="configureAutoSync()">
@@ -1082,6 +1089,7 @@
             </div>
             <div class="dd-sep"></div>
             <button class="dd-item" onclick="closeAllDropdowns();openProgramSettingsModal()">🖨️ إعدادات البرنامج والطباعة</button>
+            <button class="dd-item" onclick="closeAllDropdowns();openBackupRestoreModal()">🛡️ الحفظ التلقائي على الهارد والاستعادة الكاملة</button>
             <button class="dd-item" onclick="closeAllDropdowns();exportFullJsonBackup()">💾 نسخ احتياطي فوري (JSON)</button>
             <button class="dd-item" onclick="closeAllDropdowns();exportFullExcelBackup()">📊 نسخ احتياطي شامل (Excel)</button>
             <button class="dd-item" data-perm="manage_settings" onclick="closeAllDropdowns();openAppUpdatesModal()">🚀 إدارة إصدارات التطبيقات والتحديث الإجباري</button>
@@ -3876,6 +3884,69 @@
       <input id="qdaDistManual" class="input" style="width:100%;" placeholder="اسم الموزع إذا لم يكن بالقائمة...">
     </div>
     <button class="btn btn-green" style="width:100%;padding:11px;font-size:14px;" onclick="confirmQuickDistAssign()">🚚 تأكيد التسليم للموزّع (يظهر للصيدلي: جاري التوصيل)</button>
+  </div>
+</div>
+
+
+<!-- نافذة الحفظ التلقائي على الهارد واستعادة النسخة الاحتياطية الكاملة (V48) -->
+<div class="modal-bg" id="restoreBackupModal">
+  <div class="modal" style="max-width:680px;">
+    <h3>
+      <span>🛡️ الحفظ التلقائي على الهارد واستعادة النسخة الاحتياطية الكاملة</span>
+      <button class="btn btn-slate" onclick="closeModal('restoreBackupModal')">إغلاق</button>
+    </h3>
+
+    <div class="section-box" style="background:linear-gradient(135deg,#ecfdf5,#f0f9ff);border-color:#6ee7b7;">
+      <div class="section-hd">
+        <b style="color:#065f46;">1) الحفظ التلقائي الصامت على الهارد (مرآة محلية آمنة):</b>
+        <span id="bkModeBadge" style="font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:99px;background:#e0f2fe;color:#0369a1;">وضع المتصفح</span>
+      </div>
+      <div id="bkDesktopInfoBox" style="font-size:12.5px;color:#0f172a;line-height:1.75;margin-bottom:10px;background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:9px 12px;">
+        عند تشغيل النظام من <b>برنامج سطح المكتب (EXE)</b>، يتم حفظ نسخة كاملة صامتة على الهارد تلقائياً عند كل مزامنة وقبل إغلاق البرنامج (مع الاحتفاظ بآخر 60 يوماً دون حذف).
+      </div>
+      <div class="toolbar-row">
+        <button class="btn btn-green" onclick="triggerManualBackupNow()">💾 حفظ نسخة كاملة الآن</button>
+        <button class="btn btn-blue" id="btnOpenDiskFolder" style="display:none;" onclick="openDesktopBackupFolder()">📂 فتح مجلد النسخ على الهارد</button>
+        <button class="btn btn-soft" id="btnChangeDiskFolder" style="display:none;" onclick="chooseDesktopBackupFolder()">📁 تغيير مجلد الحفظ</button>
+        <button class="btn btn-teal" onclick="exportFullExcelBackup()">📊 تصدير نسخة إكسل شاملة</button>
+      </div>
+    </div>
+
+    <div class="section-box" style="background:#fffbeb;border-color:#fcd34d;margin-bottom:0;">
+      <div class="section-hd">
+        <b style="color:#92400e;">2) استعادة كاملة للبيانات إلى السحابة (Restore من ملف JSON):</b>
+      </div>
+      <p style="font-size:12.5px;color:#334155;margin:0 0 10px 0;line-height:1.6;">
+        استعد كامل بياناتك (الصيدليات، الأرصدة، الفواتير، الدفعات، الأصناف، الموردون، المندوبون، المناطق، الحسابات، والحسومات) إلى جدول Google Sheets الحالي أو إلى حساب جديد بضغطة واحدة.
+        <br><b style="color:#065f46;">🛡️ حماية تلقائية:</b> يأخذ السيرفر نسخة احتياطية فورية في Google Drive قبل بدء الاستعادة.
+      </p>
+
+      <div class="toolbar-row" style="margin-bottom:10px;">
+        <input type="file" id="restoreJsonFileInp" accept=".json,application/json" style="display:none;" onchange="handleRestoreFilePicked(this)">
+        <button class="btn btn-indigo" onclick="document.getElementById('restoreJsonFileInp').click()">📄 اختيار ملف نسخة احتياطية (.json) من جهازك</button>
+        <button class="btn btn-amber" id="btnLoadMirrorForRestore" style="display:none;" onclick="loadLatestLocalMirrorForRestore()">⚡ تحميل أحدث نسخة محفوظة تلقائياً من الهارد</button>
+      </div>
+
+      <div id="restorePreviewBox" style="display:none;background:#ffffff;border:1.5px solid #0284c7;border-radius:10px;padding:11px 13px;margin-bottom:10px;">
+        <div id="restorePreviewMeta" style="font-size:12.5px;font-weight:900;color:#0f172a;margin-bottom:7px;"></div>
+        <div id="restorePreviewGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-bottom:10px;"></div>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#0f172a;cursor:pointer;margin-bottom:10px;">
+          <input type="checkbox" id="chkRestoreSettings" checked> استعادة الإعدادات العامة (اسم المستودع، سعر الصرف، المستخدمين، وبطاقة الولاء)
+        </label>
+        <button class="btn btn-red" id="btnExecuteFullRestore" style="width:100%;padding:11px;font-size:14px;" onclick="executeFullCloudRestore()">🔄 بدء الاستعادة الكاملة إلى السحابة الآن</button>
+      </div>
+
+      <div id="restoreProgressWrap" style="display:none;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:900;margin-bottom:5px;">
+          <span id="restoreProgressStatus">جاري التجهيز...</span>
+          <span id="restoreProgressPct" style="direction:ltr;color:#0284c7;">0%</span>
+        </div>
+        <div style="width:100%;height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;">
+          <div id="restoreProgressBar" style="width:0%;height:100%;background:linear-gradient(90deg,#0284c7,#059669);transition:width 0.25s ease;"></div>
+        </div>
+        <div id="restoreProgressLog" style="margin-top:8px;max-height:110px;overflow-y:auto;font-size:11.5px;color:#334155;line-height:1.6;"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -15875,6 +15946,424 @@ sendPharmacyNotification = async function() {
     if (typeof renderPharmacyNotificationsAdmin === "function") renderPharmacyNotificationsAdmin();
   }
 };
+
+
+// ==================== V48: الحفظ التلقائي الصامت على الهارد (EXE) + وضع الأوفلاين + الاستعادة الكاملة للسحابة ====================
+let desktopBackupInfo = { isDesktop: false, folder: "", hasMirror: false, lastSaved: "", dailyCount: 0 };
+let parsedRestoreBackup = null;
+let isOfflineReadOnlyMode = false;
+let lastSilentBackupMs = 0;
+let pendingLocalBackupPurpose = "offline";
+
+function isRunningInDesktopExe() {
+  return Boolean(window.chrome && window.chrome.webview && typeof window.chrome.webview.postMessage === "function");
+}
+
+function buildCurrentBackupEnvelope() {
+  return {
+    exported_at: getOfficialDateTimeStr(),
+    version: "V38_Full",
+    warehouse_name: (db && db.settings && db.settings.warehouse_name) ? db.settings.warehouse_name : "SKINITY",
+    data: db
+  };
+}
+
+function triggerDesktopSilentBackup(reason = "sync", forceNow = false) {
+  if (!isRunningInDesktopExe() || isOfflineReadOnlyMode) return false;
+  if (!db || !db.settings || Object.keys(db.settings).length === 0) return false;
+  const now = Date.now();
+  if (!forceNow && (now - lastSilentBackupMs < 8000)) return false;
+  lastSilentBackupMs = now;
+  try {
+    window.chrome.webview.postMessage(JSON.stringify({
+      cmd: "SAVE_LOCAL_BACKUP",
+      reason: reason,
+      payload: buildCurrentBackupEnvelope()
+    }));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+window.getBackupPayloadForDesktopExit = function() {
+  if (isOfflineReadOnlyMode || !db || !db.settings || Object.keys(db.settings).length === 0) return "";
+  try { return JSON.stringify(buildCurrentBackupEnvelope()); } catch (e) { return ""; }
+};
+
+function requestDesktopBackupInfo() {
+  if (!isRunningInDesktopExe()) return;
+  try { window.chrome.webview.postMessage(JSON.stringify({ cmd: "GET_LOCAL_BACKUP_INFO" })); } catch (e) {}
+}
+
+window.onDesktopBackupInfo = function(info) {
+  desktopBackupInfo = Object.assign({ isDesktop: true }, info || {});
+  updateDesktopBackupUI();
+};
+
+window.onDesktopBackupSaved = function(res) {
+  if (!res || !res.ok) return;
+  desktopBackupInfo.isDesktop = true;
+  desktopBackupInfo.hasMirror = true;
+  if (res.folder) desktopBackupInfo.folder = res.folder;
+  if (res.time) desktopBackupInfo.lastSaved = res.time;
+  if (res.dailyCount !== undefined) desktopBackupInfo.dailyCount = res.dailyCount;
+  updateDesktopBackupUI();
+  if (res.reason === "manual") {
+    showToast(`✅ تم حفظ النسخة على الهارد داخل: ${res.folder || ''}`);
+  }
+};
+
+function updateDesktopBackupUI() {
+  const isDesk = desktopBackupInfo.isDesktop || isRunningInDesktopExe();
+  const pill = document.getElementById("desktopBackupPill");
+  if (pill && isDesk) {
+    pill.style.display = "inline-flex";
+    pill.textContent = desktopBackupInfo.lastSaved
+      ? `💾 محفوظ على الهارد (${String(desktopBackupInfo.lastSaved).slice(11, 16) || desktopBackupInfo.lastSaved})`
+      : "💾 الحفظ على الهارد فعّال";
+  }
+  const offBtn = document.getElementById("btnOfflineLocalOpen");
+  const hint = document.getElementById("loginBackupHint");
+  if (offBtn && isDesk && desktopBackupInfo.hasMirror) {
+    offBtn.style.display = "block";
+    if (hint && desktopBackupInfo.lastSaved) {
+      hint.textContent = `✓ آخر نسخة محفوظة محلياً على الهارد: ${desktopBackupInfo.lastSaved}`;
+    }
+  }
+
+  const badge = document.getElementById("bkModeBadge");
+  const infoBox = document.getElementById("bkDesktopInfoBox");
+  const bOpen = document.getElementById("btnOpenDiskFolder");
+  const bChg = document.getElementById("btnChangeDiskFolder");
+  const bMir = document.getElementById("btnLoadMirrorForRestore");
+
+  if (isDesk) {
+    if (badge) { badge.textContent = "🖥️ برنامج سطح المكتب EXE (حفظ تلقائي مفعّل)"; badge.style.background = "#dcfce7"; badge.style.color = "#166534"; }
+    if (bOpen) bOpen.style.display = "inline-block";
+    if (bChg) bChg.style.display = "inline-block";
+    if (bMir && desktopBackupInfo.hasMirror) bMir.style.display = "inline-block";
+    if (infoBox) {
+      infoBox.innerHTML = `
+        <div><b>📂 مجلد الحفظ التلقائي على الهارد:</b> <span dir="ltr" style="font-family:Consolas;color:#0369a1;font-weight:800;">${escHtml(desktopBackupInfo.folder || 'D:\\SKINITY_Backups')}</span></div>
+        <div><b>🕒 آخر حفظ تلقائي صامت:</b> <span dir="ltr" style="font-family:Consolas;font-weight:800;color:#059669;">${escHtml(desktopBackupInfo.lastSaved || 'سيُحفظ مع أول مزامنة')}</span></div>
+        <div><b>🗂️ عدد النسخ اليومية المحفوظة:</b> <b>${fmtInt(desktopBackupInfo.dailyCount || 0)}</b> نسخة (يحتفظ بآخر 60 يوماً تلقائياً + مرآة فورية).</div>`;
+    }
+  } else {
+    if (badge) { badge.textContent = "🌐 وضع المتصفح (نسخ يدوي + استعادة سحابية)"; badge.style.background = "#e0f2fe"; badge.style.color = "#0369a1"; }
+    if (bOpen) bOpen.style.display = "none";
+    if (bChg) bChg.style.display = "none";
+    if (bMir) bMir.style.display = "none";
+  }
+}
+
+function openBackupRestoreModal() {
+  requestDesktopBackupInfo();
+  updateDesktopBackupUI();
+  const pw = document.getElementById("restoreProgressWrap");
+  if (pw) pw.style.display = "none";
+  openModal("restoreBackupModal");
+}
+
+function triggerManualBackupNow() {
+  if (isRunningInDesktopExe()) {
+    const ok = triggerDesktopSilentBackup("manual", true);
+    if (!ok) showToast("⚠️ يرجى تسجيل الدخول والمزامنة أولاً قبل أخذ النسخة");
+  } else {
+    exportFullJsonBackup();
+  }
+}
+
+function openDesktopBackupFolder() {
+  if (!isRunningInDesktopExe()) return;
+  try { window.chrome.webview.postMessage(JSON.stringify({ cmd: "OPEN_BACKUP_FOLDER" })); } catch (e) {}
+}
+
+function chooseDesktopBackupFolder() {
+  if (!isRunningInDesktopExe()) return;
+  try { window.chrome.webview.postMessage(JSON.stringify({ cmd: "CHOOSE_BACKUP_FOLDER" })); } catch (e) {}
+}
+
+function requestOfflineLocalMirror() {
+  if (!isRunningInDesktopExe()) { alert("هذه الميزة تعمل من داخل برنامج سطح المكتب EXE."); return; }
+  pendingLocalBackupPurpose = "offline";
+  try { window.chrome.webview.postMessage(JSON.stringify({ cmd: "LOAD_LATEST_LOCAL_BACKUP" })); } catch (e) {}
+}
+
+function loadLatestLocalMirrorForRestore() {
+  if (!isRunningInDesktopExe()) return;
+  pendingLocalBackupPurpose = "restore";
+  showToast("⏳ جاري قراءة أحدث نسخة محفوظة من الهارد...");
+  try { window.chrome.webview.postMessage(JSON.stringify({ cmd: "LOAD_LATEST_LOCAL_BACKUP" })); } catch (e) {}
+}
+
+window.onDesktopLocalBackupLoaded = function(ok, rawJsonStr, errMsg) {
+  if (!ok || !rawJsonStr) {
+    alert(errMsg || "لم يتم العثور على نسخة محلية محفوظة على الهارد بعد.");
+    return;
+  }
+  try {
+    const obj = JSON.parse(rawJsonStr);
+    if (pendingLocalBackupPurpose === "restore") {
+      inspectAndPreviewRestorePayload(obj, "أحدث نسخة تلقائية على الهارد (SKINITY_Latest_Mirror.json)");
+    } else {
+      const dataObj = (obj && obj.data && typeof obj.data === "object") ? obj.data : obj;
+      if (!dataObj || !dataObj.pharmacies) { alert("ملف النسخة المحلية غير مكتمل."); return; }
+      db = dataObj;
+      isOfflineReadOnlyMode = true;
+      currentUser = { username: "offline", fullname: "وضع أوفلاين (قراءة)", job_title: "نسخة الهارد", is_main_admin: true, perms: {} };
+      document.getElementById("adminLogin").classList.add("hidden");
+      const ban = document.getElementById("offlineModeBanner");
+      const banTxt = document.getElementById("offlineBannerText");
+      if (ban) ban.style.display = "flex";
+      if (banTxt) banTxt.textContent = `⚠️ وضع القراءة أوفلاين — يتم عرض آخر نسخة محفوظة محلياً بتاريخ: ${obj.exported_at || desktopBackupInfo.lastSaved || 'غير محدد'}`;
+      renderLogo();
+      renderAll();
+      applyUserPermissionsUI();
+      showToast("📂 تم فتح آخر نسخة محفوظة على الهارد بنجاح (وضع أوفلاين)");
+    }
+  } catch (e) {
+    alert("تعذر قراءة ملف النسخة المحلية: " + e.message);
+  }
+};
+
+function retryReconnectOnline() {
+  isOfflineReadOnlyMode = false;
+  const ban = document.getElementById("offlineModeBanner");
+  if (ban) ban.style.display = "none";
+  document.getElementById("adminLogin").classList.remove("hidden");
+  document.getElementById("admErr").textContent = "أدخل كلمة المرور لإعادة الاتصال والمزامنة مع السحابة";
+}
+
+exportFullJsonBackup = function() {
+  const payload = buildCurrentBackupEnvelope();
+  if (isRunningInDesktopExe()) {
+    triggerDesktopSilentBackup("manual", true);
+  }
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `SKINITY_Full_Backup_${getOfficialDateStr()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  showToast("✅ تم حفظ وتنزيل النسخة الاحتياطية الكاملة (JSON)!");
+};
+
+const _origLoadAllDataV48 = loadAllData;
+loadAllData = async function(silent = false) {
+  await _origLoadAllDataV48(silent);
+  if (!isOfflineReadOnlyMode && db && db.settings) {
+    triggerDesktopSilentBackup("sync", false);
+  }
+};
+
+const _origLoginAdminV48 = loginAdmin;
+loginAdmin = async function() {
+  await _origLoginAdminV48();
+  if (!document.getElementById("adminLogin").classList.contains("hidden")) {
+    requestDesktopBackupInfo();
+  } else {
+    isOfflineReadOnlyMode = false;
+    const ban = document.getElementById("offlineModeBanner");
+    if (ban) ban.style.display = "none";
+    triggerDesktopSilentBackup("sync", true);
+  }
+};
+
+function handleRestoreFilePicked(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = (e) => {
+    try {
+      const obj = JSON.parse(String(e.target.result || ""));
+      inspectAndPreviewRestorePayload(obj, f.name);
+    } catch (err) {
+      alert("الملف المحدد ليس ملف نسخة احتياطية JSON صالحاً:\n" + err.message);
+    }
+  };
+  r.readAsText(f, "utf-8");
+  inp.value = "";
+}
+
+function inspectAndPreviewRestorePayload(obj, sourceName) {
+  const dataObj = (obj && obj.data && typeof obj.data === "object") ? obj.data : obj;
+  if (!dataObj || typeof dataObj !== "object" || (!Array.isArray(dataObj.pharmacies) && !Array.isArray(dataObj.products) && !Array.isArray(dataObj.orders))) {
+    alert("هذا الملف لا يحتوي على جداول بيانات النظام (pharmacies / products / orders).");
+    return;
+  }
+  parsedRestoreBackup = {
+    exported_at: obj.exported_at || "غير محدد",
+    warehouse_name: obj.warehouse_name || (dataObj.settings && dataObj.settings.warehouse_name) || "—",
+    sourceName: sourceName,
+    data: dataObj
+  };
+
+  const countPairs = [
+    ["🏥 الصيدليات", (dataObj.pharmacies || []).length],
+    ["📦 الفواتير والطلبيات", (dataObj.orders || []).length],
+    ["💵 الدفعات", (dataObj.payments || []).length],
+    ["💊 الأصناف", (dataObj.products || []).length],
+    ["🏭 الوكالات", (dataObj.entities || []).length],
+    ["👥 المندوبون", (dataObj.reps || []).length],
+    ["🗺️ المناطق", (dataObj.regions || []).length],
+    ["🧱 الكتل", (dataObj.blocks || []).length],
+    ["🏢 الموردون", (dataObj.suppliers || []).length],
+    ["🛒 المشتريات", (dataObj.purchases || []).length],
+    ["🚚 الموزعون", (dataObj.distributors || []).length],
+    ["📱 حسابات الصيادلة", (dataObj.pharmacy_app_users || []).length],
+    ["🎟️ الحسومات", (dataObj.app_discounts || []).length],
+    ["🏅 بطاقات الولاء", (dataObj.loyalty_cards || []).length]
+  ];
+
+  document.getElementById("restorePreviewMeta").innerHTML =
+    `✅ تم فحص الملف: <span style="color:#0284c7;">${escHtml(sourceName)}</span><br>` +
+    `🏢 المستودع: <b>${escHtml(parsedRestoreBackup.warehouse_name)}</b> &nbsp;|&nbsp; 📅 تاريخ النسخة: <span dir="ltr">${escHtml(parsedRestoreBackup.exported_at)}</span>`;
+
+  document.getElementById("restorePreviewGrid").innerHTML = countPairs.map(([lbl, cnt]) =>
+    `<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:6px 8px;text-align:center;">
+      <div style="font-size:11px;color:#475569;font-weight:700;">${lbl}</div>
+      <div style="font-size:15px;font-weight:900;color:#0f172a;">${fmtInt(cnt)}</div>
+    </div>`
+  ).join("");
+
+  document.getElementById("restorePreviewBox").style.display = "block";
+  showToast("✅ تم فحص ملف النسخة الاحتياطية — جاهز للاستعادة");
+}
+
+async function executeFullCloudRestore() {
+  if (!parsedRestoreBackup || !parsedRestoreBackup.data) {
+    alert("اختر ملف النسخة الاحتياطية أولاً.");
+    return;
+  }
+  if (isOfflineReadOnlyMode) {
+    alert("أنت حالياً في وضع الأوفلاين — يرجى الاتصال بالإنترنت وتسجيل الدخول بالسحابة أولاً لتنفيذ الاستعادة.");
+    return;
+  }
+  const d = parsedRestoreBackup.data;
+  const restoreSettings = Boolean(document.getElementById("chkRestoreSettings")?.checked);
+
+  if (!confirm(
+    `تأكيد نهائي للاستعادة الكاملة إلى السحابة:\n` +
+    `• المصدر: ${parsedRestoreBackup.sourceName}\n` +
+    `• تاريخ النسخة: ${parsedRestoreBackup.exported_at}\n` +
+    `• الصيدليات: ${fmtInt((d.pharmacies || []).length)} | الطلبيات: ${fmtInt((d.orders || []).length)} | الأصناف: ${fmtInt((d.products || []).length)}\n\n` +
+    `سيقوم السيرفر بحفظ نسخة أمان تلقائية على Google Drive أولاً ثم استبدال بيانات السحابة بهذه النسخة.\nهل تريد المتابعة؟`
+  )) return;
+
+  const btn = document.getElementById("btnExecuteFullRestore");
+  const pWrap = document.getElementById("restoreProgressWrap");
+  const pBar = document.getElementById("restoreProgressBar");
+  const pPct = document.getElementById("restoreProgressPct");
+  const pStat = document.getElementById("restoreProgressStatus");
+  const pLog = document.getElementById("restoreProgressLog");
+
+  btn.disabled = true;
+  btn.textContent = "⏳ جاري الاستعادة الكاملة...";
+  pWrap.style.display = "block";
+  pLog.innerHTML = "";
+  const addLog = (line) => { pLog.innerHTML += `<div>${line}</div>`; pLog.scrollTop = pLog.scrollHeight; };
+  const setProg = (pct, msg) => {
+    const c = Math.min(100, Math.max(0, Math.round(pct)));
+    pBar.style.width = c + "%";
+    pPct.textContent = c + "%";
+    pStat.textContent = msg;
+  };
+
+  try {
+    setProg(5, "🛡️ أخذ نسخة أمان على Google Drive واستعادة الإعدادات...");
+    addLog("• جاري أخذ نسخة احتياطية وقائية في Google Drive...");
+    const prep = await apiPost({
+      action: "admin_restore_prepare",
+      restore_settings: restoreSettings,
+      settings: restoreSettings ? (d.settings || {}) : null
+    });
+    if (!prep || !prep.ok) {
+      throw new Error(prep?.message || "تعذر التجهيز — تأكد من نشر كود السيرفر السحابي V33 أولاً.");
+    }
+    addLog("✅ تم حفظ نسخة الأمان وتجهيز الإعدادات.");
+
+    const sheetSpecs = [
+      ["entities", "الوكالات والشركات"],
+      ["reps", "المندوبون"],
+      ["blocks", "الكتل الجغرافية"],
+      ["regions", "المناطق"],
+      ["pharmacies", "الصيدليات والعملاء"],
+      ["products", "الأصناف والمخزون"],
+      ["quotas", "حصص المندوبين"],
+      ["orders", "الفواتير والطلبيات"],
+      ["payments", "الدفعات المالية"],
+      ["suppliers", "الموردون"],
+      ["purchases", "فواتير المشتريات"],
+      ["supplier_payments", "دفعات الموردين"],
+      ["expenses", "المصاريف التشغيلية"],
+      ["distributors", "الموزعون"],
+      ["pharmacy_app_users", "حسابات تطبيق الصيادلة"],
+      ["pharmacy_notifications", "إشعارات الصيادلة"],
+      ["payroll_archive", "أرشيف الرواتب"],
+      ["owner_capital", "رأس المال والمسحوبات"],
+      ["app_discounts", "حسومات التطبيق"],
+      ["loyalty_cards", "بطاقات الولاء"]
+    ];
+
+    const CHUNK_SIZE = 350;
+    let totalSteps = 0;
+    sheetSpecs.forEach(([k]) => {
+      if (d[k] === undefined) return;
+      const arr = Array.isArray(d[k]) ? d[k] : [];
+      totalSteps += Math.max(1, Math.ceil(arr.length / CHUNK_SIZE));
+    });
+    totalSteps = Math.max(1, totalSteps);
+    let doneSteps = 0;
+
+    for (const [sKey, sLabel] of sheetSpecs) {
+      if (d[sKey] === undefined) continue;
+      const arr = Array.isArray(d[sKey]) ? d[sKey] : [];
+      if (arr.length === 0) {
+        const res = await apiPost({ action: "admin_restore_sheet_chunk", sheet_key: sKey, rows: [], is_first_chunk: true });
+        if (!res || !res.ok) throw new Error(`فشل في جدول ${sLabel}: ${res?.message || ''}`);
+        doneSteps++;
+        setProg(8 + (doneSteps / totalSteps) * 84, `استعادة ${sLabel} (0 سجل)...`);
+        continue;
+      }
+      for (let off = 0; off < arr.length; off += CHUNK_SIZE) {
+        const chunk = arr.slice(off, off + CHUNK_SIZE);
+        const res = await apiPost({
+          action: "admin_restore_sheet_chunk",
+          sheet_key: sKey,
+          rows: chunk,
+          is_first_chunk: (off === 0)
+        });
+        if (!res || !res.ok) throw new Error(`فشل في جدول ${sLabel}: ${res?.message || ''}`);
+        doneSteps++;
+        setProg(8 + (doneSteps / totalSteps) * 84, `جاري استعادة ${sLabel} (${fmtInt(Math.min(off + CHUNK_SIZE, arr.length))} / ${fmtInt(arr.length)})...`);
+      }
+      addLog(`✅ ${sLabel}: تمت استعادة ${fmtInt(arr.length)} سجل.`);
+    }
+
+    setProg(95, "⚖️ مطابقة وتحديث جميع أرصدة الصيدليات والموردين...");
+    await apiPost({ action: "admin_restore_finalize" });
+    addLog("✅ تمت مطابقة جميع الأرصدة بنجاح.");
+
+    setProg(100, "🎉 اكتملت الاستعادة الكاملة بنجاح!");
+    showToast("🎉 تمت استعادة كامل قاعدة البيانات إلى السحابة بنجاح!");
+    await loadAllData(true);
+    alert("✅ تمت استعادة كامل البيانات من النسخة الاحتياطية بنجاح وتمت مطابقة الأرصدة وتحديث اللوحة!");
+  } catch (err) {
+    addLog("❌ خطأ: " + err.message);
+    alert("تعذرت الاستعادة: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🔄 بدء الاستعادة الكاملة إلى السحابة الآن";
+  }
+}
+
+window.addEventListener("load", () => {
+  setTimeout(requestDesktopBackupInfo, 350);
+});
 
 </script>
 </body>
