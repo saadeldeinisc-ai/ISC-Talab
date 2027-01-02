@@ -8,13 +8,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="بوابة الصيدلي">
+<meta name="apple-mobile-web-app-title" content="SKINITY">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1120">
 <link rel="manifest" href="./manifest-order.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<title>بوابة الصيدلي للطلبات المباشرة — ISC Pro</title>
+<title>مستودع SKINITY — بوابة الصيدلي للطلبات المباشرة</title>
 <style>
   :root {
     --primary: #0b1120;
@@ -187,15 +187,6 @@
   .avail-ok { background: #dcfce7; color: #166534; }
   .avail-low { background: #fef3c7; color: #92400e; }
   .avail-quota { background: #e0f2fe; color: #0369a1; }
-  .avail-out { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
-  .notify-bar { display: flex; gap: 5px; align-items: center; width: 100%; }
-  .notify-btn {
-    flex: 1; border: none; border-radius: 9px; padding: 8px 8px; font-size: 11.5px; font-weight: 900;
-    font-family: inherit; cursor: pointer; background: linear-gradient(135deg, #d97706, #b45309);
-    color: #fff; box-shadow: 0 3px 8px rgba(217,119,6,0.28); transition: transform 0.12s;
-  }
-  .notify-btn:active { transform: scale(0.97); }
-  .notify-btn.waiting { background: linear-gradient(135deg, #059669, #047857); box-shadow: none; }
   .app-disc-badge {
     position: absolute; top: 8px; left: 8px; background: linear-gradient(135deg,#dc2626,#ea580c);
     color: #fff; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 99px;
@@ -466,16 +457,82 @@
   }
   [data-mode="dark"] .uses-pill { background: #0c4a6e; color: #bae6fd; border-color: #0284c7; }
 
+
+  /* === V7.5 SKINITY Welcome Splash + Net-Only + Stock Alert === */
+  .welcome-splash {
+    position: fixed; inset: 0; z-index: 9500;
+    background: radial-gradient(circle at 50% 25%, #163a63 0%, #0a1c34 60%, #061020 100%);
+    color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 26px 20px; text-align: center;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .welcome-splash.hide { opacity: 0; pointer-events: none; transform: scale(1.03); }
+  .ws-logo-ring {
+    width: 132px; height: 132px; border-radius: 30px;
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(134,180,237,0.65);
+    box-shadow: 0 18px 46px rgba(0,0,0,0.45), 0 0 36px rgba(134,180,237,0.28);
+    display: flex; align-items: center; justify-content: center;
+    padding: 10px; margin-bottom: 18px; overflow: hidden;
+  }
+  .ws-logo-ring img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 18px; }
+  .ws-title { font-size: 24px; font-weight: 900; color: #fff; margin-bottom: 6px; letter-spacing: 0.3px; }
+  .ws-sub { font-size: 13px; color: #c7dcf7; font-weight: 600; max-width: 310px; line-height: 1.7; margin-bottom: 22px; }
+  .ws-enter-btn {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 60%, #0369a1 100%);
+    color: #fff; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 16px;
+    padding: 14px 32px; font-size: 15.5px; font-weight: 900; font-family: inherit;
+    cursor: pointer; box-shadow: 0 12px 28px rgba(2,132,199,0.45);
+    min-width: 240px; transition: transform 0.15s ease;
+  }
+  .ws-enter-btn:active { transform: scale(0.97); }
+  .ws-footer {
+    position: absolute; bottom: calc(14px + env(safe-area-inset-bottom)); left: 0; right: 0;
+    font-size: 10px; color: rgba(203,213,225,0.45); font-weight: 600;
+  }
+  .net-only-pill {
+    display: block; width: 100%; text-align: center;
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    border: 1.5px solid #8b5cf6; color: #5b21b6;
+    border-radius: 9px; padding: 6px 8px; margin: 5px 0;
+    font-size: 11.5px; font-weight: 900;
+  }
+  .avail-out { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  .notify-avail-btn {
+    width: 100%; margin-top: 6px; padding: 9px 10px; border-radius: 10px;
+    border: 1.5px solid #f59e0b; background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    color: #92400e; font-size: 12px; font-weight: 900; font-family: inherit;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .notify-avail-btn.requested {
+    border-color: #10b981; background: #ecfdf5; color: #065f46; cursor: default;
+  }
+  .isc-subtle-footer {
+    text-align: center; font-size: 10px; color: var(--muted); opacity: 0.65;
+    padding: 14px 8px 6px 8px; font-weight: 600;
+  }
+
 </style>
 </head>
 <body>
+<!-- شاشة الترحيب الفاخرة بشعار المستودع (V7.5) -->
+<div class="welcome-splash" id="welcomeSplashScreen">
+  <div class="ws-logo-ring" id="wsLogoBox">
+    <img src="./icon-512.png" alt="SKINITY" onerror="this.style.display='none'">
+  </div>
+  <div class="ws-title" id="wsWhTitle">مستودع SKINITY</div>
+  <div class="ws-sub">نرتقي بصيدليتك — بوابة الطلبات المباشرة، العروض الحصرية، وتتبع الطلبيات وبطاقة الولاء</div>
+  <button class="ws-enter-btn" onclick="dismissWelcomeSplash()">✨ الدخول إلى بوابة الطلبات</button>
+  <div class="ws-footer">تطوير شركة ISC للحلول البرمجية</div>
+</div>
+
 
 <header class="app-header">
   <div class="hd-top">
     <div class="hd-brand">
-      <div class="hd-logo" id="hdLogoBox">ISC</div>
+      <div class="hd-logo" id="hdLogoBox">✨</div>
       <div style="min-width:0;">
-        <div class="hd-title" id="hdWhName">بوابة الصيدلي للطلبات</div>
+        <div class="hd-title" id="hdWhName">مستودع SKINITY</div>
         <div class="hd-sub"><span id="hdPharmLbl">جاري التحميل...</span><span class="live-sync-pill" id="liveSyncPill"><span class="live-dot"></span>مباشر</span></div>
       </div>
     </div>
@@ -579,6 +636,7 @@
 </div>
 
 <!-- Bottom Navigation -->
+<div class="isc-subtle-footer">تطوير شركة ISC للحلول البرمجية</div>
 <nav class="bottom-nav">
   <button class="bn-item active" id="bn_shop" onclick="switchTab('shop')"><span class="bi">🏭</span><span>الشركات</span></button>
   <button class="bn-item" id="bn_offers" onclick="switchTab('offers')"><span class="bi">🔥</span><span>الحسومات</span></button>
@@ -698,7 +756,7 @@
 <script>
 const API_URL = ((window.SKINITY_CONFIG && window.SKINITY_CONFIG.API_URL) || window.ISC_API_URL || "https://script.google.com/macros/s/AKfycbxXX-qw_H4-hb4zmgDQ5uca_r2JXRA0z-w-ft6g59msv8DYcDo1LIzjtihgG-keDBy_/exec").trim();
 let profile = JSON.parse(localStorage.getItem("ISC_PHARM_PROFILE_V4") || localStorage.getItem("ISC_PHARM_PROFILE") || "null") || { pharmacy_name: "", region_name: "", address: "", phone: "" };
-let catalog = { warehouse_name: "شركة ISC التجارية", warehouse_logo: "", warehouse_phone: "", companies: [], products: [], balance: 0, rep_name: "", orders: [], notifications: [], discounts: [], app_orders_this_month: 0, total_saved: 0, loyalty_config: null, loyalty_card: null, completed_cards_count: 0 };
+let catalog = { warehouse_name: "مستودع SKINITY", warehouse_logo: "", warehouse_phone: "", companies: [], products: [], balance: 0, rep_name: "", orders: [], notifications: [], discounts: [], app_orders_this_month: 0, total_saved: 0, loyalty_config: null, loyalty_card: null, completed_cards_count: 0 };
 let cart = JSON.parse(localStorage.getItem("ISC_PHARM_CART_V4") || "{}");
 let activeCompany = "";
 let viewMode = localStorage.getItem("ISC_PHARM_VIEW_MODE") || "grid";
@@ -808,11 +866,11 @@ function getDirectItemDiscount(pr) {
 }
 
 function renderAll() {
-  document.getElementById("hdWhName").textContent = catalog.warehouse_name || "شركة ISC التجارية";
+  document.getElementById("hdWhName").textContent = catalog.warehouse_name || "مستودع SKINITY";
   document.getElementById("hdPharmLbl").textContent = `🏥 ${profile.pharmacy_name}${catalog.region_name ? ' • ' + catalog.region_name : ''}`;
   const lBox = document.getElementById("hdLogoBox");
   if (catalog.warehouse_logo) lBox.innerHTML = `<img src="${esc(catalog.warehouse_logo)}" alt="logo">`;
-  else lBox.textContent = "ISC";
+  else lBox.innerHTML = `<img src="./icon-192.png" alt="SKINITY" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" onerror="this.remove()">`;
 
   document.getElementById("stBalance").textContent = fmtInt(catalog.balance || 0);
   document.getElementById("stSaved").textContent = fmtInt(catalog.total_saved || 0);
@@ -914,13 +972,9 @@ function productCardHtml(pr) {
     }
   }
   const stk = Number(pr.stock_qty || 0);
-  const isOut = stk <= 0;
-  const avHtml = isOut
-    ? `<span class="avail-pill avail-out">⏳ غير متوفر حالياً</span>`
-    : (stk > 50 ? `<span class="avail-pill avail-ok">✔ متوفر</span>` : (stk > 10 ? `<span class="avail-pill avail-quota">⚖️ حصة</span>` : `<span class="avail-pill avail-low">⚡ محدود</span>`));
-  const isWaitingNotify = isOut && (catalog.my_stock_requests || []).some(r => normAr(r.item_name) === normAr(pr.item_name));
+  const avHtml = stk > 50 ? `<span class="avail-pill avail-ok">✔ متوفر</span>` : (stk > 10 ? `<span class="avail-pill avail-quota">⚖️ حصة</span>` : `<span class="avail-pill avail-low">⚡ محدود</span>`);
 
-  const offers = (pr.offers || []).filter(o => o.audience !== "rep");
+  const offers = pr.is_net_only ? [] : (pr.offers || []).filter(o => o.audience !== "rep");
   const safeC = esc(pr.company_name).replace(/'/g,"\\'");
   const safeI = esc(pr.item_name).replace(/'/g,"\\'");
   const offersHtml = offers.length > 0
@@ -950,16 +1004,11 @@ function productCardHtml(pr) {
       ${offersHtml}
     </div>
     <div class="prod-ctrl">
-      ${isOut ? `
-      <div class="notify-bar">
-        <input class="qty-inp" type="number" min="1" placeholder="كمية" style="width:58px;flex:none;" id="nq_${safeI.replace(/[^a-zA-Z0-9؀-ۿ]/g,'')}">
-        <button class="notify-btn ${isWaitingNotify ? 'waiting' : ''}" onclick="requestStockNotify('${safeC}','${safeI}', this)">${isWaitingNotify ? '✅ سيتم إعلامك عند التوافر' : '🔔 أعلمني عند التوافر'}</button>
-      </div>` : `
       <div class="qty-bar">
         <button class="qty-btn" onclick="stepCartQty('${safeC}','${safeI}', 1)">+</button>
         <input class="qty-inp" type="number" min="0" value="${qty || ''}" placeholder="العدد" onchange="setCartQty('${safeC}','${safeI}', this.value)">
         <button class="qty-btn" style="background:#64748b;" onclick="stepCartQty('${safeC}','${safeI}', -1)">−</button>
-      </div>`}
+      </div>
     </div>
   </div>`;
 }
@@ -1233,7 +1282,7 @@ function renderLoyaltyTab() {
   const wrap = document.getElementById("loyaltyContainer");
   const cfg = catalog.loyalty_config || { program_name: "برنامج الولاء والشراكة الموثوقة", required_orders: 5, min_order_value: 200000, target_total_value: 1000000, duration_days: 30, reward_text: "حسم أو هدية خاصة" };
   const card = catalog.loyalty_card;
-  const wh = catalog.warehouse_name || "شركة ISC التجارية";
+  const wh = catalog.warehouse_name || "مستودع SKINITY";
 
   const rulesHtml = `<div class="box-card" style="border-right:4px solid #d4af37;">
     <div style="font-size:14.5px;font-weight:900;margin-bottom:8px;">📜 تعليمات وشروط ${esc(cfg.program_name)}</div>
@@ -1271,7 +1320,7 @@ function renderLoyaltyTab() {
     if (st) {
       const sealInner = catalog.warehouse_logo
         ? `<img src="${esc(catalog.warehouse_logo)}" class="st-logo" alt="ختم">`
-        : `<div class="st-seal">ISC ✓</div>`;
+        : `<div class="st-seal">SKINITY ✓</div>`;
       slotsHtml += `<div class="stamp-slot stamped">${sealInner}<div class="st-date">${esc(String(st.date || '').slice(5,10))}</div></div>`;
     } else {
       slotsHtml += `<div class="stamp-slot"><span style="font-size:17px;font-weight:900;opacity:0.45;">${i + 1}</span><span style="font-size:9px;opacity:0.65;">ختم ${i + 1}</span></div>`;
@@ -1339,7 +1388,7 @@ function downloadLoyaltyCardPdf() {
   const card = catalog.loyalty_card;
   const cfg = catalog.loyalty_config || {};
   if (!card) return;
-  const wh = catalog.warehouse_name || "شركة ISC التجارية";
+  const wh = catalog.warehouse_name || "مستودع SKINITY";
   const reqOrd = Math.max(1, Number(cfg.required_orders || 5));
   const stamps = card.stamps || [];
   let slots = "";
@@ -1347,7 +1396,7 @@ function downloadLoyaltyCardPdf() {
     const st = stamps[i];
     const seal = catalog.warehouse_logo
       ? `<img src="${esc(catalog.warehouse_logo)}" style="width:52px;height:52px;object-fit:contain;border-radius:50%;">`
-      : `<div style="width:52px;height:52px;border-radius:50%;background:#0b1120;color:#fde047;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;">ISC ✓</div>`;
+      : `<div style="width:52px;height:52px;border-radius:50%;background:#0b1120;color:#fde047;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;">SKINITY ✓</div>`;
     slots += `<div style="width:94px;height:94px;border-radius:50%;border:2.5px solid #d4af37;background:#fefce8;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;">
       ${seal}
       <div style="font-size:9px;font-weight:900;color:#0f172a;margin-top:2px;direction:ltr;">${st ? esc(st.date) : ''}</div>
@@ -1378,7 +1427,7 @@ function downloadLoyaltyCardPdf() {
       <span style="font-family:Consolas,monospace;font-size:20px;font-weight:900;letter-spacing:1.5px;direction:ltr;">${esc(card.claim_code)}</span>
     </div>
     <div style="margin-top:8px;font-size:11.5px;color:#065f46;font-weight:800;text-align:center;">المكافأة المستحقة: ${esc(cfg.reward_text || '')}</div>
-    <div style="margin-top:10px;text-align:center;font-size:9px;color:#94a3b8;">شركة ISC للحلول البرمجية</div>
+    <div style="margin-top:10px;text-align:center;font-size:9px;color:#94a3b8;">تطوير شركة ISC للحلول البرمجية</div>
   </div></body></html>`;
   const w = window.open("", "_blank");
   if (w) { w.document.open(); w.document.write(pdfDoc); w.document.close(); setTimeout(() => w.print(), 350); }
@@ -1483,7 +1532,7 @@ if (profile.pharmacy_name) loadCatalog(false);
 else openProfileModal();
 
 // ==================== V5 Live-APK Engine: Zero-Cache Updates + Auto Live Sync + Flash Offer Popup + WebView-Safe Loyalty Export ====================
-const APP_VERSION = "7.5";
+const APP_VERSION = "7.6";
 let pendingFlashOfferNotif = null;
 
 function compareSemVer(a, b) {
@@ -1635,7 +1684,7 @@ function drawLoyaltyCardOnCanvas() {
   ctx.textAlign = "right";
   ctx.fillStyle = "#fde047";
   ctx.font = "bold 30px Segoe UI, Tahoma, Arial";
-  ctx.fillText(catalog.warehouse_name || "شركة ISC التجارية", W - 52, 78);
+  ctx.fillText(catalog.warehouse_name || "مستودع SKINITY", W - 52, 78);
   ctx.fillStyle = "#93c5fd";
   ctx.font = "bold 21px Segoe UI, Tahoma, Arial";
   ctx.fillText("🏅 " + (cfg.program_name || "بطاقة الولاء والشراكة الموثوقة"), W - 52, 114);
@@ -1690,7 +1739,7 @@ function drawLoyaltyCardOnCanvas() {
           ctx.fillStyle = "#0b1120";
           ctx.textAlign = "center";
           ctx.font = "bold 20px Segoe UI, Arial";
-          ctx.fillText("ISC ✓", cx, y - 2);
+          ctx.fillText("SKINITY ✓", cx, y - 2);
         }
         ctx.fillStyle = "#0f172a";
         ctx.textAlign = "center";
@@ -1724,7 +1773,7 @@ function drawLoyaltyCardOnCanvas() {
   ctx.fillText("المكافأة المستحقة: " + (cfg.reward_text || ""), W / 2, H - 56);
   ctx.fillStyle = "rgba(203,213,225,0.55)";
   ctx.font = "12px Segoe UI, Tahoma, Arial";
-  ctx.fillText("شركة ISC للحلول البرمجية", W / 2, H - 34);
+  ctx.fillText("تطوير شركة ISC للحلول البرمجية", W / 2, H - 34);
 
   if (catalog.warehouse_logo) {
     const img = new Image();
@@ -1830,7 +1879,7 @@ function getProdDraft(key, pr) {
   if (!prodDrafts[key]) {
     const inC = cart[key];
     if (inC && Number(inC.qty || 0) > 0) {
-      const offers = (pr.offers || []).filter(o => o.audience !== "rep");
+      const offers = pr.is_net_only ? [] : (pr.offers || []).filter(o => o.audience !== "rep");
       if (inC.offer_label && offers.length > 0) {
         const oi = offers.findIndex(o => (o.label || (o.qty + "+" + o.bonus)) === inC.offer_label);
         if (oi >= 0) {
@@ -1915,7 +1964,7 @@ function commitDraftToCartV6(comp, item) {
   const pr = findProduct(comp, item); if (!pr) return;
   const key = normAr(comp) + "||" + normAr(item);
   const d = getProdDraft(key, pr);
-  const offers = (pr.offers || []).filter(o => o.audience !== "rep");
+  const offers = pr.is_net_only ? [] : (pr.offers || []).filter(o => o.audience !== "rep");
 
   let finalQty = 0, finalBon = 0, extraDisc = 0, offerLbl = "";
   if (d.mode === "offer" && d.offerIdx >= 0 && offers[d.offerIdx]) {
@@ -1980,7 +2029,7 @@ productCardHtml = function(pr) {
   const stk = Number(pr.stock_qty || 0);
   const avHtml = stk > 50 ? `<span class="avail-pill avail-ok">✔ متوفر</span>` : (stk > 10 ? `<span class="avail-pill avail-quota">⚖️ حصة</span>` : `<span class="avail-pill avail-low">⚡ محدود</span>`);
 
-  const offers = (pr.offers || []).filter(o => o.audience !== "rep");
+  const offers = pr.is_net_only ? [] : (pr.offers || []).filter(o => o.audience !== "rep");
   const safeC = esc(pr.company_name).replace(/'/g,"\\'");
   const safeI = esc(pr.item_name).replace(/'/g,"\\'");
 
@@ -2566,43 +2615,132 @@ saveProfile = function() {
 };
 
 
-async function requestStockNotify(compName, itemName, btnEl) {
-  if (!profile.pharmacy_name) { openProfileModal(); return; }
-  const bar = btnEl ? btnEl.closest(".notify-bar") : null;
-  const qtyInp = bar ? bar.querySelector("input") : null;
-  const reqQty = Math.max(1, parseInt(qtyInp?.value || "1", 10) || 1);
-  if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ جاري التسجيل..."; }
+// ==================== V7.5: SKINITY Welcome Splash + Net-Only Badge + Notify-When-Available + Credit Warning ====================
+function dismissWelcomeSplash() {
+  const el = document.getElementById("welcomeSplashScreen");
+  if (!el) return;
+  el.classList.add("hide");
+  setTimeout(() => { el.style.display = "none"; }, 380);
+  try { sessionStorage.setItem("SKINITY_SPLASH_SEEN", "1"); } catch (e) {}
+}
+
+function hydrateWelcomeSplashBrand() {
+  const whName = (catalog && catalog.warehouse_name) || localStorage.getItem("SKINITY_CACHED_WH_NAME") || "مستودع SKINITY";
+  const whLogo = (catalog && catalog.warehouse_logo) || localStorage.getItem("SKINITY_CACHED_WH_LOGO") || "";
+  if (catalog && catalog.warehouse_name) {
+    try { localStorage.setItem("SKINITY_CACHED_WH_NAME", catalog.warehouse_name); } catch(e){}
+  }
+  if (catalog && catalog.warehouse_logo) {
+    try { localStorage.setItem("SKINITY_CACHED_WH_LOGO", catalog.warehouse_logo); } catch(e){}
+  }
+  const tEl = document.getElementById("wsWhTitle");
+  if (tEl) tEl.textContent = whName;
+  const lb = document.getElementById("wsLogoBox");
+  if (lb && whLogo) {
+    lb.innerHTML = `<img src="${esc(whLogo)}" alt="${esc(whName)}">`;
+  }
+  const hdLogo = document.getElementById("hdLogoBox");
+  if (hdLogo && !whLogo) {
+    hdLogo.innerHTML = `<img src="./icon-192.png" alt="SKINITY" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" onerror="this.remove()">`;
+  }
+}
+
+(function initSplashState(){
+  try {
+    hydrateWelcomeSplashBrand();
+    if (sessionStorage.getItem("SKINITY_SPLASH_SEEN") === "1") {
+      const el = document.getElementById("welcomeSplashScreen");
+      if (el) el.style.display = "none";
+    }
+  } catch (e) {}
+})();
+
+const _origRenderAllV75 = renderAll;
+renderAll = function() {
+  _origRenderAllV75();
+  hydrateWelcomeSplashBrand();
+};
+
+async function requestStockAlertV75(companyName, itemName, btnEl) {
+  if (!profile || !profile.pharmacy_name) {
+    openProfileModal();
+    return;
+  }
+  if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ جاري تسجيل طلبك..."; }
   try {
     const res = await apiCall({
-      action: "pharmacy_request_stock_notify",
+      action: "pharmacy_request_stock_alert",
       pharmacy_name: profile.pharmacy_name,
       region_name: profile.region_name,
       address: profile.address,
       phone: profile.phone,
-      company_name: compName,
+      company_name: companyName,
       item_name: itemName,
-      requested_qty: reqQty
+      requested_qty: 1
     });
     if (res && res.ok) {
-      if (!Array.isArray(catalog.my_stock_requests)) catalog.my_stock_requests = [];
-      if (!catalog.my_stock_requests.some(r => normAr(r.item_name) === normAr(itemName))) {
-        catalog.my_stock_requests.push({ company_name: compName, item_name: itemName, requested_qty: reqQty });
-      }
-      if (btnEl) {
-        btnEl.classList.add("waiting");
-        btnEl.textContent = "✅ سيتم إعلامك عند التوافر";
-        btnEl.disabled = false;
-      }
-      showToast("✅ " + (res.message || "تم تسجيل طلبك — سيتم إعلامك فور توفر الصنف!"));
+      if (!Array.isArray(catalog.my_stock_alerts)) catalog.my_stock_alerts = [];
+      const k = normAr(companyName) + "||" + normAr(itemName);
+      if (!catalog.my_stock_alerts.includes(k)) catalog.my_stock_alerts.push(k);
+      showToast("🔔 " + (res.message || "تم تسجيل طلبك — سنُعلمك فور توفر الصنف!"));
+      renderActiveProducts();
     } else {
+      alert(res?.message || "تعذر تسجيل التنبيه حالياً");
       if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔔 أعلمني عند التوافر"; }
-      alert((res && res.message) || "تعذر تسجيل الطلب حالياً");
     }
   } catch (e) {
+    alert("تعذر الاتصال بالسيرفر، حاول مجدداً.");
     if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔔 أعلمني عند التوافر"; }
-    alert("تعذر الاتصال بالسيرفر، تأكد من الإنترنت.");
   }
 }
+
+const _origProdCardV75 = productCardHtml;
+productCardHtml = function(pr) {
+  const isNetOnly = Boolean(pr.is_net_only);
+  const stk = Number(pr.stock_qty || 0);
+  const cleanPr = isNetOnly ? Object.assign({}, pr, { offers: [], offer_text: "" }) : pr;
+  let html = _origProdCardV75(cleanPr);
+
+  const safeC = esc(pr.company_name).replace(/'/g, "\\'");
+  const safeI = esc(pr.item_name).replace(/'/g, "\\'");
+  const key = normAr(pr.company_name) + "||" + normAr(pr.item_name);
+
+  // 1) Prominent Net-Only badge (correctly anchored before .prod-ctrl)
+  if (isNetOnly) {
+    const netPill = `<div class="net-only-pill">💎 سعر على الصافي — بدون عروض</div>`;
+    if (html.includes('<div class="prod-ctrl">')) {
+      html = html.replace('<div class="prod-ctrl">', netPill + '<div class="prod-ctrl">');
+    } else if (html.includes('<div class="qty-bar')) {
+      html = html.replace('<div class="qty-bar', netPill + '<div class="qty-bar');
+    }
+  }
+
+  // 2) Negative or Zero stock -> show "غير متوفر" pill + "🔔 أعلمني عند التوافر" button (while still allowing ordering if desired!)
+  if (stk <= 0) {
+    html = html.replace(/<span class="avail-pill[^"]*">[^<]*<\/span>/, `<span class="avail-pill avail-out">⏳ غير متوفر حالياً</span>`);
+    const alreadyReq = Array.isArray(catalog.my_stock_alerts) && catalog.my_stock_alerts.includes(key);
+    const notifyBtnHtml = alreadyReq
+      ? `<button type="button" class="notify-avail-btn requested" disabled>✅ سيتم إعلامك تلقائياً فور التوافر</button>`
+      : `<button type="button" class="notify-avail-btn" onclick="requestStockAlertV75('${safeC}','${safeI}',this)">🔔 أعلمني عند التوافر</button>`;
+    const lastDiv = html.lastIndexOf("</div>");
+    if (lastDiv !== -1) {
+      html = html.slice(0, lastDiv) + notifyBtnHtml + html.slice(lastDiv);
+    }
+  }
+  return html;
+};
+
+// Surface polite credit limit warning after order submission (non-blocking)
+const _origSubmitPharmOrdV75 = submitPharmacyOrder;
+submitPharmacyOrder = async function() {
+  const preBal = Number(catalog.balance || 0);
+  const lim = Number(catalog.credit_limit || 0);
+  const brk = computeCartBreakdown();
+  if (lim > 0 && (preBal + brk.net) > lim) {
+    showToast(`⚠️ تنبيه: الرصيد بعد الطلبية (${fmtInt(preBal + brk.net)}) يتجاوز سقف الدين (${fmtInt(lim)})`);
+  }
+  return await _origSubmitPharmOrdV75();
+};
 
 </script>
 </body>

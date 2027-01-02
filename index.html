@@ -7,13 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ISC الزيارات">
-<meta name="application-name" content="ISC الزيارات">
+<meta name="apple-mobile-web-app-title" content="SKINITY">
+<meta name="application-name" content="SKINITY الزيارات">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
-<title>شركة ISC التجارية — الزيارات اليومية</title>
+<title>SKINITY — تطبيق المندوبين</title>
 <style>
   :root {
     --navy: #0f172a; --slate: #1e293b; --bg: #f1f5f9; --card: #ffffff;
@@ -247,7 +247,7 @@
 <div class="login-screen" id="loginScreen">
   <div class="login-box">
     <img src="./icon-192.png" class="app-icon-img" alt="الزيارات اليومية">
-    <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;"><span style="display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border-radius:8px;background:linear-gradient(135deg,#0f172a 0%,#0284c7 100%);color:#fff;font-weight:900;font-size:12px;letter-spacing:1.2px;border:1px solid #38bdf8;">ISC</span><span class="login-title">شركة ISC التجارية</span></div>
+    <div class="login-title" style="color:#0a1c34;margin-bottom:2px;">مستودع SKINITY</div>
     <div class="login-sub">نظام الزيارات اليومية — تفعيل الموبايل والمزامنة</div>
     <input type="text" id="inpRepName" class="l-input" placeholder="اسم المندوب">
     <input type="password" id="inpRepPass" class="l-input" placeholder="كلمة مرور المندوب">
@@ -255,6 +255,7 @@
     <div class="l-err" id="loginErr"></div>
     <button class="l-btn" id="btnLogin" onclick="doLogin()">تفعيل الجهاز والدخول</button>
     <div class="dev-id-tag" id="devIdTag"></div>
+    <div style="margin-top:8px;font-size:10px;color:#94a3b8;font-weight:700;">تطوير شركة ISC للحلول البرمجية</div>
   </div>
 </div>
 
@@ -263,8 +264,8 @@
     <div class="topbar-row">
       <div style="display:flex;flex-direction:column;gap:2px;">
         <div style="display:flex;align-items:center;gap:6px;">
-          <span style="display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border-radius:8px;background:linear-gradient(135deg,#0f172a 0%,#0284c7 100%);color:#fff;font-weight:900;font-size:12px;letter-spacing:1.2px;border:1px solid #38bdf8;">ISC</span>
-          <span class="wh-title" style="font-size:15px;">شركة ISC التجارية</span>
+          <span id="repHeaderLogoWrap" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#0a1c34;overflow:hidden;border:1px solid #86B4ED;"><img src="./icon-192.png" alt="SKINITY" style="width:100%;height:100%;object-fit:cover;"></span>
+          <span class="wh-title" id="repBrandMainTitle" style="font-size:15px;">مستودع SKINITY</span>
         </div>
         <div id="whName" style="font-size:12px;color:#38bdf8;font-weight:700;"></div>
       </div>
@@ -656,7 +657,6 @@ function renderList() {
       <div class="p-head"><div class="p-name-wrap"><div class="p-name">${escHtml(p.pharmacy_name)}</div><button class="edit-name-btn" onclick="editPharmName(${idx})">✏️ تعديل الاسم</button></div><div class="p-reg">${escHtml(p.region_name)}</div></div>
       ${p.address ? `<div class="p-addr">${escHtml(p.address)}</div>` : ''}
       ${(p.gps_lat && p.gps_lng) ? `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;"><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.gps_lat + ',' + p.gps_lng)}" target="_blank" style="background:#e0f2fe;color:#0369a1;padding:3px 9px;border-radius:99px;text-decoration:none;font-weight:800;">🗺️ توجيه للصيدلية</a>${(p._distance !== undefined && p._distance < 9999999) ? `<span style="color:#0d9488;font-weight:800;">📍 ${p._distance >= 1000 ? (p._distance / 1000).toFixed(1) + ' كم' : p._distance + ' م'}</span>` : ''}</div>` : ''}
-      ${(Number(p.credit_limit || 0) > 0 && Number(p.balance || 0) > Number(p.credit_limit || 0)) ? `<div style="background:#fef2f2;border:1.5px solid #ef4444;color:#b91c1c;border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:900;margin-bottom:6px;">⚠️ تنبيه: تجاوز سقف الدين (الرصيد: ${fmtInt(p.balance)} / السقف: ${fmtInt(p.credit_limit)})</div>` : ''}
       ${p.group_name ? `<div class="grp-tag">🔗 مجموعة: ${escHtml(p.group_name)}</div>` : ''}
       <div class="bal-strip ${Number(p.balance || 0) > 0 ? 'debt' : (Number(p.balance || 0) < 0 ? 'credit' : '')}">
         <div>
@@ -774,7 +774,8 @@ function removeFromCart(key) {
 
 function updateCartFromInputs(key, company, item, netP, pubP, avail, qtyVal, bonusVal) {
   const qty = Math.max(0, parseFloat(qtyVal || "0") || 0);
-  const bonus = Math.max(0, parseFloat(bonusVal || "0") || 0);
+  const prObjNetChk = (state.products || []).find(pr => normAr(pr.company_name) === normAr(company) && normAr(pr.item_name) === normAr(item));
+  const bonus = (prObjNetChk && prObjNetChk.is_net_only) ? 0 : Math.max(0, parseFloat(bonusVal || "0") || 0);
   if (qty + bonus > avail && avail >= 0) {
     showToast(`⚠️ تنبيه: مجموع العدد والبونص (${fmtInt(qty + bonus)}) يتجاوز المتاح (${fmtInt(avail)})`);
   }
@@ -929,15 +930,6 @@ async function submitOrder(sendWhatsApp) {
   const itemsText = textParts.join("\n");
   const ts = localIsoNow();
 
-  const repCredLim = Number(p.credit_limit || 0);
-  const projectedBalRep = Number(p.balance || 0) + grandTotal;
-  let finalRepOrderNotes = notes;
-  if (repCredLim > 0 && projectedBalRep > repCredLim) {
-    const okProceed = confirm(`⚠️ تنبيه تجاوز سقف الدين!\n\nصيدلية: ${p.pharmacy_name}\nالرصيد الحالي: ${fmtInt(p.balance || 0)} ل.س\nقيمة الطلبية: ${fmtInt(grandTotal)} ل.س\nالرصيد بعد الطلبية: ${fmtInt(projectedBalRep)} ل.س\nسقف الدين المسموح: ${fmtInt(repCredLim)} ل.س\n\nهل تريد متابعة إرسال الطلبية مع إشعار الإدارة بتجاوز السقف؟`);
-    if (!okProceed) return;
-    finalRepOrderNotes = (notes ? notes + " | " : "") + `[⚠️ تنبيه: تجاوز سقف الدين (${fmtInt(projectedBalRep)} / ${fmtInt(repCredLim)})]`;
-  }
-
   state.pendingOrders.push({
     created_at: ts,
     region_name: p.region_name,
@@ -946,7 +938,7 @@ async function submitOrder(sendWhatsApp) {
     items_text: itemsText,
     order_lines: orderLines,
     total_amount: grandTotal,
-    notes: finalRepOrderNotes
+    notes: notes
   });
 
   // خصم الرصيد العام وحصة المندوب محلياً
@@ -1158,7 +1150,7 @@ function generateReceiptCanvasImage(info) {
   ctx.textAlign = "center";
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 34px Tahoma, Arial, sans-serif";
-  ctx.fillText(info.warehouseName || "مستودع نوفاميد للأدوية", cv.width / 2, 74);
+  ctx.fillText(info.warehouseName || "مستودع SKINITY", cv.width / 2, 74);
 
   ctx.fillStyle = "#38bdf8";
   ctx.font = "bold 24px Tahoma, Arial, sans-serif";
@@ -1276,7 +1268,7 @@ async function confirmSavePayment() {
     : (state.nextPaymentId || 1);
 
   lastReceiptDataUrl = generateReceiptCanvasImage({
-    warehouseName: state.settings.warehouse_name || "مستودع نوفاميد للأدوية",
+    warehouseName: state.settings.warehouse_name || "مستودع SKINITY",
     receiptId: assignedId,
     dateStr: nowStr,
     pharmacyName: p.pharmacy_name,
@@ -1412,7 +1404,7 @@ function generateStatementCanvasImage(p) {
   ctx.textAlign = "center";
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 30px Tahoma, Arial, sans-serif";
-  ctx.fillText(state.settings.warehouse_name || "مستودع نوفاميد للأدوية", cv.width / 2, 62);
+  ctx.fillText(state.settings.warehouse_name || "مستودع SKINITY", cv.width / 2, 62);
   ctx.fillStyle = "#38bdf8";
   ctx.font = "bold 20px Tahoma, Arial, sans-serif";
   ctx.fillText("كشف حساب صيدلية (من بداية السنة حتى اليوم)", cv.width / 2, 102);
@@ -1593,7 +1585,7 @@ function buildStatementCanvasObj(p) {
   ctx.textAlign = "center";
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 30px Tahoma, Arial, sans-serif";
-  ctx.fillText(state.settings.warehouse_name || "مستودع نوفاميد للأدوية", cv.width / 2, 62);
+  ctx.fillText(state.settings.warehouse_name || "مستودع SKINITY", cv.width / 2, 62);
   ctx.fillStyle = "#38bdf8";
   ctx.font = "bold 20px Tahoma, Arial, sans-serif";
   ctx.fillText("كشف حساب صيدلية (من بداية السنة حتى اليوم)", cv.width / 2, 102);
@@ -1719,7 +1711,7 @@ function applyRepOfferChip(key, comp, item, netP, pubP, avail, oQty, oBon) {
 }
 
 
-const REP_APP_VERSION = "23.3";
+const REP_APP_VERSION = "23.4";
 function cmpVerRep(a, b) {
   const pa = String(a||"0").replace(/[^\d.]/g,"").split(".").map(Number);
   const pb = String(b||"0").replace(/[^\d.]/g,"").split(".").map(Number);
@@ -1758,8 +1750,88 @@ function checkRepAppUpdate(u) {
   }
 })();
 
+
+// ==================== V23.3: SKINITY Dynamic Brand + Credit Limit Warning + Net-Only Items ====================
+const _origApplyUiRepV233 = applyUiFromState;
+applyUiFromState = function() {
+  _origApplyUiRepV233();
+  const wh = (state.settings && state.settings.warehouse_name) ? state.settings.warehouse_name : "مستودع SKINITY";
+  const mt = document.getElementById("repBrandMainTitle");
+  if (mt) mt.textContent = wh;
+  const wn = document.getElementById("whName");
+  if (wn) wn.textContent = "تطبيق المندوبين — " + (state.repName || "");
+  const lw = document.getElementById("repHeaderLogoWrap");
+  if (lw && state.settings && state.settings.warehouse_logo) {
+    lw.innerHTML = `<img src="${escHtml(state.settings.warehouse_logo)}" alt="${escHtml(wh)}" style="width:100%;height:100%;object-fit:contain;background:#fff;">`;
+  }
+};
+
+// Wrap renderCompanyItemsForOrder to clearly mark is_net_only items and lock bonus input
+const _origRenderCompItemsV233 = renderCompanyItemsForOrder;
+renderCompanyItemsForOrder = function() {
+  _origRenderCompItemsV233();
+  const container = document.getElementById("ordItemsContainer");
+  if (!container) return;
+  const company = document.getElementById("ordWarehouse")?.value || "ALL";
+  const q = normAr(document.getElementById("ordSmartSearch")?.value || "");
+  const items = (state.products || []).filter(pr => {
+    if (company !== "ALL" && normAr(pr.company_name) !== normAr(company)) return false;
+    if (q && !normAr(pr.item_name + " " + pr.company_name).includes(q)) return false;
+    return true;
+  });
+  const cards = container.querySelectorAll(".item-card");
+  items.forEach((pr, idx) => {
+    if (!pr.is_net_only) return;
+    const card = cards[idx];
+    if (!card) return;
+    // Hide any offer chips and show prominent Net-Only badge
+    card.querySelectorAll(".offer-badge-prominent, .rep-offers-row").forEach(el => el.style.display = "none");
+    const badge = document.createElement("div");
+    badge.style.cssText = "background:#f5f3ff;border:1.5px solid #8b5cf6;color:#5b21b6;border-radius:7px;padding:3px 7px;font-size:11px;font-weight:900;margin-top:4px;text-align:center;";
+    badge.textContent = "💎 سعر على الصافي — بدون عروض";
+    const inputsDiv = card.querySelector(".item-inputs");
+    if (inputsDiv) {
+      inputsDiv.parentNode.insertBefore(badge, inputsDiv);
+      const inps = inputsDiv.querySelectorAll("input");
+      if (inps.length >= 2) {
+        inps[1].value = "0";
+        inps[1].disabled = true;
+        inps[1].placeholder = "صافي";
+        inps[1].style.background = "#f1f5f9";
+      }
+    }
+  });
+};
+
+// Wrap submitOrder to show Credit Limit Warning (non-blocking) & flag note for server/admin
+const _origSubmitOrderRepV233 = submitOrder;
+submitOrder = async function(sendWhatsApp) {
+  if (currentOrderPharmIdx >= 0) {
+    const p = state.pharmacies[currentOrderPharmIdx];
+    const lim = Number(p?.credit_limit || 0);
+    if (lim > 0) {
+      const orderLines = Object.values(orderCart || {});
+      const ordTot = orderLines.reduce((s, ol) => s + (Number(ol.qty || 0) * Number(ol.net_price || 0)), 0);
+      const prevBal = Number(p.balance || 0);
+      const projBal = prevBal + ordTot;
+      if (projBal > lim) {
+        const okGo = confirm(
+          `⚠️ تحذير: تجاوز سقف الدين!\n` +
+          `• الصيدلية: ${p.pharmacy_name}\n` +
+          `• الرصيد الحالي: ${fmtInt(prevBal)} | قيمة الطلبية: ${fmtInt(ordTot)}\n` +
+          `• الرصيد المتوقع: ${fmtInt(projBal)} (سقف الدين المحدد: ${fmtInt(lim)})\n\n` +
+          `هل تريد متابعة إرسال الطلبية مع تنبيه الإدارة تلقائياً؟`
+        );
+        if (!okGo) return;
+      }
+    }
+  }
+  return await _origSubmitOrderRepV233(sendWhatsApp);
+};
+
 </script>
 
+<div style="text-align:center;font-size:10px;color:#94a3b8;padding:8px 0 64px 0;">تطوير شركة ISC للحلول البرمجية</div>
 <div id="repForceUpdateModal" style="display:none;position:fixed;inset:0;z-index:9999;background:linear-gradient(145deg,#0b1120,#172554);color:#fff;align-items:center;justify-content:center;padding:18px;">
   <div style="width:100%;max-width:410px;background:#131c31;border:2px solid #d4af37;border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.5);">
     <div style="font-size:40px;margin-bottom:6px;">🚀</div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'isc-talab-rep-v23-3';
+const CACHE_NAME = 'skinity-rep-v23-4';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -8,51 +8,30 @@ const SHELL_FILES = [
   './icon-192.png',
   './icon-512.png'
 ];
-
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_FILES)).catch(() => {})
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_FILES)).catch(() => {}));
   self.skipWaiting();
 });
-
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME && (k.startsWith('isc-ziyarat-pwa-') || k.startsWith('isc-talab-rep-'))).map((k) => caches.delete(k)))
-    )
-  );
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && (k.startsWith('isc-ziyarat-pwa-') || k.startsWith('isc-talab-rep-') || k.startsWith('skinity-rep-'))).map((k) => caches.delete(k)))));
   self.clients.claim();
 });
-
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET' || req.url.includes('script.google.com') || req.url.includes('googleusercontent.com')) {
-    return;
-  }
+  if (req.method !== 'GET' || req.url.includes('script.google.com') || req.url.includes('googleusercontent.com')) return;
   if (req.url.includes('config.js')) {
     event.respondWith(
-      fetch(new Request(req.url, { cache: 'no-store' }))
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./config.js', copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match('./config.js'))
+      fetch(new Request(req.url, { cache: 'no-store' })).then((res) => {
+        if (res && res.status === 200) { const c = res.clone(); caches.open(CACHE_NAME).then((ca) => ca.put('./config.js', c)); }
+        return res;
+      }).catch(() => caches.match('./config.js'))
     );
     return;
   }
   event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-        }
-        return res;
-      })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+    fetch(req).then((res) => {
+      if (res && res.status === 200 && res.type === 'basic') { const c = res.clone(); caches.open(CACHE_NAME).then((ca) => ca.put(req, c)); }
+      return res;
+    }).catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
   );
 });

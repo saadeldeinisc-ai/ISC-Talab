@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="إدارة ISC">
+<meta name="apple-mobile-web-app-title" content="إدارة SKINITY">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1120">
 <link rel="manifest" href="./manifest-admin.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<title>شركة ISC التجارية — النظام السحابي المتكامل</title>
+<title>مستودع SKINITY — النظام المحاسبي والمستودعي المتكامل</title>
 <style>
   :root {
     --navy: #0f172a;
@@ -917,17 +917,75 @@
   .osp-delivering { background:#dcfce7; color:#166534; border:1px solid #86efac; }
   .osp-delivered { background:#059669; color:#ffffff; }
 
+
+  /* === V40: تجميل الشاشة الرئيسية بهوية SKINITY + فصل ISC بالتذييل فقط === */
+  .hero-dash-banner.v40-hero {
+    background: radial-gradient(circle at 85% 15%, rgba(134,180,237,0.22) 0%, transparent 45%),
+                radial-gradient(circle at 12% 90%, rgba(214,197,243,0.16) 0%, transparent 45%),
+                linear-gradient(135deg, #071528 0%, #0e2747 52%, #133660 100%) !important;
+    border: 1.5px solid rgba(134, 180, 237, 0.45) !important;
+    box-shadow: 0 16px 40px rgba(7, 21, 40, 0.28) !important;
+    padding: 20px 22px 18px 22px !important;
+  }
+  .hero-dash-banner.v40-hero::before {
+    background: linear-gradient(90deg, #86B4ED 0%, #D6C5F3 45%, #F3E9D3 75%, #86B4ED 100%) !important;
+    height: 4px;
+  }
+  .v40-hero-logo {
+    width: 62px !important; height: 62px !important;
+    border: 2px solid #86B4ED !important;
+    background: rgba(255,255,255,0.08) !important;
+    padding: 4px !important;
+    box-shadow: 0 6px 20px rgba(134,180,237,0.3) !important;
+  }
+  .home-kpi-grid.v40-kpi-5 {
+    grid-template-columns: repeat(5, 1fr) !important;
+  }
+  @media (max-width: 1180px) {
+    .home-kpi-grid.v40-kpi-5 { grid-template-columns: repeat(3, 1fr) !important; }
+  }
+  @media (max-width: 680px) {
+    .home-kpi-grid.v40-kpi-5 { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+  .home-group {
+    border: 1px solid #d5e2f2 !important;
+    background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%) !important;
+    box-shadow: 0 6px 20px rgba(10, 28, 52, 0.05) !important;
+  }
+  .dash-tile {
+    border-radius: 16px !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f6f9fe 100%) !important;
+  }
+  .dash-tile:hover {
+    box-shadow: 0 16px 32px rgba(10, 28, 52, 0.12) !important;
+  }
+  .app-isc-footer {
+    margin-top: auto; padding: 10px 6px 4px 6px; text-align: center;
+    font-size: 10.5px; font-weight: 700; color: #94a3b8; letter-spacing: 0.3px;
+  }
+  .archive-readonly-banner {
+    display: none; background: linear-gradient(135deg, #1e3a8a, #0369a1); color: #fff;
+    border-radius: 10px; padding: 8px 14px; font-size: 12.5px; font-weight: 800;
+    align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .eval-grade-pill {
+    display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 900;
+  }
+  .eg-a { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .eg-b { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+  .eg-c { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .eg-d { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+
 </style>
 </head>
 <body>
 
 <div class="login-overlay" id="adminLogin">
   <div class="login-card">
-    <div style="width:74px;height:74px;margin:0 auto 12px auto;border-radius:18px;background:linear-gradient(135deg,#0f172a 0%,#0284c7 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 20px rgba(2,132,199,0.28);border:2px solid #38bdf8;">
-      <span style="font-size:24px;font-weight:900;letter-spacing:2px;line-height:1;font-family:'Segoe UI',Arial,sans-serif;">ISC</span>
-      <span style="font-size:8.5px;font-weight:700;opacity:0.9;margin-top:3px;letter-spacing:0.5px;">COMMERCIAL</span>
+    <div id="loginBrandLogoBox" style="width:86px;height:86px;margin:0 auto 12px auto;border-radius:20px;background:#0a1c34;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 10px 24px rgba(10,28,52,0.3);border:2px solid #86B4ED;padding:4px;">
+      <img src="./icon-512.png" alt="SKINITY" style="width:100%;height:100%;object-fit:contain;border-radius:14px;" onerror="this.style.display='none'">
     </div>
-    <h2>شركة ISC التجارية — الإدارة السحابية</h2>
+    <h2 id="loginBrandTitle">مستودع SKINITY — الإدارة السحابية</h2>
     <p>نظام إدارة الكتل، المناطق، الزيارات اليومية، الوكالات والشركات، الحصص، والطلبيات</p>
     <input type="text" id="admUser" class="input" value="admin" placeholder="اسم المستخدم (الافتراضي: admin)" style="width:100%;margin-bottom:8px;text-align:center;font-weight:700;" onkeydown="if(event.key==='Enter')document.getElementById('admPass').focus()">
     <input type="password" id="admPass" class="input" placeholder="كلمة المرور (المدير: 123)" style="width:100%;margin-bottom:10px;text-align:center;" onkeydown="if(event.key==='Enter')loginAdmin()">
@@ -945,8 +1003,8 @@
     <div class="brand-box" style="position:relative;">
       <button class="sidebar-close-btn" onclick="toggleMobileSidebar(false)" title="إغلاق القائمة الجانبية">✕</button>
       <div class="b1" style="display:flex;align-items:center;justify-content:center;gap:6px;">
-        <span style="display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border-radius:8px;background:linear-gradient(135deg,#0f172a 0%,#0284c7 100%);color:#fff;font-weight:900;font-size:12px;letter-spacing:1.2px;border:1px solid #38bdf8;">ISC</span>
-        <span>شركة ISC التجارية</span>
+        <img src="./icon-192.png" alt="SKINITY" style="width:26px;height:26px;border-radius:7px;border:1px solid #86B4ED;object-fit:cover;" onerror="this.style.display='none'">
+        <span id="sidebarWhNameLbl">مستودع SKINITY</span>
       </div>
       <div class="b2">النظام المحاسبي والمستودعي</div>
     </div>
@@ -1014,8 +1072,8 @@
         <button class="btn-home-nav" onclick="switchMainScreen('home')" title="العودة إلى الشاشة الرئيسية للأزرار">🏠 الرئيسية</button>
         <div class="logo-box-sm" id="logoPreviewBox">لوغو</div>
         <div class="th-titles">
-          <div class="t1">شركة ISC التجارية</div>
-          <div class="t2" id="whTitleLbl">المستودع الفعال</div>
+          <div class="t1" id="whTitleLbl">مستودع SKINITY</div>
+          <div class="t2">النظام المحاسبي والمستودعي السحابي</div>
         </div>
       </div>
 
@@ -1097,7 +1155,6 @@
             <button class="dd-item" id="btnUsersPerms" data-perm="admin_only" onclick="closeAllDropdowns();openUsersModal()">🔐 المستخدمون والصلاحيات</button>
             <div class="dd-sep"></div>
             <button class="dd-item" data-perm="manage_settings" onclick="closeAllDropdowns();reconcileAllBalancesAdmin()">⚖️ مطابقة وتحديث جميع الأرصدة (صيدليات وموردون)</button>
-            <button class="dd-item" data-perm="manage_settings" onclick="closeAllDropdowns();migrateLegacyArchiveAdmin()">🗂️ فصل الأشهر السابقة إلى الأرشيف (إزالة التكرار)</button>
             <button class="dd-item" data-perm="manage_reps" onclick="closeAllDropdowns();mergeDuplicatesSmart()">✨ دمج المكررات (الصيدليات والمناطق)</button>
             <button class="dd-item danger" data-perm="manage_settings" onclick="closeAllDropdowns();openClearCloudModal()">🧪 تصفير التجربة / تفريغ السحابة</button>
           </div>
@@ -1125,14 +1182,16 @@
     
     <!-- الشاشة الرئيسية: واجهة الأزرار المصورة والمنظمة (V38) -->
     <div id="view_home" class="screen-view active">
-      <!-- الشريط البطل الفاخر + 4 بطاقات مؤشرات حية -->
-      <div class="hero-dash-banner">
+      <!-- الشريط البطل الفاخر بهوية المستودع (SKINITY) + 5 بطاقات مؤشرات حية -->
+      <div class="hero-dash-banner v40-hero">
         <div class="hero-top-row">
           <div class="hero-title-blk">
-            <div class="hero-emblem"><span class="em1">ISC</span><span class="em2">ERP PRO</span></div>
+            <div class="hero-emblem v40-hero-logo" id="heroLogoWrap">
+              <img src="./icon-512.png" alt="SKINITY" style="width:100%;height:100%;object-fit:contain;border-radius:12px;" onerror="this.style.display='none'">
+            </div>
             <div class="hero-title-text">
-              <h1 id="heroWhTitle">شركة ISC التجارية — لوحة القيادة التنفيذية</h1>
-              <p>النظام المحاسبي والمستودعي السحابي الشامل • طباعة حرارية (80/58mm) و A4/A5 وتصدير PDF/Excel</p>
+              <h1 id="heroWhTitle">مستودع SKINITY — لوحة القيادة التنفيذية</h1>
+              <p>نرتقي بصيدليتك • إدارة المبيعات والمستودع والمندوبين وتطبيق الصيادلة وتنبيهات التوافر</p>
             </div>
           </div>
           <div class="hero-clock-pill">
@@ -1141,7 +1200,7 @@
             <span class="hc-time" id="heroTimeLbl">00:00:00</span>
           </div>
         </div>
-        <div class="home-kpi-grid">
+        <div class="home-kpi-grid v40-kpi-5">
           <div class="home-kpi-card" style="--kpi-accent:#10b981;" onclick="switchMainScreen('cashbox')">
             <div><div class="hk-lbl">الكاش الفعلي بالصندوق</div><div class="hk-val" id="hkCashVal">0</div></div>
             <div class="hk-ico">💵</div>
@@ -1151,8 +1210,12 @@
             <div class="hk-ico">📦</div>
           </div>
           <div class="home-kpi-card" style="--kpi-accent:#f59e0b;" onclick="switchMainScreen('pharm_app')">
-            <div><div class="hk-lbl">طلبات صيادلة بانتظار الموافقة</div><div class="hk-val" id="hkPendingAppVal">0</div></div>
+            <div><div class="hk-lbl">طلبات تسجيل صيادلة</div><div class="hk-val" id="hkPendingAppVal">0</div></div>
             <div class="hk-ico">📱</div>
+          </div>
+          <div class="home-kpi-card" style="--kpi-accent:#ec4899;" onclick="switchMainScreen('pharm_app');scrollToStockAlertsCard()">
+            <div><div class="hk-lbl">طلبات توفير أصناف (أعلمني)</div><div class="hk-val" id="hkStockAlertsVal">0</div></div>
+            <div class="hk-ico">🔔</div>
           </div>
           <div class="home-kpi-card" style="--kpi-accent:#d4af37;" onclick="switchMainScreen('inventory')">
             <div><div class="hk-lbl">قيمة المخزون بالتكلفة</div><div class="hk-val" id="hkInvVal">0</div></div>
@@ -1401,7 +1464,7 @@
           <select id="archiveMonthsQuickSel" class="select" style="width:165px;" onchange="jumpToArchiveMonth(this.value)"></select>
           <button class="btn btn-green" style="padding:5px 9px;" data-perm="manage_settings" onclick="setViewedMonthAsActive()">اعتماد للمندوبين</button>
           <button class="btn btn-amber" style="padding:5px 9px;" data-perm="manage_settings" onclick="triggerMonthRollover()">🔄 إغلاق وترحيل الشهر</button>
-          <button class="btn btn-indigo" style="padding:5px 9px;" data-perm="manage_settings" onclick="migrateLegacyArchiveAdmin()" title="نقل الأشهر القديمة إلى ورقة الأرشيف المنفصلة لإزالة أي تكرار فوراً">🗂️ فصل الأرشيف القديم</button>
+          <button class="btn btn-indigo" style="padding:5px 9px;" data-perm="manage_settings" onclick="migrateLegacyArchiveNow()" title="نقل الأشهر القديمة إلى ورقة الأرشيف المنفصلة وتنظيف التكرار">🧹 فصل الأرشيف وتنظيف التكرار</button>
         </div>
       </div>
 
@@ -1455,9 +1518,9 @@
       </div>
     </div>
 
-    <div id="archiveViewBanner" style="display:none;background:#fef3c7;border:1.5px solid #f59e0b;color:#92400e;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:800;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-      <span id="archiveViewBannerTxt">📂 أنت تستعرض أرشيف شهر سابق (للعرض والطباعة والمراجعة فقط).</span>
-      <button class="btn btn-blue" style="padding:4px 10px;font-size:11.5px;" onclick="jumpToActiveCloudMonth()">↩️ العودة للشهر الفعال الحالي</button>
+    <div class="archive-readonly-banner" id="archiveReadonlyBanner">
+      <span id="archiveBannerTxt">🗂️ عرض أرشيف شهر سابق (للاطلاع والطباعة)</span>
+      <button class="btn btn-green" style="padding:4px 10px;font-size:11.5px;" onclick="jumpToActiveCloudMonth()">↩️ العودة للشهر الفعال</button>
     </div>
     <!-- 4. الجدول الرئيسي (بمساحة عرض واسعة ومريحة) -->
     <div class="table-wrap">
@@ -1536,6 +1599,7 @@
                 <th style="width:90px;">النت (ل.س)</th>
                 <th style="width:90px;">العموم (ل.س)</th>
                 <th style="width:115px;">الصلاحية</th>
+                <th style="width:52px;text-align:center;" title="صنف على الصافي (بدون عروض)">صافي؟</th>
                 <th style="width:95px;">الإجمالي (ل.س)</th>
                 <th style="width:36px;">✕</th>
               </tr>
@@ -1661,8 +1725,6 @@
             <button class="btn btn-green" onclick="switchInvSubTab('fast')">🔥 الأكثر حركة وإعادة الطلب</button>
             <button class="btn btn-amber" onclick="switchInvSubTab('slow')">🐢 الأصناف الراكدة</button>
             <button class="btn btn-indigo" onclick="switchInvSubTab('card')">📄 كرت حركة صنف</button>
-            <button class="btn btn-amber" onclick="switchMainScreen('pharm_app')" id="invWaitlistJumpBtn">🔔 طلبات التوافر (0)</button>
-            <input type="file" id="invQuickImgInput" accept="image/*" style="display:none;" onchange="handleQuickInvImgSelected(this)">
             <button class="btn btn-red" onclick="printActiveInventoryTabPdf('A4')">📄 PDF (A4)</button>
             <button class="btn btn-cyan" onclick="printActiveInventoryTabPdf('A5')">📄 PDF (A5)</button>
             <button class="btn btn-teal" onclick="exportActiveInventoryTabXlsx()">📥 Excel</button>
@@ -2159,6 +2221,32 @@
 
     <!-- شاشة 11: إدارة مستخدمي تطبيق الصيادلة (القبول التلقائي، الموافقة، والحظر الفوري) -->
     <div id="view_pharm_app" class="screen-view">
+
+      <div class="screen-card" id="stockAlertsCard" style="border:2px solid #f59e0b;background:linear-gradient(180deg,#fffbeb 0%,#ffffff 35%);">
+        <div class="screen-hd">
+          <h2>🔔 طلبات توفير الأصناف من الصيادلة («أعلمني عند التوافر») <span class="nav-badge" id="saPendingCountBadge" style="background:#dc2626;color:#fff;">0</span></h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="saStatusFilter" class="select" style="width:165px;font-weight:800;" onchange="renderStockAlertsAdminTable()">
+              <option value="pending">⏳ بانتظار التوفير فقط</option>
+              <option value="ALL">🗂️ كافة الطلبات</option>
+              <option value="notified">✅ تم إعلام الصيدلي</option>
+            </select>
+            <button class="btn btn-teal" onclick="loadAllData()">🔄 تحديث</button>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#78350f;font-weight:700;">
+          💡 عندما يضغط الصيدلي «أعلمني عند التوافر» على صنف رصيده صفر أو سالب، يظهر طلبه هنا فوراً لتقوم بشرائه؛ وبمجرد إدخال فاتورة شراء أو زيادة المخزون فوق الصفر <b>يرسل النظام تلقائياً إشعاراً للصيدلي بتوفر الصنف</b>!
+        </div>
+        <div style="overflow:auto;max-height:260px;border:1px solid #fcd34d;border-radius:10px;background:#fff;">
+          <table>
+            <thead>
+              <tr><th>#</th><th>التاريخ</th><th>الصيدلية / المنطقة</th><th>الموبايل</th><th>الشركة</th><th>الصنف المطلوب</th><th>الحالة</th><th>إجراءات سريعة</th></tr>
+            </thead>
+            <tbody id="saAdminTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="screen-card">
         <div class="screen-hd">
           <h2>📱 إدارة تطبيق الصيادلة (القبول التلقائي، الموافقات، والحظر الفوري)</h2>
@@ -2229,29 +2317,6 @@
           <table>
             <thead><tr><th>#</th><th>التاريخ</th><th>النوع</th><th>العنوان</th><th>النص</th><th>حذف</th></tr></thead>
             <tbody id="paNotifsTbody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="screen-card" style="margin-top:4px;">
-        <div class="screen-hd">
-          <h2>🔔 طلبات الصيادلة لأصناف غير متوفرة («أعلمني عند التوافر») <span id="srWaitCountBadge" style="font-size:12px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:2px 9px;border-radius:99px;">0 بانتظار التوفر</span></h2>
-          <div style="display:flex;gap:6px;">
-            <select id="srAdminFilter" class="select" style="width:165px;font-weight:800;" onchange="renderStockRequestsTable()">
-              <option value="waiting">⏳ بانتظار التوفر فقط</option>
-              <option value="ALL">🗂️ كل الطلبات</option>
-              <option value="notified">✅ تم إعلام الصيدلي</option>
-            </select>
-            <button class="btn btn-teal" onclick="loadAllData()">🔄 تحديث</button>
-          </div>
-        </div>
-        <div style="font-size:12px;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:9px;padding:7px 10px;font-weight:700;">
-          💡 بمجرد إدخال فاتورة شراء أو زيادة رصيد أي صنف ليصبح أكبر من الصفر، يقوم السيرفر <b>تلقائياً</b> بإرسال إشعار فوري للصيادلة الذين طلبوا إعلامهم عند التوافر!
-        </div>
-        <div style="overflow:auto;max-height:280px;border:1px solid #cbd5e1;border-radius:10px;">
-          <table>
-            <thead><tr><th>#</th><th>التاريخ</th><th>الصيدلية / المنطقة</th><th>الهاتف</th><th>الصنف / الشركة</th><th>الكمية المطلوبة</th><th>الحالة</th><th>إجراءات</th></tr></thead>
-            <tbody id="stockRequestsTbody"></tbody>
           </table>
         </div>
       </div>
@@ -2536,6 +2601,7 @@
           <button class="hub-tab-btn" id="rhTabBtn_regions" onclick="switchRepsHubTab('regions')">🗺️ 2) مناطق المندوب وأيام الزيارة</button>
           <button class="hub-tab-btn" id="rhTabBtn_blocks" onclick="switchRepsHubTab('blocks')">🧱 3) الكتل الجغرافية وتوزيع المناطق</button>
           <button class="hub-tab-btn" id="rhTabBtn_salary" onclick="switchRepsHubTab('salary')">💳 4) بطاقة المندوب، نسب الشركات، وقسيمة الراتب</button>
+          <button class="hub-tab-btn" id="rhTabBtn_eval" onclick="switchRepsHubTab('eval')">🏆 5) تقييم المندوبين الشامل</button>
         </div>
 
         <!-- تبويب 1: دليل المندوبين والإضافة والتعديل -->
@@ -2738,6 +2804,34 @@
                 <button class="btn btn-green" style="padding:9px 12px;" onclick="rhExportSalaryXlsx()">📥 Excel</button>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- تبويب 5: تقييم المندوبين الشامل (الزيارات + التفعيل + المبيعات + التحصيل + تنوع الأصناف) -->
+        <div id="rhTab_eval" style="display:none;">
+          <div class="toolbar-row" style="background:linear-gradient(135deg,#0b1120,#172554);color:#fff;padding:10px 14px;border-radius:11px;border:1.5px solid #d4af37;margin-bottom:10px;">
+            <span style="font-size:13px;font-weight:900;color:#fde047;">🏆 فترة التقييم:</span>
+            <select id="rhEvalPeriodSel" class="select" style="width:190px;font-weight:800;" onchange="renderRepsEvaluationTab()"></select>
+            <span style="font-size:11.5px;color:#cbd5e1;font-weight:700;">الأوزان: الزيارات 20% • التفعيل 20% • المبيعات 25% • التحصيل 20% • تنوع الأصناف 15%</span>
+            <div style="margin-right:auto;display:flex;gap:6px;">
+              <button class="btn btn-indigo" onclick="printRepsEvaluationPdf('A4')">🖨️ تقرير التقييم PDF (A4)</button>
+              <button class="btn btn-blue" onclick="printRepsEvaluationPdf('A5')">🖨️ A5</button>
+              <button class="btn btn-green" onclick="exportRepsEvaluationXlsx()">📥 Excel</button>
+            </div>
+          </div>
+          <div id="rhEvalSummaryStrip" class="rep-stat-strip" style="margin-bottom:10px;"></div>
+          <div style="overflow:auto;max-height:48vh;border:1px solid #cbd5e1;border-radius:10px;background:#fff;">
+            <table>
+              <thead>
+                <tr>
+                  <th>الترتيب</th><th>المندوب</th><th>الزيارات %</th><th>التفعيل %</th>
+                  <th>الطلبيات والمبيعات</th><th>التحصيل الفعلي (%)</th>
+                  <th>أصناف / شركات مباعة</th><th>أهم 3 أصناف باعها</th>
+                  <th>التقييم / 100</th><th>التقدير</th>
+                </tr>
+              </thead>
+              <tbody id="rhEvalTbody"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -2968,6 +3062,7 @@
       </div>
     </div>
 
+    <footer class="app-isc-footer">تطوير وبرمجة: شركة ISC للحلول البرمجية — جميع الحقوق محفوظة</footer>
   </main>
 </div>
 
@@ -3421,7 +3516,9 @@
     <h3 style="background:#fff;margin:-20px -20px 12px -20px;padding:12px 18px;border-radius:16px 16px 0 0;">
       <span>🖨️ معاينة الفاتورة قبل الطباعة</span>
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-        <select id="pvFormatSel" class="select" style="font-weight:800;font-size:12px;" onchange="refreshInvoicePreview()">
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#0f172a;background:#f8fafc;border:1px solid #cbd5e1;padding:4px 8px;border-radius:8px;cursor:pointer;"><input type="checkbox" id="pvShowLogoQuick" checked onchange="toggleQuickInvoiceLogo(this.checked)"> 🖼️ اللوغو</label>
+          <input id="pvCustomTitleQuick" class="input" style="width:170px;font-size:11.5px;font-weight:800;padding:4px 8px;" placeholder="عنوان الفاتورة (حر)..." oninput="setQuickInvoiceTitle(this.value)">
+          <select id="pvFormatSel" class="select" style="font-weight:800;font-size:12px;" onchange="refreshInvoicePreview()">
           <option value="A4">📄 فاتورة A4</option>
           <option value="A5" selected>📄 فاتورة A5</option>
           <option value="CASHIER_80">🧾 كاشير رول 80mm</option>
@@ -3744,6 +3841,13 @@
           <option value="USD">دولار أمريكي ($ — حسب سعر الصرف بالليرة الجديدة)</option>
         </select>
       </div>
+      <div style="margin-bottom:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:9px 10px;">
+        <label class="pf-lbl" style="display:block;margin-bottom:4px;">🏷️ عنوان وترويسة الفاتورة المطبوعة (حر — اختياري):</label>
+        <input id="psInvoiceCustomTitle" class="input" style="width:100%;font-weight:800;margin-bottom:7px;" placeholder="مثال: مستودع SKINITY — دمشق (اتركه فارغاً لاستخدام اسم المستودع الافتراضي)">
+        <label style="cursor:pointer;font-size:12.5px;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="psShowInvoiceLogo" checked> 🖼️ إظهار اللوغو على الفاتورة المطبوعة (ألغِ التحديد للطباعة بدون لوغو)
+        </label>
+      </div>
       <div style="display:flex;flex-direction:column;gap:7px;font-size:12.5px;font-weight:700;color:#0f172a;">
         <label style="cursor:pointer;"><input type="checkbox" id="psShowPrevBal" checked> إظهار الرصيد السابق والرصيد الجديد على الفاتورة المطبوعة</label>
         <label style="cursor:pointer;"><input type="checkbox" id="psDirectPrint"> تنفيذ أمر الطباعة مباشرة (بدون نافذة المعاينة) عند اختيار "تخزين وطباعة"</label>
@@ -3813,11 +3917,11 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
       <!-- تطبيق الصيدلاني -->
       <div class="section-box" style="margin:0;border-top:3px solid #059669;">
-        <b style="font-size:14px;color:#065f46;display:block;margin-bottom:8px;">📱 تطبيق الصيدلاني (الإصدار المضمن: 7.5)</b>
+        <b style="font-size:14px;color:#065f46;display:block;margin-bottom:8px;">📱 تطبيق الصيدلاني (الإصدار المضمن: 7.6)</b>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">
           <div>
             <label class="pf-lbl">الإصدار المطلوب:</label>
-            <input id="auPharmVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="7.5" placeholder="7.5">
+            <input id="auPharmVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="7.6" placeholder="7.6">
           </div>
           <div style="display:flex;align-items:flex-end;">
             <label style="display:flex;align-items:center;gap:5px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:7px 9px;border-radius:8px;font-size:12px;font-weight:900;width:100%;cursor:pointer;">
@@ -3837,11 +3941,11 @@
 
       <!-- تطبيق المندوبين -->
       <div class="section-box" style="margin:0;border-top:3px solid #0284c7;">
-        <b style="font-size:14px;color:#0369a1;display:block;margin-bottom:8px;">🚚 تطبيق المندوبين (الإصدار المضمن: 23.3)</b>
+        <b style="font-size:14px;color:#0369a1;display:block;margin-bottom:8px;">🚚 تطبيق المندوبين (الإصدار المضمن: 23.4)</b>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">
           <div>
             <label class="pf-lbl">الإصدار المطلوب:</label>
-            <input id="auRepVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="23.3" placeholder="23.3">
+            <input id="auRepVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="23.4" placeholder="23.4">
           </div>
           <div style="display:flex;align-items:flex-end;">
             <label style="display:flex;align-items:center;gap:5px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:7px 9px;border-radius:8px;font-size:12px;font-weight:900;width:100%;cursor:pointer;">
@@ -4515,7 +4619,9 @@ function renderAll() {
   const cloudM = normalizeMonthKey(db.settings.active_month) || `${new Date().getFullYear()}-${pad2(new Date().getMonth() + 1)}`;
   document.getElementById("cloudActiveMonthLbl").textContent = cloudM;
   if (!periodInitialized) {
-    setPeriodControlsFromKey(cloudM);
+    const now = new Date();
+    document.getElementById("viewYearInput").value = String(now.getFullYear());
+    document.getElementById("viewMonthSelect").value = "ALL_ARCHIVE";
     periodInitialized = true;
   }
   populateArchiveMonthsQuickSel();
@@ -7094,7 +7200,7 @@ function recalcPurchasePreview() {
   const bonus = Math.max(0, Number(document.getElementById("purBonusInp")?.value || 0));
   const curr = document.getElementById("purCurrencySel")?.value || "SYP";
   const price = Math.max(0, Number(document.getElementById("purUnitPriceInp")?.value || 0));
-  const rate = Math.max(1, Number(document.getElementById("purUsdRateInp")?.value || db.settings?.usd_rate || 15000));
+  const rate = Math.max(1, Number(document.getElementById("purUsdRateInp")?.value || db.settings?.usd_rate || 150));
   const totalOrig = qty * price;
   const totalSyp = curr === "USD" ? Math.round(totalOrig * rate) : Math.round(totalOrig);
   const unitCost = (qty + bonus) > 0 ? Math.round(totalSyp / (qty + bonus)) : 0;
@@ -7144,7 +7250,7 @@ async function saveNewPurchase() {
     bonus,
     currency: document.getElementById("purCurrencySel").value,
     unit_price_orig: Number(document.getElementById("purUnitPriceInp").value || 0),
-    usd_rate: Number(document.getElementById("purUsdRateInp").value || db.settings?.usd_rate || 15000),
+    usd_rate: Number(document.getElementById("purUsdRateInp").value || db.settings?.usd_rate || 150),
     profit_margin: Number(document.getElementById("purMarginInp")?.value || 0),
     expiry_date: (document.getElementById("purExpiryInp")?.value || "").trim(),
     is_usd_linked: Boolean(document.getElementById("purUsdLinkedChk")?.checked),
@@ -7186,6 +7292,51 @@ async function saveSupplierPayment() {
     populatePurchasesSuppliersUI();
   }
 }
+
+function _legacyOpenProfitsInventoryModal() {
+  const prods = db.products || [];
+  const costMap = {};
+  let totalInvValue = 0;
+
+  const rowsHtml = prods.map(p => {
+    const qty = Math.max(0, Number(p.stock_qty || 0));
+    const cost = Number(p.cost_price || 0);
+    const net = Number(p.net_price || 0);
+    const unitProfit = cost > 0 ? (net - cost) : 0;
+    const invVal = qty * cost;
+    totalInvValue += invVal;
+    costMap[normAr(p.item_name)] = cost;
+    return `<tr>
+      <td>${escHtml(p.company_name || '')}</td>
+      <td><b>${escHtml(p.item_name)}</b></td>
+      <td style="text-align:center;font-weight:800;">${fmtInt(qty)}</td>
+      <td style="text-align:center;color:#b45309;font-weight:800;">${cost > 0 ? fmtInt(cost) : '—'}</td>
+      <td style="text-align:center;color:#0369a1;font-weight:800;">${fmtInt(net)}</td>
+      <td style="text-align:center;color:${unitProfit >= 0 ? '#059669' : '#dc2626'};font-weight:900;">${cost > 0 ? fmtInt(unitProfit) : '—'}</td>
+      <td style="text-align:center;font-weight:900;">${fmtInt(invVal)}</td>
+    </tr>`;
+  }).join("");
+
+  let totalSales = 0, totalCogs = 0;
+  (db.orders || []).forEach(o => {
+    totalSales += calcOrderTotal(o);
+    parseOrderLines(o).forEach(ln => {
+      const c = costMap[normAr(ln.item_name)] || 0;
+      totalCogs += (Number(ln.qty || 0) + Number(ln.bonus || 0)) * c;
+    });
+  });
+  const netProfit = totalSales - totalCogs;
+
+  document.getElementById("profKpiGrid").innerHTML = `
+    <div class="kpi" style="background:#1e3a8a;"><div class="lbl">قيمة المخزون (بالتكلفة)</div><div class="val">${fmtInt(totalInvValue)} ل.س</div></div>
+    <div class="kpi" style="background:#0284c7;"><div class="lbl">إجمالي المبيعات</div><div class="val">${fmtInt(totalSales)} ل.س</div></div>
+    <div class="kpi" style="background:#d97706;"><div class="lbl">تكلفة البضاعة المباعة</div><div class="val">${fmtInt(totalCogs)} ل.س</div></div>
+    <div class="kpi" style="background:#059669;"><div class="lbl">صافي الربح التقديري</div><div class="val">${fmtInt(netProfit)} ل.س</div></div>`;
+
+  document.getElementById("profInvTbody").innerHTML = rowsHtml || `<tr><td colspan="7" style="text-align:center;color:#64748b;padding:16px;">لا توجد أصناف في المخزون بعد.</td></tr>`;
+  openModal("profitsInventoryModal");
+}
+
 
 function switchAccTab(t) {
   ["inv", "exp", "alerts"].forEach(k => {
@@ -7792,7 +7943,7 @@ function onPiItemChange(inp) {
 
 function recalcPurchaseInvTotals() {
   const curr = document.getElementById("piCurrSel")?.value || "SYP";
-  const rate = Math.max(1, Number(document.getElementById("piUsdRate")?.value || db.settings?.usd_rate || 15000));
+  const rate = Math.max(1, Number(document.getElementById("piUsdRate")?.value || db.settings?.usd_rate || 150));
   const disc = Math.max(0, Number(document.getElementById("piDiscount")?.value || 0));
   let gross = 0, cnt = 0;
   [...document.querySelectorAll("#piLinesTbody tr")].forEach((tr, i) => {
@@ -7838,7 +7989,7 @@ async function submitPurchaseInvoice(printAfter) {
     action: "admin_save_purchase_invoice",
     supplier_name: document.getElementById("piSupplierSel").value,
     currency: document.getElementById("piCurrSel").value,
-    usd_rate: Math.max(1, Number(document.getElementById("piUsdRate").value || db.settings?.usd_rate || 15000)),
+    usd_rate: Math.max(1, Number(document.getElementById("piUsdRate").value || db.settings?.usd_rate || 150)),
     pay_type: document.getElementById("piPayType").value,
     is_return: Boolean(document.getElementById("piIsReturn").checked),
     discount_syp: Math.max(0, Number(document.getElementById("piDiscount").value || 0)),
@@ -8307,7 +8458,7 @@ function loadPurchaseInvoiceForEdit(invId) {
   currentPiDirty = false;
   document.getElementById("piSupplierSel").value = inv.supplier_name || "";
   document.getElementById("piCurrSel").value = inv.currency || "SYP";
-  document.getElementById("piUsdRate").value = Number(inv.usd_rate || db.settings?.usd_rate || 15000);
+  document.getElementById("piUsdRate").value = Number(inv.usd_rate || db.settings?.usd_rate || 150);
   document.getElementById("piPayType").value = inv.pay_type || "آجل";
   document.getElementById("piIsReturn").checked = inv.total_syp < 0;
   document.getElementById("piNotes").value = String(inv.notes || "").replace(/^\[مرتجع شراء\]\s*/, "");
@@ -8348,7 +8499,7 @@ function collectPurchaseInvoicePayload() {
   return {
     supplier_name: document.getElementById("piSupplierSel").value,
     currency: document.getElementById("piCurrSel").value,
-    usd_rate: Math.max(1, Number(document.getElementById("piUsdRate").value || db.settings?.usd_rate || 15000)),
+    usd_rate: Math.max(1, Number(document.getElementById("piUsdRate").value || db.settings?.usd_rate || 150)),
     pay_type: document.getElementById("piPayType").value,
     is_return: Boolean(document.getElementById("piIsReturn").checked),
     discount_syp: Math.max(0, Number(document.getElementById("piDiscount").value || 0)),
@@ -10749,7 +10900,7 @@ saveNewPayment = async function() {
   const notes = (document.getElementById("payNotesInp")?.value || "").trim();
   if (amt <= 0) { alert("أدخل مبلغ الدفعة بشكل صحيح"); return; }
   showToast(`جاري حفظ الدفعة للصيدلية [${ph}] — المندوب [${rep}]...`);
-  const res = await apiPost({ action: "admin_save_payment", rep_name: rep, pharmacy_name: ph, region_name: ((db.pharmacies || []).find(x => normAr(x.pharmacy_name) === normAr(ph))?.region_name || ""), amount: amt, notes, company_name: comp, created_at: getOfficialDateTimeStr() });
+  const res = await apiPost({ action: "admin_save_payment", rep_name: rep, pharmacy_name: ph, amount: amt, notes, company_name: comp, created_at: getOfficialDateTimeStr() });
   if (res.ok) {
     document.getElementById("payAmtInp").value = "";
     document.getElementById("payNotesInp").value = "";
@@ -11689,7 +11840,7 @@ updateLiveClock();
 const _origUpdateHomeV39 = updateHomeDashboardKPIs;
 updateHomeDashboardKPIs = function() {
   _origUpdateHomeV39();
-  const wh = db.settings?.warehouse_name || "شركة ISC التجارية";
+  const wh = db.settings?.warehouse_name || "مستودع SKINITY";
   const ht = document.getElementById("heroWhTitle");
   if (ht) ht.textContent = `${wh} — لوحة القيادة التنفيذية`;
 };
@@ -16292,8 +16443,8 @@ async function executeFullCloudRestore() {
       ["owner_capital", "رأس المال والمسحوبات"],
       ["app_discounts", "حسومات التطبيق"],
       ["loyalty_cards", "بطاقات الولاء"],
-      ["monthly_archive", "الأرشيف الشهري للصيدليات"],
-      ["stock_requests", "طلبات أعلمني عند التوافر"]
+      ["monthly_archive", "الأرشيف الشهري المنفصل"],
+      ["stock_alerts", "طلبات توفير الأصناف"]
     ];
 
     const CHUNK_SIZE = 350;
@@ -16353,386 +16504,988 @@ window.addEventListener("load", () => {
 });
 
 
-// ==================== V50: الحل الأول (الأرشيف الشهري المنفصل) + طلبات التوافر + ضغط الصور الذكي التلقائي ====================
-function getActiveCloudMonthKeyV50() {
-  return normalizeMonthKey(db.settings?.active_month) || `${new Date().getFullYear()}-${pad2(new Date().getMonth() + 1)}`;
-}
+// ==================== V50 ULTIMATE ENGINE (SKINITY Brand + Solution 1 Archive + Smart Profit Margin + Net-Only + Auto-Compress Images + Stock Alerts + Rep Evaluation) ====================
 
-function getAllArchiveRowsV50() {
-  return (db.monthly_archive || []).map(a => ({
-    id: "AR_" + (a.archive_id || a.pharmacy_id || ""),
-    pharmacy_id: a.pharmacy_id || "",
-    month_key: normalizeMonthKey(a.month_key),
-    rep_name: a.rep_name || "غير موزع",
-    region_name: a.region_name || "غير محدد",
-    pharmacy_name: a.pharmacy_name || "",
-    address: a.address || "",
-    is_active: (a.is_active === true || String(a.is_active).toLowerCase() === "true"),
-    tier: a.tier || "A+",
-    notes: a.notes || "",
-    visited: (a.visited === true || String(a.visited).toLowerCase() === "true"),
-    visit_timestamp: a.visit_timestamp || "",
-    group_name: a.group_name || "",
-    visit_count: Number(a.visit_count || 0),
-    balance: Number(a.closing_balance !== undefined ? a.closing_balance : (a.balance || 0)),
-    opening_balance: Number(a.opening_balance || 0),
-    credit_limit: Number(a.credit_limit || 0),
-    _isArchiveRow: true
-  }));
-}
-
-function getPharmaciesPoolForPeriodV50(period = getViewPeriodFilter()) {
-  const activeMk = getActiveCloudMonthKeyV50();
-  const liveList = db.pharmacies || [];
-  const archList = getAllArchiveRowsV50();
-
-  if (period.mode === "MONTH") {
-    if (period.key === activeMk) {
-      return { list: liveList.filter(p => matchesPeriod(p.month_key, period)), isArchiveView: false };
+// 1) Solution 1: Permanent Pharmacies + Separate MonthlyArchive
+function getAllArchiveMonthsList() {
+  const counts = {};
+  const activeCloud = normalizeMonthKey(db.settings?.active_month) || `${new Date().getFullYear()}-${pad2(new Date().getMonth() + 1)}`;
+  counts[activeCloud] = (db.pharmacies || []).length;
+  (db.monthly_archive || []).forEach(a => {
+    const mk = normalizeMonthKey(a.month_key);
+    if (/^\d{4}-\d{2}$/.test(mk) && mk !== activeCloud) {
+      counts[mk] = (counts[mk] || 0) + 1;
     }
-    const fromArch = archList.filter(a => a.month_key === period.key);
-    if (fromArch.length > 0) return { list: fromArch, isArchiveView: true };
-    const fromLegacy = liveList.filter(p => normalizeMonthKey(p.month_key) === period.key);
-    return { list: fromLegacy, isArchiveView: fromLegacy.length > 0 && period.key < activeMk };
-  }
-  if (period.mode === "YEAR") {
-    const combined = [...liveList.filter(p => matchesPeriod(p.month_key, period)), ...archList.filter(a => matchesPeriod(a.month_key, period))];
-    return { list: combined, isArchiveView: false };
-  }
-  return { list: [...liveList, ...archList], isArchiveView: false };
+  });
+  // Also detect any legacy multi-month rows still inside db.pharmacies before migration
+  (db.pharmacies || []).forEach(p => {
+    const mk = normalizeMonthKey(p.month_key);
+    if (/^\d{4}-\d{2}$/.test(mk) && mk !== activeCloud) {
+      counts[mk] = (counts[mk] || 0) + 1;
+    }
+  });
+  return counts;
+}
+
+function isViewingArchivedMonthV50() {
+  const p = getViewPeriodFilter();
+  const activeCloud = normalizeMonthKey(db.settings?.active_month) || `${new Date().getFullYear()}-${pad2(new Date().getMonth() + 1)}`;
+  if (p.mode !== "MONTH") return false;
+  if (p.key === activeCloud) return false;
+  return (db.monthly_archive || []).some(a => normalizeMonthKey(a.month_key) === p.key);
 }
 
 function jumpToActiveCloudMonth() {
-  const activeMk = getActiveCloudMonthKeyV50();
-  setPeriodControlsFromKey(activeMk);
+  const activeCloud = normalizeMonthKey(db.settings?.active_month) || `${new Date().getFullYear()}-${pad2(new Date().getMonth() + 1)}`;
+  setPeriodControlsFromKey(activeCloud);
   onPeriodControlChange();
-  showToast(`تم العودة إلى الشهر الفعال الحالي: ${activeMk}`);
+  showToast(`📌 تم الرجوع إلى الشهر الفعال: ${activeCloud}`);
 }
 
-getRepCount = function(repName) {
-  const pool = getPharmaciesPoolForPeriodV50(getViewPeriodFilter()).list;
-  return pool.filter(p => (repName === "الكل" || sameRep(p.rep_name, repName))).length;
-};
+// Default to ACTIVE CLOUD MONTH instead of ALL_ARCHIVE (zero visual duplicates!)
+const _origRenderAllV50 = renderAll;
+renderAll = function() {
+  const activeCloud = normalizeMonthKey(db.settings?.active_month) || `${new Date().getFullYear()}-${pad2(new Date().getMonth() + 1)}`;
+  if (!periodInitialized) {
+    setPeriodControlsFromKey(activeCloud);
+    periodInitialized = true;
+  }
+  _origRenderAllV50();
 
-onBlockFilterChange = function(reRender = true) {
-  const blk = document.getElementById("blockFilterCombo").value || "الكل";
-  const blockNormSet = new Set();
-  if (blk !== "الكل") getAllUniqueRegions().forEach(rg => { if (normAr(rg.block_name) === normAr(blk)) blockNormSet.add(rg.norm); });
-
-  const pool = getPharmaciesPoolForPeriodV50(getViewPeriodFilter()).list;
-  const phs = pool.filter(p => {
-    if (activeRepFilter !== "الكل" && !sameRep(p.rep_name, activeRepFilter)) return false;
-    if (blk !== "الكل" && !blockNormSet.has(normAr(p.region_name))) return false;
-    return true;
-  });
-
-  const counts = {};
-  phs.forEach(p => { const r = p.region_name || "غير محدد"; counts[r] = (counts[r] || 0) + 1; });
-  const regs = Object.keys(counts).sort((a, b) => a.localeCompare(b, "ar"));
-  document.getElementById("repRegionsCombo").innerHTML = `<option value="الكل">كافة المناطق (${fmtInt(phs.length)})</option>` +
-    regs.map(r => `<option value="${escHtml(r)}">${escHtml(r)} (${fmtInt(counts[r])})</option>`).join("");
-  if (reRender) renderTable();
-};
-
-getFilteredPharmacies = function() {
-  const period = getViewPeriodFilter();
-  const resPool = getPharmaciesPoolForPeriodV50(period);
-  const ban = document.getElementById("archiveViewBanner");
-  const banTxt = document.getElementById("archiveViewBannerTxt");
-  if (ban) {
-    if (resPool.isArchiveView) {
-      ban.style.display = "flex";
-      if (banTxt) banTxt.textContent = `📂 أنت تستعرض أرشيف شهر [${period.key}] المحفوظ (بأرصدته الختامية وزياراته — للعرض والطباعة فقط).`;
-    } else {
-      ban.style.display = "none";
-    }
+  // Dynamic SKINITY / Warehouse branding sync (ISC appears ONLY in footer!)
+  const wh = (db.settings && db.settings.warehouse_name) ? db.settings.warehouse_name : "مستودع SKINITY";
+  const sbEl = document.getElementById("sidebarWhNameLbl"); if (sbEl) sbEl.textContent = wh;
+  const htEl = document.getElementById("heroWhTitle"); if (htEl) htEl.textContent = `${wh} — لوحة القيادة التنفيذية`;
+  const ltEl = document.getElementById("loginBrandTitle"); if (ltEl) ltEl.textContent = `${wh} — الإدارة السحابية`;
+  const hl = document.getElementById("heroLogoWrap");
+  if (hl && savedLogo) {
+    hl.innerHTML = `<img src="${savedLogo}" alt="${escHtml(wh)}" style="width:100%;height:100%;object-fit:contain;border-radius:10px;background:#fff;padding:2px;">`;
   }
 
-  const blk = document.getElementById("blockFilterCombo").value || "الكل";
-  const rg = document.getElementById("repRegionsCombo").value || "الكل";
-  const q = normAr(document.getElementById("searchBox").value || "");
-
-  const blockNormSet = new Set();
-  if (blk !== "الكل") getAllUniqueRegions().forEach(r => { if (normAr(r.block_name) === normAr(blk)) blockNormSet.add(r.norm); });
-
-  return resPool.list.filter(p => {
-    if (activeRepFilter !== "الكل" && !sameRep(p.rep_name, activeRepFilter)) return false;
-    if (blk !== "الكل" && !blockNormSet.has(normAr(p.region_name))) return false;
-    if (rg !== "الكل" && normAr(p.region_name) !== normAr(rg)) return false;
-    const af = document.getElementById("activeStatusFilter")?.value || "all";
-    const isAct = (p.is_active === true || String(p.is_active).toLowerCase() === "true");
-    if (af === "active" && !isAct) return false;
-    if (af === "inactive" && isAct) return false;
-    if (q && !normAr(p.pharmacy_name + " " + p.region_name + " " + p.address + " " + (p.notes || "") + " " + (p.rep_name || "") + " " + (p.month_key || "") + " " + (p.group_name || "")).includes(q)) return false;
-    return true;
-  }).sort((a, b) => {
-    const aAct = (a.is_active === true || String(a.is_active).toLowerCase() === "true") ? 1 : 0;
-    const bAct = (b.is_active === true || String(b.is_active).toLowerCase() === "true") ? 1 : 0;
-    if (bAct !== aAct) return bAct - aAct;
-    return String(a.pharmacy_name || "").localeCompare(String(b.pharmacy_name || ""), "ar");
-  });
+  // Update Stock Alerts KPI + Badge
+  const pendAlerts = (db.stock_alerts || []).filter(a => String(a.status || "").toLowerCase() === "pending");
+  const hkSa = document.getElementById("hkStockAlertsVal"); if (hkSa) hkSa.textContent = fmtInt(pendAlerts.length);
+  const saB = document.getElementById("saPendingCountBadge"); if (saB) saB.textContent = fmtInt(pendAlerts.length);
+  renderStockAlertsAdminTable();
 };
 
+// Override populateArchiveMonthsQuickSel to list active month + separate MonthlyArchive months
 populateArchiveMonthsQuickSel = function() {
   const sel = document.getElementById("archiveMonthsQuickSel");
   if (!sel) return;
-  const counts = {};
-  (db.pharmacies || []).forEach(p => {
-    const mk = normalizeMonthKey(p.month_key);
-    if (/^\d{4}-\d{2}$/.test(mk)) counts[mk] = (counts[mk] || 0) + 1;
-  });
-  (db.monthly_archive || []).forEach(a => {
-    const mk = normalizeMonthKey(a.month_key);
-    if (/^\d{4}-\d{2}$/.test(mk)) counts[mk] = (counts[mk] || 0) + 1;
-  });
-  const activeCloud = getActiveCloudMonthKeyV50();
-  if (/^\d{4}-\d{2}$/.test(activeCloud) && !counts[activeCloud]) counts[activeCloud] = 0;
-
+  const activeCloud = normalizeMonthKey(db.settings?.active_month) || `${new Date().getFullYear()}-${pad2(new Date().getMonth() + 1)}`;
+  const counts = getAllArchiveMonthsList();
   const sortedMonths = Object.keys(counts).sort().reverse();
-  const totalAll = (db.pharmacies || []).length + (db.monthly_archive || []).length;
   let html = `<option value="">📂 أرشيف الأشهر المحفوظة...</option>`;
   sortedMonths.forEach(mk => {
-    const star = (mk === activeCloud) ? " ★ (الشهر الفعال)" : " (أرشيف)";
-    html += `<option value="${escHtml(mk)}">${escHtml(mk)}${star} — ${fmtInt(counts[mk])}</option>`;
+    const isAct = (mk === activeCloud);
+    html += `<option value="${escHtml(mk)}">${isAct ? '📌' : '🗂️'} ${escHtml(mk)}${isAct ? ' (الفعال)' : ' (أرشيف)'} — (${fmtInt(counts[mk])})</option>`;
   });
-  html += `<option value="ALL_ARCHIVE">🗂️ عرض كل الأشهر معاً (${fmtInt(totalAll)})</option>`;
   sel.innerHTML = html;
   const p = getViewPeriodFilter();
-  if (p.mode === "ALL") sel.value = "ALL_ARCHIVE";
-  else if (p.mode === "MONTH" && [...sel.options].some(o => o.value === p.key)) sel.value = p.key;
+  if (p.mode === "MONTH" && [...sel.options].some(o => o.value === p.key)) sel.value = p.key;
 };
 
-const _origRenderRepChartV50 = renderRepChartBody;
-renderRepChartBody = function() {
-  const origPh = db.pharmacies;
-  db.pharmacies = [...(origPh || []), ...getAllArchiveRowsV50()];
-  try { _origRenderRepChartV50(); } finally { db.pharmacies = origPh; }
+// Override getFilteredPharmacies to seamlessly serve MonthlyArchive when an archived month is selected!
+const _origGetFilteredPharmsV50 = getFilteredPharmacies;
+getFilteredPharmacies = function() {
+  const ban = document.getElementById("archiveReadonlyBanner");
+  const banTxt = document.getElementById("archiveBannerTxt");
+  if (isViewingArchivedMonthV50()) {
+    const period = getViewPeriodFilter();
+    const blk = document.getElementById("blockFilterCombo")?.value || "الكل";
+    const rg = document.getElementById("repRegionsCombo")?.value || "الكل";
+    const q = normAr(document.getElementById("searchBox")?.value || "");
+    const af = document.getElementById("activeStatusFilter")?.value || "all";
+    const blockNormSet = new Set();
+    if (blk !== "الكل") getAllUniqueRegions().forEach(r => { if (normAr(r.block_name) === normAr(blk)) blockNormSet.add(r.norm); });
+
+    if (ban) ban.style.display = "flex";
+    if (banTxt) banTxt.textContent = `🗂️ عرض أرشيف شهر [${period.key}] من سجل الأرشيف المنفصل (يحتوي على الزيارات والأرصدة الختامية لذلك الشهر)`;
+
+    return (db.monthly_archive || []).filter(a => {
+      if (normalizeMonthKey(a.month_key) !== period.key) return false;
+      if (activeRepFilter !== "الكل" && !sameRep(a.rep_name, activeRepFilter)) return false;
+      if (blk !== "الكل" && !blockNormSet.has(normAr(a.region_name))) return false;
+      if (rg !== "الكل" && normAr(a.region_name) !== normAr(rg)) return false;
+      const isAct = (a.is_active === true || String(a.is_active).toLowerCase() === "true");
+      if (af === "active" && !isAct) return false;
+      if (af === "inactive" && isAct) return false;
+      if (q && !normAr(`${a.pharmacy_name} ${a.region_name} ${a.address} ${a.notes || ''} ${a.rep_name || ''}`).includes(q)) return false;
+      return true;
+    }).map(a => Object.assign({}, a, {
+      id: a.pharmacy_id || a.archive_key,
+      balance: Number(a.closing_balance || 0)
+    }));
+  }
+  if (ban) ban.style.display = "none";
+  return _origGetFilteredPharmsV50();
 };
 
-async function migrateLegacyArchiveAdmin() {
-  const activeMk = getActiveCloudMonthKeyV50();
-  if (!confirm(`فصل الأشهر السابقة إلى ورقة الأرشيف المنفصلة (MonthlyArchive):\n\n• سيتم حفظ نسخة أمان تلقائية على Google Drive أولاً.\n• سيتم نقل جميع سطور الأشهر السابقة لشهر [${activeMk}] (مثل 2026-12) إلى ورقة الأرشيف المنفصلة MonthlyArchive مع حفظ زياراتها وأرصدتها الختامية.\n• ستبقى ورقة Pharmacies نظيفة وموحّدة لشهر [${activeMk}] فقط بدون أي تكرار!\n\nهل تريد التنفيذ الآن؟`)) return;
-  showToast("⏳ جاري فصل الأرشيف وتنظيف جدول الصيدليات...");
-  const res = await apiPost({ action: "admin_migrate_legacy_archive", active_month: activeMk });
+// One-click clean migration for legacy duplicate months (moves 2026-12 to MonthlyArchive, keeps 2027-01 clean in Pharmacies!)
+async function migrateLegacyArchiveNow() {
+  const activeCloud = normalizeMonthKey(db.settings?.active_month) || `${new Date().getFullYear()}-${pad2(new Date().getMonth() + 1)}`;
+  if (!confirm(
+    `تأكيد تنظيف وفصل الأرشيف الشهري (الحل الأول):\n` +
+    `• سيتم أخذ نسخة احتياطية وقائية في Google Drive تلقائياً.\n` +
+    `• سيتم نقل كافة سجلات الأشهر السابقة (مثل 2026-12) إلى ورقة الأرشيف المنفصلة (MonthlyArchive) مع حفظ أرصدتها الختامية.\n` +
+    `• سيبقى جدول الصيدليات الدائم نظيفاً بشهر [${activeCloud}] فقط بدون أي تكرار.\n\nهل تريد التنفيذ الآن؟`
+  )) return;
+  showToast("⏳ جاري فصل الأرشيف وتنظيف التكرار...");
+  const res = await apiPost({ action: "admin_migrate_archive_cleanup", keep_month: activeCloud });
   if (res && res.ok) {
-    setPeriodControlsFromKey(res.active_month || activeMk);
+    showToast(`✅ تم الفصل بنجاح! (حُفظ ${fmtInt(res.archived_rows)} سجل بالأرشيف وبقيت ${fmtInt(res.kept_rows)} صيدلية نظيفة)`);
     await loadAllData(true);
-    alert(`✅ تم فصل الأرشيف بنجاح!\n\n• السجلات المنقولة للأرشيف المنفصل: ${fmtInt(res.archived || 0)}\n• عدد الصيدليات الدائمة في [${res.active_month || activeMk}]: ${fmtInt(res.remaining || 0)}\n\nيمكنك العودة لأي شهر سابق في أي وقت من قائمة «📅 الفترة والأرشيف».`);
+    jumpToActiveCloudMonth();
   } else {
-    alert("تعذر التنفيذ: " + (res?.message || "تأكد من تحديث كود السيرفر السحابي إلى V34 أولاً."));
+    alert("تعذر التنفيذ: " + (res?.message || "تأكد من تحديث السيرفر السحابي إلى V34 أولاً."));
   }
 }
 
-// ==================== Smart Adaptive Product Image Compressor (< 14 KB guaranteed!) ====================
-function compressImageFileToTinyBase64(file, maxDim = 200, targetMaxChars = 18500) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error("تعذر قراءة ملف الصورة"));
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onerror = () => reject(new Error("الملف ليس صورة صالحة"));
-      img.onload = () => {
-        const tryEncode = (dim, quality, mime) => {
-          let w = img.width, h = img.height;
-          if (w > dim || h > dim) {
-            if (w >= h) { h = Math.max(1, Math.round(h * dim / w)); w = dim; }
-            else { w = Math.max(1, Math.round(w * dim / h)); h = dim; }
-          }
-          const cv = document.createElement("canvas");
-          cv.width = w; cv.height = h;
-          const ctx = cv.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, w, h);
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = "high";
-          ctx.drawImage(img, 0, 0, w, h);
-          return cv.toDataURL(mime, quality);
-        };
+// Update renderRepChartBody to combine db.monthly_archive + db.pharmacies so multi-month charts keep working!
+const _origRenderRepChartV50 = renderRepChartBody;
+renderRepChartBody = function() {
+  const origPh = db.pharmacies;
+  if (Array.isArray(db.monthly_archive) && db.monthly_archive.length > 0) {
+    const archMapped = db.monthly_archive.map(a => Object.assign({}, a, { id: a.pharmacy_id || a.archive_key, balance: Number(a.closing_balance || 0) }));
+    db.pharmacies = [...archMapped, ...(origPh || [])];
+  }
+  try { _origRenderRepChartV50(); } finally { db.pharmacies = origPh; }
+};
 
-        const steps = [
-          [maxDim, 0.72], [maxDim, 0.60], [maxDim, 0.48],
-          [160, 0.52], [160, 0.40], [130, 0.38]
-        ];
-        let best = "";
-        for (const [d, q] of steps) {
-          let cand = tryEncode(d, q, "image/webp");
-          if (!cand.startsWith("data:image/webp")) cand = tryEncode(d, q, "image/jpeg");
-          best = cand;
-          if (cand.length <= targetMaxChars) break;
-        }
-        resolve({
-          dataUrl: best,
-          origBytes: file.size || 0,
-          finalBytes: Math.round((best.length * 3) / 4)
-        });
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
+// 2) Invoice Printing Freedom: Optional Logo + Custom Editable Invoice Title
+const _origGetProgSetV50 = getProgramSettings;
+getProgramSettings = function() {
+  const base = _origGetProgSetV50();
+  return Object.assign({ showInvoiceLogo: true, invoiceCustomTitle: "" }, base);
+};
+
+const _origOpenPsV50 = openProgramSettingsModal;
+openProgramSettingsModal = function() {
+  _origOpenPsV50();
+  const s = getProgramSettings();
+  const lChk = document.getElementById("psShowInvoiceLogo");
+  if (lChk) lChk.checked = (s.showInvoiceLogo !== false);
+  const tInp = document.getElementById("psInvoiceCustomTitle");
+  if (tInp) tInp.value = String(s.invoiceCustomTitle || "");
+};
+
+const _origSavePsV50 = saveProgramSettings;
+saveProgramSettings = function() {
+  _origSavePsV50();
+  const s = getProgramSettings();
+  s.showInvoiceLogo = Boolean(document.getElementById("psShowInvoiceLogo")?.checked);
+  s.invoiceCustomTitle = (document.getElementById("psInvoiceCustomTitle")?.value || "").trim();
+  try { localStorage.setItem("ISC_PROGRAM_SETTINGS", JSON.stringify(s)); } catch (e) {}
+};
+
+// Apply custom invoice title & optional logo toggle cleanly to EVERY printed invoice (A4, A5, Cashier 80/58)
+const _origBuildCopyV50 = buildSingleInvoiceCopyHtml;
+buildSingleInvoiceCopyHtml = function(o, format, copyLabel) {
+  const ps = getProgramSettings();
+  const origWh = db.settings.warehouse_name;
+  const origLogo = savedLogo;
+  if (ps.invoiceCustomTitle) db.settings.warehouse_name = ps.invoiceCustomTitle;
+  if (ps.showInvoiceLogo === false) savedLogo = "";
+  let htmlOut = "";
+  try {
+    htmlOut = _origBuildCopyV50(o, format, copyLabel);
+  } finally {
+    db.settings.warehouse_name = origWh;
+    savedLogo = origLogo;
+  }
+  return htmlOut;
+};
+
+// 3) Smart Purchase Invoice Profit Margin Rule + "على الصافي" (is_net_only) Flag
+function syncPurchaseRowMarginRule(tr) {
+  if (!tr) return;
+  const netEl = tr.querySelector(".pi-net");
+  const pubEl = tr.querySelector(".pi-pub");
+  const marEl = tr.querySelector(".pi-margin");
+  const prEl = tr.querySelector(".pi-price");
+  if (!netEl || !pubEl || !marEl) return;
+  const netV = Number(netEl.value || 0);
+  const pubV = Number(pubEl.value || 0);
+  if (netV > 0 || pubV > 0) {
+    marEl.disabled = true;
+    marEl.style.background = "#f1f5f9";
+    marEl.style.color = "#94a3b8";
+    marEl.title = "نسبة الربح معطّلة تلقائياً لأنك أدخلت سعر النت/العموم مباشرة";
+  } else {
+    marEl.disabled = false;
+    marEl.style.background = "#f0f9ff";
+    marEl.style.color = "#0f172a";
+    marEl.title = "نسبة الربح مفعّلة لاحتساب النت والعموم تلقائياً من سعر الشراء";
+  }
 }
 
-uploadProductImage = async function(i, inp) {
+const _origAddPiRowV50 = addPurchaseInvRow;
+addPurchaseInvRow = function(count = 1) {
+  const tb = document.getElementById("piLinesTbody");
+  const prevLen = tb ? tb.children.length : 0;
+  _origAddPiRowV50(count);
+  if (!tb) return;
+  for (let i = prevLen; i < tb.children.length; i++) {
+    const tr = tb.children[i];
+    if (!tr || tr.querySelector(".pi-net-only")) continue;
+    // Insert "صافي؟" checkbox cell right before .pi-line-tot cell
+    const totTd = tr.querySelector(".pi-line-tot")?.closest("td");
+    if (totTd) {
+      const tdNetOnly = document.createElement("td");
+      tdNetOnly.style.textAlign = "center";
+      tdNetOnly.innerHTML = `<input type="checkbox" class="pi-net-only" title="صنف على الصافي (بدون عروض)">`;
+      tr.insertBefore(tdNetOnly, totTd);
+    }
+    const netEl = tr.querySelector(".pi-net");
+    const pubEl = tr.querySelector(".pi-pub");
+    const prEl = tr.querySelector(".pi-price");
+    [netEl, pubEl, prEl].forEach(el => {
+      if (el) el.addEventListener("input", () => syncPurchaseRowMarginRule(tr));
+    });
+    syncPurchaseRowMarginRule(tr);
+  }
+};
+
+const _origCollectPiV50 = collectPurchaseInvoicePayload;
+collectPurchaseInvoicePayload = function() {
+  const payload = _origCollectPiV50();
+  const trs = [...document.querySelectorAll("#piLinesTbody tr")];
+  const validTrs = trs.filter(tr => {
+    const n = tr.querySelector(".pi-item")?.value.trim();
+    const q = Math.max(0, Number(tr.querySelector(".pi-qty")?.value || 0));
+    const b = Math.max(0, Number(tr.querySelector(".pi-bon")?.value || 0));
+    return Boolean(n && (q + b) > 0);
+  });
+  payload.lines.forEach((ln, idx) => {
+    const tr = validTrs[idx];
+    if (tr) {
+      ln.is_net_only = Boolean(tr.querySelector(".pi-net-only")?.checked);
+      if (Number(ln.net_price || 0) > 0 || Number(ln.public_price || 0) > 0) {
+        ln.profit_margin = 0; // Disable margin strictly when Net/Public entered
+      }
+    }
+  });
+  return payload;
+};
+
+const _origOnPiItemV50 = onPiItemChange;
+onPiItemChange = function(inp) {
+  _origOnPiItemV50(inp);
+  const tr = inp?.closest("tr");
+  if (!tr) return;
+  const p = (db.products || []).find(x => normAr(x.item_name) === normAr(inp.value));
+  const chk = tr.querySelector(".pi-net-only");
+  if (chk && p) chk.checked = (p.is_net_only === true || String(p.is_net_only || "").toLowerCase() === "true");
+  syncPurchaseRowMarginRule(tr);
+};
+
+// Also sync single-item purchase tab margin rule
+["purNetPriceInp", "purPubPriceInp"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener("input", () => {
+      const mEl = document.getElementById("purMarginInp");
+      if (!mEl) return;
+      const nV = Number(document.getElementById("purNetPriceInp")?.value || 0);
+      const pV = Number(document.getElementById("purPubPriceInp")?.value || 0);
+      mEl.disabled = (nV > 0 || pV > 0);
+      mEl.style.background = mEl.disabled ? "#f1f5f9" : "#f0f9ff";
+    });
+  }
+});
+
+// 4) Smart Auto-Compressing Product Image Upload (Accepts ANY size -> shrinks to <= 16KB automatically!)
+function compressAnyImageForSheet(file, callback) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 220;
+      let w = img.width, h = img.height;
+      if (w > h && w > maxDim) { h = Math.max(1, Math.round(h * maxDim / w)); w = maxDim; }
+      else if (h >= w && h > maxDim) { w = Math.max(1, Math.round(w * maxDim / h)); h = maxDim; }
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+
+      let dataUrl = cv.toDataURL("image/jpeg", 0.72);
+      const qualities = [0.60, 0.48, 0.38, 0.28];
+      for (const q of qualities) {
+        if (dataUrl.length <= 22000) break;
+        dataUrl = cv.toDataURL("image/jpeg", q);
+      }
+      // If still > 22KB, downscale dimensions to 160px
+      if (dataUrl.length > 22000) {
+        const cv2 = document.createElement("canvas");
+        const r = 160 / Math.max(w, h);
+        cv2.width = Math.max(1, Math.round(w * r));
+        cv2.height = Math.max(1, Math.round(h * r));
+        const c2 = cv2.getContext("2d");
+        c2.fillStyle = "#ffffff";
+        c2.fillRect(0, 0, cv2.width, cv2.height);
+        c2.drawImage(img, 0, 0, cv2.width, cv2.height);
+        dataUrl = cv2.toDataURL("image/jpeg", 0.52);
+      }
+      callback(dataUrl, Math.round((dataUrl.length * 0.75) / 1024));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+uploadProductImage = function(i, inp) {
   const file = inp.files && inp.files[0]; if (!file) return;
   const company = document.getElementById("pqCompanySelect").value || "";
   const fq = normAr(document.getElementById("pqFastSearchInp")?.value || "");
   const items = (company ? (db.products || []).filter(p => normAr(p.company_name) === normAr(company)) : (db.products || []))
     .filter(p => !fq || normAr((p.item_name || "") + " " + (p.company_name || "") + " " + (p.offer_text || "")).includes(fq));
-  const pr = items[i];
-  inp.value = "";
-  if (!pr) return;
+  const pr = items[i]; if (!pr) return;
 
-  try {
-    showToast(`⏳ جاري ضغط الصورة تلقائياً ورفعها لصنف [${pr.item_name}]...`);
-    const comp = await compressImageFileToTinyBase64(file, 200, 18500);
+  compressAnyImageForSheet(file, async (dataUrl, kbSize) => {
+    showToast(`⏳ جاري ضغط ورفع صورة [${pr.item_name}] (${kbSize} KB فقط)...`);
     const res = await apiPost({
       action: "admin_update_product",
       company_name: pr.company_name,
       item_name: pr.item_name,
-      image_url: comp.dataUrl
+      image_url: dataUrl
     });
     if (res && res.ok) {
-      const origKb = (comp.origBytes / 1024).toFixed(0);
-      const finKb = (comp.finalBytes / 1024).toFixed(1);
-      showToast(`✅ تم ضغط وحفظ صورة [${pr.item_name}] (من ${origKb} KB إلى ${finKb} KB)!`);
+      showToast(`✅ تم حفظ الصورة مضغوطة تلقائياً (${kbSize} KB) دون تضخم!`);
       await loadAllData(true);
       onEntitySelectionChange();
-    } else {
-      alert("تعذر حفظ الصورة: " + (res?.message || ""));
     }
-  } catch (err) {
-    alert("خطأ في معالجة الصورة: " + err.message);
-  }
+  });
+  inp.value = "";
 };
 
-let pendingInvImgTarget = null;
-function triggerQuickInvImageUpload(compName, itemName) {
-  pendingInvImgTarget = { company_name: compName, item_name: itemName };
-  const inp = document.getElementById("invQuickImgInput");
-  if (inp) { inp.value = ""; inp.click(); }
-}
-
-async function handleQuickInvImgSelected(inp) {
-  const file = inp.files && inp.files[0];
-  if (!file || !pendingInvImgTarget) return;
-  const { company_name, item_name } = pendingInvImgTarget;
-  pendingInvImgTarget = null;
-  inp.value = "";
-  try {
-    showToast(`⏳ جاري ضغط ورفع صورة [${item_name}]...`);
-    const comp = await compressImageFileToTinyBase64(file, 200, 18500);
-    const res = await apiPost({
-      action: "admin_update_product",
-      company_name,
-      item_name,
-      image_url: comp.dataUrl
-    });
-    if (res && res.ok) {
-      const origKb = (comp.origBytes / 1024).toFixed(0);
-      const finKb = (comp.finalBytes / 1024).toFixed(1);
-      showToast(`✅ تم حفظ صورة [${item_name}] تلقائياً (${origKb} KB ← ${finKb} KB)!`);
-      await loadAllData(true);
-      renderInventoryScreen();
+// Also add "على الصافي" toggle inside الوكالات والأصناف table (onEntitySelectionChange & updateItemStockQty)
+const _origOnEntitySelV50 = onEntitySelectionChange;
+onEntitySelectionChange = function() {
+  _origOnEntitySelV50();
+  const company = document.getElementById("pqCompanySelect")?.value || "";
+  const fq = normAr(document.getElementById("pqFastSearchInp")?.value || "");
+  const items = (company ? (db.products || []).filter(p => normAr(p.company_name) === normAr(company)) : (db.products || []))
+    .filter(p => !fq || normAr((p.item_name || "") + " " + (p.company_name || "") + " " + (p.offer_text || "")).includes(fq));
+  const trs = [...document.querySelectorAll("#entityItemsTbody tr")];
+  items.forEach((p, i) => {
+    const tr = trs[i]; if (!tr) return;
+    const isNet = (p.is_net_only === true || String(p.is_net_only || "").toLowerCase() === "true");
+    const offTd = tr.children[5];
+    if (offTd) {
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "margin-top:3px;font-size:10.5px;font-weight:800;color:#5b21b6;";
+      wrap.innerHTML = `<label style="cursor:pointer;display:inline-flex;align-items:center;gap:3px;"><input type="checkbox" id="pqNetOnlyEdit_${i}" ${isNet ? 'checked' : ''} onchange="const oe=document.getElementById('pqOfferEdit_${i}');if(oe){oe.disabled=this.checked;if(this.checked)oe.value='';}"> 💎 صافي</label>`;
+      offTd.appendChild(wrap);
+      const oe = document.getElementById("pqOfferEdit_" + i);
+      if (oe && isNet) { oe.disabled = true; oe.value = ""; oe.placeholder = "على الصافي"; }
     }
-  } catch (err) {
-    alert("خطأ في رفع الصورة: " + err.message);
-  }
-}
-
-const _origRenderInvV50 = renderInventoryScreen;
-renderInventoryScreen = function() {
-  _origRenderInvV50();
-  const prods = db.products || [];
-  const byName = {};
-  prods.forEach(p => { byName[normAr(p.company_name) + "||" + normAr(p.item_name)] = p; });
-  document.querySelectorAll("#invStockTbody tr").forEach(tr => {
-    const tds = tr.querySelectorAll("td");
-    if (tds.length < 10) return;
-    const cName = (tds[0].textContent || "").trim();
-    const iName = (tds[1].textContent || "").trim();
-    const pr = byName[normAr(cName) + "||" + normAr(iName)];
-    if (!pr || tds[9].querySelector(".inv-cam-btn")) return;
-    const btn = document.createElement("button");
-    btn.className = "btn " + (pr.image_url ? "btn-green" : "btn-soft") + " inv-cam-btn";
-    btn.style.cssText = "padding:3px 6px;font-size:11px;margin-right:4px;";
-    btn.title = pr.image_url ? "تغيير صورة الصنف (يوجد صورة محفوظة)" : "إضافة صورة للصنف (ضغط تلقائي)";
-    btn.textContent = pr.image_url ? "🖼️" : "📷";
-    btn.onclick = (ev) => { ev.stopPropagation(); triggerQuickInvImageUpload(pr.company_name, pr.item_name); };
-    tds[9].appendChild(btn);
   });
 };
 
-// ==================== Stock Waitlist ("🔔 طلبات الصيادلة لأصناف غير متوفرة") ====================
-function renderStockRequestsTable() {
-  const listAll = (db.stock_requests || []).slice().reverse();
-  const waitCnt = listAll.filter(r => String(r.status || "waiting").toLowerCase() === "waiting").length;
+updateItemStockQty = async function(i) {
+  const company = document.getElementById("pqCompanySelect").value || "";
+  const fq = normAr(document.getElementById("pqFastSearchInp")?.value || "");
+  const items = (company ? (db.products || []).filter(p => normAr(p.company_name) === normAr(company)) : (db.products || []))
+    .filter(p => !fq || normAr((p.item_name || "") + " " + (p.company_name || "") + " " + (p.offer_text || "")).includes(fq));
+  const pr = items[i]; if (!pr) return;
+  const newQty = parseFloat(document.getElementById("pqStockEdit_" + i)?.value || "0");
+  const newNet = Math.max(0, parseFloat(document.getElementById("pqNetEdit_" + i)?.value || "0"));
+  const newPub = Math.max(0, parseFloat(document.getElementById("pqPubEdit_" + i)?.value || "0"));
+  const isNetOnly = Boolean(document.getElementById("pqNetOnlyEdit_" + i)?.checked);
+  const newOffer = isNetOnly ? "" : (document.getElementById("pqOfferEdit_" + i)?.value || "").trim();
+  showToast(`⏳ جاري تحديث [${pr.item_name}]...`);
+  const res = await apiPost({
+    action: "admin_update_product",
+    company_name: pr.company_name,
+    item_name: pr.item_name,
+    net_price: newNet,
+    public_price: newPub,
+    stock_qty: newQty,
+    offer_text: newOffer,
+    is_net_only: isNetOnly
+  });
+  if (res && res.ok) {
+    const extra = Number(res.notified_stock_alerts || 0) > 0 ? ` — 🔔 تم إعلام ${fmtInt(res.notified_stock_alerts)} صيدلية بتوفره تلقائياً!` : "";
+    showToast("✅ تم تحديث الصنف بنجاح!" + extra);
+    await loadAllData(true);
+    onEntitySelectionChange();
+  }
+};
 
-  const b1 = document.getElementById("srWaitCountBadge");
-  if (b1) b1.textContent = `${fmtInt(waitCnt)} بانتظار التوفر`;
-  const bInv = document.getElementById("invWaitlistJumpBtn");
-  if (bInv) bInv.textContent = `🔔 طلبات التوافر (${fmtInt(waitCnt)})`;
+// 5) Stock Alerts Admin Management ("طلبات توفير الأصناف")
+function scrollToStockAlertsCard() {
+  setTimeout(() => {
+    const el = document.getElementById("stockAlertsCard");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 150);
+}
 
-  const fMode = document.getElementById("srAdminFilter")?.value || "waiting";
-  const filtered = listAll.filter(r => fMode === "ALL" || String(r.status || "waiting").toLowerCase() === fMode);
-
-  const tb = document.getElementById("stockRequestsTbody");
+function renderStockAlertsAdminTable() {
+  const tb = document.getElementById("saAdminTbody");
   if (!tb) return;
-  tb.innerHTML = filtered.length > 0
-    ? filtered.map((r, idx) => {
-        const isWait = String(r.status || "waiting").toLowerCase() === "waiting";
-        const stBadge = isWait
-          ? `<span style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:900;">⏳ بانتظار التوفر</span>`
-          : `<span style="background:#dcfce7;color:#166534;border:1px solid #86efac;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:900;">✅ تم الإعلام</span>`;
-        return `<tr>
+  const filt = document.getElementById("saStatusFilter")?.value || "pending";
+  const list = (db.stock_alerts || []).slice().reverse().filter(a => {
+    if (filt === "ALL") return true;
+    return String(a.status || "pending").toLowerCase() === filt;
+  });
+  tb.innerHTML = list.length > 0
+    ? list.map((a, idx) => {
+        const isPend = String(a.status || "pending").toLowerCase() === "pending";
+        const sc = escHtml(a.company_name || "").replace(/'/g, "\\'");
+        const si = escHtml(a.item_name || "").replace(/'/g, "\\'");
+        return `<tr style="${isPend ? 'background:#fffbeb;' : ''}">
           <td>${fmtInt(idx + 1)}</td>
-          <td style="direction:ltr;font-size:11px;">${escHtml(r.created_at || "")}</td>
-          <td><b>${escHtml(r.pharmacy_name)}</b><div style="font-size:11px;color:#64748b;">${escHtml(r.region_name || "")}</div></td>
-          <td dir="ltr" style="font-size:11.5px;">${escHtml(r.phone || "—")}</td>
-          <td><b>${escHtml(r.item_name)}</b><div style="font-size:11px;color:#0369a1;">${escHtml(r.company_name || "")}</div></td>
-          <td style="text-align:center;font-weight:900;color:#b45309;">${fmtInt(r.requested_qty || 1)}</td>
-          <td style="text-align:center;">${stBadge}${r.notified_at ? `<div style="font-size:10px;color:#64748b;direction:ltr;">${escHtml(r.notified_at)}</div>` : ""}</td>
+          <td style="direction:ltr;font-size:11px;">${escHtml(a.created_at || "")}</td>
+          <td><b>${escHtml(a.pharmacy_name || "")}</b><div style="font-size:11px;color:#64748b;">${escHtml(a.region_name || "")}</div></td>
+          <td style="direction:ltr;font-size:11.5px;">${escHtml(a.phone || "—")}</td>
+          <td>${escHtml(a.company_name || "—")}</td>
+          <td><b style="color:#0369a1;">${escHtml(a.item_name || "")}</b></td>
+          <td>${isPend ? '<span class="ord-st-pill osp-pending">⏳ بانتظار التوفير</span>' : `<span class="ord-st-pill osp-delivered">✅ تم الإشعار</span><div style="font-size:10px;color:#64748b;">${escHtml(a.notified_at || "")}</div>`}</td>
           <td>
             <div style="display:flex;gap:4px;flex-wrap:wrap;">
-              <button class="btn btn-blue" style="padding:3px 7px;font-size:11px;" onclick="switchMainScreen('purchase_inv')" title="فتح فاتورة الشراء لتوريد الصنف">🛒 توريد</button>
-              ${isWait ? `<button class="btn btn-green" style="padding:3px 7px;font-size:11px;" onclick="adminHandleStockRequest('${r.request_id}','notify')" title="إرسال إشعار التوفر للصيدلي الآن">🔔 إعلام</button>` : ""}
-              <button class="btn btn-red" style="padding:3px 7px;font-size:11px;" onclick="adminHandleStockRequest('${r.request_id}','delete')">🗑️</button>
+              ${isPend ? `<button class="btn btn-green" style="padding:3px 7px;font-size:11px;" onclick="jumpToBuyAlertItem('${sc}','${si}')">🛒 شراء وتوفير</button>` : ''}
+              ${isPend ? `<button class="btn btn-blue" style="padding:3px 7px;font-size:11px;" onclick="manageStockAlertAdmin('${a.alert_id}','notify')">🔔 إشعار الآن</button>` : ''}
+              <button class="btn btn-red" style="padding:3px 7px;font-size:11px;" onclick="manageStockAlertAdmin('${a.alert_id}','delete')">🗑️</button>
             </div>
           </td>
         </tr>`;
       }).join("")
-    : `<tr><td colspan="8" style="text-align:center;color:#64748b;padding:16px;">لا توجد طلبات انتظار لصنف غير متوفر حالياً.</td></tr>`;
+    : `<tr><td colspan="8" style="text-align:center;color:#64748b;padding:14px;">لا توجد طلبات توفير أصناف حالياً ضمن هذا الفلتر.</td></tr>`;
 }
 
-async function adminHandleStockRequest(reqId, op) {
-  if (op === "delete" && !confirm("هل تريد حذف هذا الطلب من قائمة الانتظار؟")) return;
-  const res = await apiPost({ action: "admin_update_stock_request", request_id: reqId, op });
+function jumpToBuyAlertItem(compName, itemName) {
+  switchMainScreen("purchase_inv");
+  const tb = document.getElementById("piLinesTbody");
+  if (!tb || tb.children.length === 0) addPurchaseInvRow(1);
+  let targetRow = [...tb.children].find(tr => !tr.querySelector(".pi-item")?.value.trim());
+  if (!targetRow) { addPurchaseInvRow(1); targetRow = tb.lastElementChild; }
+  if (targetRow) {
+    const cInp = targetRow.querySelector(".pi-comp");
+    const iInp = targetRow.querySelector(".pi-item");
+    if (cInp && compName) cInp.value = compName;
+    if (iInp) { iInp.value = itemName; onPiItemChange(iInp); }
+    targetRow.querySelector(".pi-qty")?.focus();
+  }
+  showToast(`🛒 تم تجهيز الصنف [${itemName}] في فاتورة الشراء — فور حفظ الفاتورة سيتم إعلام الصيدلي تلقائياً!`);
+}
+
+async function manageStockAlertAdmin(alertId, op) {
+  if (op === "delete" && !confirm("حذف سجل طلب التوفير هذا؟")) return;
+  const res = await apiPost({ action: "admin_manage_stock_alert", alert_id: alertId, op });
   if (res && res.ok) {
-    showToast(op === "notify" ? "✅ تم إرسال إشعار التوفر للصيدلي بنجاح!" : "تم حذف الطلب");
+    showToast(op === "notify" ? "✅ تم إرسال إشعار التوفر للصيدلي فوراً!" : "تم الحذف");
     await loadAllData(true);
-    renderStockRequestsTable();
   }
 }
 
-const _origRenderPaV50 = renderPharmAppUsersScreen;
-renderPharmAppUsersScreen = function() {
-  _origRenderPaV50();
-  renderStockRequestsTable();
+// 6) Pass region_name in saveNewPayment for 100% accurate pharmacy+region balance matching
+const _origSaveNewPayV50 = saveNewPayment;
+saveNewPayment = async function() {
+  const ph = (document.getElementById("payPharmInp")?.value || "").trim() || (document.getElementById("stPharmSel")?.value === "الكل" ? "" : document.getElementById("stPharmSel")?.value || "");
+  const rep = (document.getElementById("payRepSel")?.value || "").trim() || "إدارة";
+  const comp = (document.getElementById("payCompSel")?.value || "").trim();
+  const amt = parseFloat(document.getElementById("payAmtInp")?.value || "0");
+  const notes = (document.getElementById("payNotesInp")?.value || "").trim();
+  if (!ph || amt <= 0) { alert("أدخل اسم الصيدلية ومبلغ الدفعة بشكل صحيح"); return; }
+  const phObj = (db.pharmacies || []).find(p => normAr(p.pharmacy_name) === normAr(ph) && (!rep || rep === "إدارة" || sameRep(p.rep_name, rep)))
+    || (db.pharmacies || []).find(p => normAr(p.pharmacy_name) === normAr(ph));
+  const regName = phObj ? String(phObj.region_name || "").trim() : "";
+  showToast("⏳ جاري حفظ الدفعة في السحابة...");
+  const res = await apiPost({
+    action: "admin_save_payment",
+    rep_name: rep,
+    pharmacy_name: ph,
+    region_name: regName,
+    company_name: comp,
+    amount: amt,
+    notes,
+    created_at: getOfficialDateTimeStr()
+  });
+  if (res && res.ok) {
+    document.getElementById("payAmtInp").value = "";
+    document.getElementById("payNotesInp").value = "";
+    showToast("✅ تم تسجيل الدفعة وتحديث رصيد الصيدلية بدقة!");
+    await loadAllData(true);
+    renderStatementTable();
+  }
 };
 
-const _origRenderAllV50 = renderAll;
-renderAll = function() {
-  _origRenderAllV50();
-  renderStockRequestsTable();
-  const waitCnt = (db.stock_requests || []).filter(r => String(r.status || "waiting").toLowerCase() === "waiting").length;
-  const pendCnt = (db.pharmacy_app_users || []).filter(u => String(u.status || "").toLowerCase() === "pending").length;
-  const totalAlert = pendCnt + waitCnt;
-  const navB = document.getElementById("navPharmAppBadge");
-  if (navB) navB.textContent = fmtInt(totalAlert);
-  const tB = document.getElementById("tilePharmAppBadge");
-  if (tB) {
-    if (totalAlert > 0) { tB.style.display = "inline-block"; tB.textContent = fmtInt(totalAlert); }
-    else tB.style.display = "none";
+// 7) Comprehensive Rep Evaluation Tab (Tab 5 in view_reps_hub)
+const _origSwitchRhTabV50 = switchRepsHubTab;
+switchRepsHubTab = function(tabKey) {
+  _origSwitchRhTabV50(tabKey);
+  const evalDiv = document.getElementById("rhTab_eval");
+  const evalBtn = document.getElementById("rhTabBtn_eval");
+  if (evalDiv) evalDiv.style.display = (tabKey === "eval") ? "block" : "none";
+  if (evalBtn) evalBtn.classList.toggle("active", tabKey === "eval");
+  if (tabKey === "eval") {
+    populateRepsEvalPeriods();
+    renderRepsEvaluationTab();
   }
+};
+
+function populateRepsEvalPeriods() {
+  const sel = document.getElementById("rhEvalPeriodSel");
+  if (!sel) return;
+  const prev = sel.value;
+  const activeCloud = normalizeMonthKey(db.settings?.active_month) || `${new Date().getFullYear()}-${pad2(new Date().getMonth() + 1)}`;
+  const counts = getAllArchiveMonthsList();
+  const months = Object.keys(counts).sort().reverse();
+  sel.innerHTML = `<option value="${escHtml(activeCloud)}">📌 الشهر الفعال (${escHtml(activeCloud)})</option>` +
+    months.filter(m => m !== activeCloud).map(m => `<option value="${escHtml(m)}">🗂️ أرشيف شهر ${escHtml(m)}</option>`).join("") +
+    `<option value="ALL">📊 كل الفترات (تراكمي)</option>`;
+  if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+  else sel.value = activeCloud;
+}
+
+let lastRepEvalRows = [];
+function computeRepsEvaluationData() {
+  const selM = document.getElementById("rhEvalPeriodSel")?.value || normalizeMonthKey(db.settings?.active_month) || "";
+  const activeCloud = normalizeMonthKey(db.settings?.active_month) || "";
+  const reps = (db.reps || []).filter(r => r.is_active === true || String(r.is_active).toLowerCase() === "true");
+
+  // Source pharmacies for this evaluation period
+  let phPool = db.pharmacies || [];
+  if (selM && selM !== "ALL" && selM !== activeCloud) {
+    phPool = (db.monthly_archive || []).filter(a => normalizeMonthKey(a.month_key) === selM);
+  }
+
+  // Gather raw metrics per rep
+  const raw = reps.map(r => {
+    const rName = r.name;
+    const rPhs = phPool.filter(p => sameRep(p.rep_name, rName));
+    const totPh = rPhs.length;
+    const visitedPh = rPhs.filter(p => p.visited === true || String(p.visited).toLowerCase() === "true").length;
+    const activePh = rPhs.filter(p => p.is_active === true || String(p.is_active).toLowerCase() === "true").length;
+    const visitPct = totPh > 0 ? (visitedPh / totPh) * 100 : 0;
+    const actPct = totPh > 0 ? (activePh / totPh) * 100 : 0;
+
+    let ordersCnt = 0, salesAmt = 0;
+    const itemQtyMap = {};
+    const compSet = new Set();
+    (db.orders || []).forEach(o => {
+      if (!sameRep(o.rep_name, rName)) return;
+      const omk = normalizeMonthKey(o.month_key || String(o.created_at || "").slice(0, 7));
+      if (selM && selM !== "ALL" && omk && omk !== selM) return;
+      ordersCnt++;
+      salesAmt += Math.max(0, calcOrderTotal(o));
+      parseOrderLines(o).forEach(ln => {
+        const iN = String(ln.item_name || "").trim();
+        const cN = String(ln.company_name || o.warehouse_name || "").trim();
+        if (iN) itemQtyMap[iN] = (itemQtyMap[iN] || 0) + Math.max(0, Number(ln.qty || 0));
+        if (cN) compSet.add(cN);
+      });
+    });
+
+    let collAmt = 0;
+    (db.payments || []).forEach(pm => {
+      if (!sameRep(pm.rep_name, rName)) return;
+      const pmk = normalizeMonthKey(pm.month_key || String(pm.created_at || "").slice(0, 7));
+      if (selM && selM !== "ALL" && pmk && pmk !== selM) return;
+      collAmt += Math.max(0, Number(pm.amount || 0));
+    });
+
+    const collPct = salesAmt > 0 ? Math.min(100, (collAmt / salesAmt) * 100) : (collAmt > 0 ? 100 : 0);
+    const uniqueItems = Object.keys(itemQtyMap).length;
+    const uniqueComps = compSet.size;
+    const topItems = Object.entries(itemQtyMap).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} (${fmtInt(v)})`).join(" • ") || "—";
+
+    return {
+      rep_name: rName, totPh, visitedPh, activePh, visitPct, actPct,
+      ordersCnt, salesAmt, collAmt, collPct, uniqueItems, uniqueComps, topItems
+    };
+  });
+
+  const maxSales = Math.max(1, ...raw.map(x => x.salesAmt));
+  const maxItems = Math.max(1, ...raw.map(x => x.uniqueItems));
+
+  // Weighted Score / 100: Visits 20 + Activation 20 + Sales 25 + Collection 20 + Item Diversity 15
+  const scored = raw.map(x => {
+    const sVis = (Math.min(100, x.visitPct) / 100) * 20;
+    const sAct = (Math.min(100, x.actPct) / 100) * 20;
+    const sSales = (x.salesAmt / maxSales) * 25;
+    const sColl = (Math.min(100, x.collPct) / 100) * 20;
+    const sDiv = (x.uniqueItems / maxItems) * 15;
+    const score = Math.round(sVis + sAct + sSales + sColl + sDiv);
+    let grade = "يحتاج متابعة", gCls = "eg-d";
+    if (score >= 85) { grade = "🏆 ممتاز (A+)"; gCls = "eg-a"; }
+    else if (score >= 70) { grade = "⭐ جيد جداً (A)"; gCls = "eg-b"; }
+    else if (score >= 50) { grade = "👍 جيد (B)"; gCls = "eg-c"; }
+    return Object.assign(x, { score, grade, gCls });
+  }).sort((a, b) => b.score - a.score || b.salesAmt - a.salesAmt);
+
+  lastRepEvalRows = scored;
+  return { selM, rows: scored };
+}
+
+function renderRepsEvaluationTab() {
+  const { selM, rows } = computeRepsEvaluationData();
+  const strip = document.getElementById("rhEvalSummaryStrip");
+  const tb = document.getElementById("rhEvalTbody");
+  if (!tb) return;
+
+  const avgScore = rows.length > 0 ? Math.round(rows.reduce((s, r) => s + r.score, 0) / rows.length) : 0;
+  const totSales = rows.reduce((s, r) => s + r.salesAmt, 0);
+  const totColl = rows.reduce((s, r) => s + r.collAmt, 0);
+  const topRep = rows[0] ? `${rows[0].rep_name} (${rows[0].score}/100)` : "—";
+
+  if (strip) {
+    strip.innerHTML = `
+      <div class="rep-stat-box" style="--rs-c:#059669;"><div class="l">🥇 المندوب الأول للفترة</div><div class="v" style="font-size:15px;">${escHtml(topRep)}</div></div>
+      <div class="rep-stat-box" style="--rs-c:#0284c7;"><div class="l">📊 متوسط التقييم العام</div><div class="v">${fmtInt(avgScore)} / 100</div></div>
+      <div class="rep-stat-box" style="--rs-c:#4f46e5;"><div class="l">📦 إجمالي مبيعات المندوبين</div><div class="v">${fmtMoney(totSales)}</div></div>
+      <div class="rep-stat-box" style="--rs-c:#d97706;"><div class="l">💵 إجمالي التحصيل الفعلي</div><div class="v">${fmtMoney(totColl)}</div></div>
+    `;
+  }
+
+  tb.innerHTML = rows.length > 0
+    ? rows.map((r, i) => `<tr>
+        <td style="text-align:center;font-weight:900;">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : fmtInt(i + 1)}</td>
+        <td><b>${escHtml(r.rep_name)}</b></td>
+        <td><b>${r.visitPct.toFixed(1)}%</b><div style="font-size:10.5px;color:#64748b;">${fmtInt(r.visitedPh)} / ${fmtInt(r.totPh)}</div></td>
+        <td><b style="color:#059669;">${r.actPct.toFixed(1)}%</b><div style="font-size:10.5px;color:#64748b;">${fmtInt(r.activePh)} صيدلية</div></td>
+        <td><b style="color:#0284c7;">${fmtMoney(r.salesAmt)}</b><div style="font-size:10.5px;color:#64748b;">${fmtInt(r.ordersCnt)} طلبية</div></td>
+        <td><b style="color:#0d9488;">${fmtMoney(r.collAmt)}</b><div style="font-size:10.5px;color:#64748b;">نسبة ${r.collPct.toFixed(0)}%</div></td>
+        <td style="text-align:center;"><b>${fmtInt(r.uniqueItems)}</b> صنف<div style="font-size:10.5px;color:#64748b;">${fmtInt(r.uniqueComps)} شركة</div></td>
+        <td style="font-size:11px;max-width:210px;">${escHtml(r.topItems)}</td>
+        <td style="text-align:center;font-size:16px;font-weight:900;color:#0f172a;">${fmtInt(r.score)}</td>
+        <td style="text-align:center;"><span class="eval-grade-pill ${r.gCls}">${r.grade}</span></td>
+      </tr>`).join("")
+    : `<tr><td colspan="10" style="text-align:center;color:#64748b;padding:16px;">لا يوجد مندوبون مفعلون لتقييمهم حالياً.</td></tr>`;
+}
+
+function printRepsEvaluationPdf(size = "A4") {
+  const { selM, rows } = computeRepsEvaluationData();
+  const ps = getProgramSettings();
+  const wh = ps.invoiceCustomTitle || db.settings?.warehouse_name || "مستودع SKINITY";
+  const logoH = (ps.showInvoiceLogo !== false && savedLogo) ? `<img src="${savedLogo}" style="max-height:48px;object-fit:contain;">` : "";
+  const trs = rows.map((r, i) => `<tr>
+    <td style="text-align:center;border:1px solid #cbd5e1;padding:5px;">${fmtInt(i + 1)}</td>
+    <td style="border:1px solid #cbd5e1;padding:5px;font-weight:800;">${escHtml(r.rep_name)}</td>
+    <td style="text-align:center;border:1px solid #cbd5e1;padding:5px;">${r.visitPct.toFixed(1)}% (${fmtInt(r.visitedPh)}/${fmtInt(r.totPh)})</td>
+    <td style="text-align:center;border:1px solid #cbd5e1;padding:5px;">${r.actPct.toFixed(1)}%</td>
+    <td style="text-align:center;border:1px solid #cbd5e1;padding:5px;font-weight:800;">${fmtMoney(r.salesAmt)} (${fmtInt(r.ordersCnt)})</td>
+    <td style="text-align:center;border:1px solid #cbd5e1;padding:5px;">${fmtMoney(r.collAmt)} (${r.collPct.toFixed(0)}%)</td>
+    <td style="text-align:center;border:1px solid #cbd5e1;padding:5px;">${fmtInt(r.uniqueItems)} صنف / ${fmtInt(r.uniqueComps)} شركة</td>
+    <td style="border:1px solid #cbd5e1;padding:5px;font-size:10px;">${escHtml(r.topItems)}</td>
+    <td style="text-align:center;border:1px solid #cbd5e1;padding:5px;font-weight:900;">${fmtInt(r.score)} / 100</td>
+    <td style="text-align:center;border:1px solid #cbd5e1;padding:5px;font-weight:800;">${r.grade}</td>
+  </tr>`).join("");
+
+  const html = `<div style="font-family:'Segoe UI',Tahoma,Arial;direction:rtl;color:#0f172a;">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0f172a;padding-bottom:8px;margin-bottom:10px;">
+      <div>
+        <div style="font-size:19px;font-weight:900;">${escHtml(wh)}</div>
+        <div style="font-size:13px;font-weight:800;color:#0284c7;">تقرير تقييم أداء المندوبين الشامل — الفترة: ${escHtml(selM === "ALL" ? "كل الفترات" : selM)}</div>
+      </div>
+      <div>${logoH}</div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:11px;">
+      <thead><tr style="background:#0f172a;color:#fff;">
+        <th style="padding:6px;">#</th><th style="padding:6px;">المندوب</th><th style="padding:6px;">الزيارات</th>
+        <th style="padding:6px;">التفعيل</th><th style="padding:6px;">المبيعات</th><th style="padding:6px;">التحصيل</th>
+        <th style="padding:6px;">التنوع</th><th style="padding:6px;">أهم الأصناف</th><th style="padding:6px;">الدرجة</th><th style="padding:6px;">التقدير</th>
+      </tr></thead>
+      <tbody>${trs}</tbody>
+    </table>
+    <div style="margin-top:10px;text-align:center;font-size:9px;color:#64748b;">تاريخ الطباعة: <span dir="ltr">${getOfficialDateTimeStr()}</span></div>
+    ${getSubtleIscFooterHtml(false)}
+  </div>`;
+  openUniversalPrintDoc(html, `تقييم_المندوبين_${selM || 'الشامل'}`, size === "A5" ? "A5" : "A4_LANDSCAPE");
+}
+
+function exportRepsEvaluationXlsx() {
+  const { selM, rows } = computeRepsEvaluationData();
+  const xRows = [{ height: 26, s: 1, cells: ["الترتيب", "المندوب", "الزيارات %", "التفعيل %", "عدد الطلبيات", "المبيعات", "التحصيل", "نسبة التحصيل %", "أصناف مباعة", "شركات مباعة", "أهم الأصناف", "التقييم / 100", "التقدير"] }];
+  rows.forEach((r, i) => xRows.push({
+    height: 22,
+    cells: [i + 1, r.rep_name, r.visitPct.toFixed(1) + "%", r.actPct.toFixed(1) + "%", r.ordersCnt, fmtInt(r.salesAmt), fmtInt(r.collAmt), r.collPct.toFixed(0) + "%", r.uniqueItems, r.uniqueComps, r.topItems, r.score, r.grade]
+  }));
+  const xml = buildWorksheetXml({ colWidths: [8, 18, 12, 12, 12, 16, 16, 12, 12, 12, 28, 13, 18], rows: xRows, isFirst: true });
+  downloadMultiSheetXlsx([{ name: "تقييم_المندوبين", xml }], `تقييم_المندوبين_${selM || 'الشامل'}.xlsx`);
+}
+
+// 8) Include monthly_archive & stock_alerts inside Full Cloud Restore (22 sheets!)
+
+
+// ==================== V51 PRECISION FIXES (Payroll Cash/Returns/Distributor + Archive-Aware Reports + Purchase Edit + Quick Invoice Title/Logo) ====================
+
+// 1) Quick on-the-fly Invoice Logo & Custom Title inside Invoice Preview Modal
+function toggleQuickInvoiceLogo(checked) {
+  const s = getProgramSettings();
+  s.showInvoiceLogo = Boolean(checked);
+  try { localStorage.setItem("ISC_PROGRAM_SETTINGS", JSON.stringify(s)); } catch (e) {}
+  refreshInvoicePreview();
+}
+function setQuickInvoiceTitle(val) {
+  const s = getProgramSettings();
+  s.invoiceCustomTitle = String(val || "").trim();
+  try { localStorage.setItem("ISC_PROGRAM_SETTINGS", JSON.stringify(s)); } catch (e) {}
+  refreshInvoicePreview();
+}
+const _origPrintOrderInvV51 = printOrderInvoice;
+printOrderInvoice = function(orderId, format) {
+  const ps = getProgramSettings();
+  const lChk = document.getElementById("pvShowLogoQuick");
+  if (lChk) lChk.checked = (ps.showInvoiceLogo !== false);
+  const tInp = document.getElementById("pvCustomTitleQuick");
+  if (tInp) tInp.value = String(ps.invoiceCustomTitle || "");
+  _origPrintOrderInvV51(orderId, format);
+};
+
+// 2) Payroll Fix: Deduct sale returns accurately & count rep's cash ([نقدي]) invoices in collections!
+computeRepCommissionUncapped = function(repName, monthKey, profObj) {
+  const defComm = Number(profObj.default_comm || 0);
+  const cMap = {};
+  const rawC = profObj.company_comms || {};
+  Object.keys(rawC).forEach(k => { cMap[normAr(k)] = Number(rawC[k] || 0); });
+
+  let monthSales = 0, histSalesTotal = 0;
+  const histByComp = {};
+  let totalCollections = 0, generalCollections = 0;
+  const directByComp = {};
+
+  (db.orders || []).forEach(o => {
+    if (!sameRep(o.rep_name, repName)) return;
+    const mk = normalizeMonthKey(o.month_key || String(o.created_at || "").slice(0, 7));
+    const isCash = String(o.notes || "").includes("[نقدي]");
+    const ordTotal = Number(o.total_amount || 0);
+    const lines = parseOrderLines(o);
+    if (lines.length > 0) {
+      lines.forEach(ln => {
+        const val = Number(ln.qty || 0) * Number(ln.net_price || 0); // preserves negative returns!
+        const cn = ln.company_name || o.warehouse_name || "عام";
+        histByComp[cn] = (histByComp[cn] || 0) + val;
+        if (!monthKey || !mk || mk === monthKey) {
+          monthSales += val;
+          if (isCash && val > 0) {
+            totalCollections += val;
+            directByComp[cn] = (directByComp[cn] || 0) + val;
+          }
+        }
+      });
+    } else {
+      const cn = o.warehouse_name || "عام";
+      histByComp[cn] = (histByComp[cn] || 0) + ordTotal;
+      if (!monthKey || !mk || mk === monthKey) {
+        monthSales += ordTotal;
+        if (isCash && ordTotal > 0) {
+          totalCollections += ordTotal;
+          directByComp[cn] = (directByComp[cn] || 0) + ordTotal;
+        }
+      }
+    }
+  });
+  Object.keys(histByComp).forEach(cn => {
+    if (histByComp[cn] < 0) histByComp[cn] = 0;
+    histSalesTotal += histByComp[cn];
+  });
+  if (monthSales < 0) monthSales = 0;
+
+  (db.payments || []).forEach(p => {
+    if (!sameRep(p.rep_name, repName)) return;
+    const mk = normalizeMonthKey(p.month_key || String(p.created_at || "").slice(0, 7));
+    if (monthKey && mk && mk !== monthKey) return;
+    const amt = Math.max(0, Number(p.amount || 0));
+    totalCollections += amt;
+    const cn = String(p.company_name || "").trim();
+    if (cn) directByComp[cn] = (directByComp[cn] || 0) + amt;
+    else generalCollections += amt;
+  });
+
+  let earnedComm = 0;
+  const compBreakdown = [];
+
+  Object.keys(directByComp).forEach(cn => {
+    const colVal = directByComp[cn];
+    const pct = (cMap[normAr(cn)] !== undefined && cMap[normAr(cn)] > 0) ? cMap[normAr(cn)] : defComm;
+    const cAmt = Math.round(colVal * (pct / 100));
+    earnedComm += cAmt;
+    compBreakdown.push({ company: cn + " (مباشر/نقدي)", sales: histByComp[cn] || 0, collected: colVal, pct, comm: cAmt });
+  });
+
+  if (generalCollections > 0) {
+    if (histSalesTotal > 0) {
+      Object.keys(histByComp).forEach(cn => {
+        if (histByComp[cn] <= 0) return;
+        const share = histByComp[cn] / histSalesTotal;
+        const colPart = Math.round(generalCollections * share);
+        const pct = (cMap[normAr(cn)] !== undefined && cMap[normAr(cn)] > 0) ? cMap[normAr(cn)] : defComm;
+        const cAmt = Math.round(colPart * (pct / 100));
+        earnedComm += cAmt;
+        compBreakdown.push({ company: cn, sales: histByComp[cn], collected: colPart, pct, comm: cAmt });
+      });
+    } else {
+      const cAmt = Math.round(generalCollections * (defComm / 100));
+      earnedComm += cAmt;
+      compBreakdown.push({ company: "تحصيل عام", sales: 0, collected: generalCollections, pct: defComm, comm: cAmt });
+    }
+  }
+  return { monthSales, totalCollections, earnedComm, compBreakdown };
+};
+
+// 3) Distributor Payroll Fix: match BOTH o.distributor_name AND [موزع: ...] in notes!
+function orderMatchesDistributorV51(o, distName) {
+  const dn = normAr(distName);
+  if (!dn) return false;
+  if (o.distributor_name && normAr(o.distributor_name) === dn) return true;
+  const m = String(o.notes || "").match(/\[موزع:\s*([^\]]+)\]/);
+  return Boolean(m && normAr(m[1]) === dn);
+}
+
+const _origGetDistSalV51 = getDetailedDistSalaryObject;
+getDetailedDistSalaryObject = function(distName, monthKey, kmOverride = null, bonusOverride = null, deductOverride = null, notesOverride = null) {
+  const obj = _origGetDistSalV51(distName, monthKey, kmOverride, bonusOverride, deductOverride, notesOverride);
+  if (!obj) return null;
+  const d = (db.distributors || []).find(x => normAr(x.name) === normAr(distName));
+  if (!d) return obj;
+  const assignedOrders = (db.orders || []).filter(o => {
+    if (!orderMatchesDistributorV51(o, d.name)) return false;
+    const omk = normalizeMonthKey(o.month_key || String(o.created_at || "").slice(0, 7));
+    return !monthKey || !omk || omk === monthKey;
+  });
+  const calcDeliv = assignedOrders.reduce((s, o) => s + Math.max(0, calcOrderTotal(o)), 0);
+  const delivTotal = (kmOverride === null && Number(document.getElementById("dcDelivTotal")?.value || 0) > 0)
+    ? Number(document.getElementById("dcDelivTotal").value)
+    : calcDeliv;
+  const delivComm = Math.round(delivTotal * (obj.delivPct / 100));
+  obj.ordersCount = assignedOrders.length;
+  obj.delivTotal = delivTotal;
+  obj.delivComm = delivComm;
+  obj.netDue = obj.baseSal + obj.vehRent + obj.fuelAllowance + delivComm + obj.bonus - obj.deduct;
+  return obj;
+};
+
+// 4) Archive-Aware Management Report (reads from MonthlyArchive when viewing an archived month!)
+const _origOpenMgmtRepV51 = openMgmtReportModal;
+openMgmtReportModal = function() {
+  const origPh = db.pharmacies;
+  if (isViewingArchivedMonthV50()) {
+    const period = getViewPeriodFilter();
+    db.pharmacies = (db.monthly_archive || []).filter(a => normalizeMonthKey(a.month_key) === period.key);
+  }
+  try { _origOpenMgmtRepV51(); } finally { db.pharmacies = origPh; }
+};
+
+// 5) Region-Aware Top Reports (separates same-named pharmacies in different regions!)
+const _origRenderTopRepV51 = renderTopReportsScreen;
+renderTopReportsScreen = function() {
+  const fD = (document.getElementById("trFromDate")?.value || "").trim();
+  const tD = (document.getElementById("trToDate")?.value || "").trim();
+  const phMap = {};
+  (db.pharmacies || []).forEach(p => {
+    const ck = normAr(p.pharmacy_name) + "||" + normAr(p.region_name || "");
+    if (!phMap[ck]) phMap[ck] = p;
+    const nk = normAr(p.pharmacy_name);
+    if (!phMap[nk]) phMap[nk] = p;
+  });
+
+  const cStats = {};
+  const ensureClient = (name, reg, rep) => {
+    const ck = normAr(name) + (normAr(reg) ? ("||" + normAr(reg)) : "");
+    if (!cStats[ck]) {
+      const m = phMap[ck] || phMap[normAr(name)];
+      cStats[ck] = {
+        name: name || "غير محدد",
+        region: reg || (m ? m.region_name : ""),
+        rep: rep || (m ? m.rep_name : ""),
+        orders: 0, sales: 0, paid: 0,
+        balance: m ? Number(m.balance || 0) : 0
+      };
+    }
+    return cStats[ck];
+  };
+
+  (db.orders || []).forEach(o => {
+    const d = String(o.created_at || "").slice(0, 10);
+    if (fD && d && d < fD) return;
+    if (tD && d && d > tD) return;
+    const val = calcOrderTotal(o);
+    if (val <= 0) return;
+    const st = ensureClient(o.pharmacy_name, o.region_name, o.rep_name);
+    st.orders++;
+    st.sales += val;
+    if (String(o.notes || "").includes("[نقدي]")) st.paid += val;
+  });
+
+  (db.payments || []).forEach(p => {
+    const d = String(p.created_at || "").slice(0, 10);
+    if (fD && d && d < fD) return;
+    if (tD && d && d > tD) return;
+    const amt = Math.max(0, Number(p.amount || 0));
+    const st = ensureClient(p.pharmacy_name, p.region_name || "", p.rep_name);
+    st.paid += amt;
+  });
+
+  // Run original for items & companies, then replace clients table cleanly
+  _origRenderTopRepV51();
+  const topClients = Object.values(cStats).sort((a, b) => b.sales - a.sales).slice(0, 30);
+  const cTb = document.getElementById("trClientsTbody");
+  if (cTb) {
+    cTb.innerHTML = topClients.length > 0
+      ? topClients.map((c, i) => `<tr>
+          <td style="text-align:center;font-weight:800;">${fmtInt(i + 1)}</td>
+          <td><b>${escHtml(c.name)}</b></td>
+          <td>${escHtml(c.region || '—')}</td>
+          <td>${escHtml(c.rep || '—')}</td>
+          <td style="text-align:center;">${fmtInt(c.orders)}</td>
+          <td style="text-align:center;font-weight:800;color:#0284c7;">${fmtMoney(c.sales)}</td>
+          <td style="text-align:center;font-weight:800;color:#059669;">${fmtMoney(c.paid)}</td>
+          <td style="text-align:center;font-weight:800;color:${c.balance > 0 ? '#dc2626' : '#059669'};">${fmtMoney(c.balance)}</td>
+        </tr>`).join("")
+      : `<tr><td colspan="8" style="text-align:center;color:#64748b;padding:14px;">لا توجد مبيعات في الفترة المحددة.</td></tr>`;
+  }
+};
+
+// 6) Purchase Invoice Edit Fix: restore is_net_only checkbox & profit margin auto-disable rule!
+const _origLoadPiEditV51 = loadPurchaseInvoiceForEdit;
+loadPurchaseInvoiceForEdit = function(invId) {
+  _origLoadPiEditV51(invId);
+  [...document.querySelectorAll("#piLinesTbody tr")].forEach(tr => {
+    const iName = tr.querySelector(".pi-item")?.value || "";
+    const p = (db.products || []).find(x => normAr(x.item_name) === normAr(iName));
+    const chk = tr.querySelector(".pi-net-only");
+    if (chk && p) chk.checked = (p.is_net_only === true || String(p.is_net_only || "").toLowerCase() === "true");
+    syncPurchaseRowMarginRule(tr);
+  });
+};
+
+// 7) Respect Custom Title & Optional Logo toggle in Reports & Salary Cards too!
+const _origPrintMgmtV51 = printMgmtReport;
+printMgmtReport = function() {
+  const ps = getProgramSettings();
+  const origWh = db.settings.warehouse_name, origLogo = savedLogo;
+  if (ps.invoiceCustomTitle) db.settings.warehouse_name = ps.invoiceCustomTitle;
+  if (ps.showInvoiceLogo === false) savedLogo = "";
+  try { _origPrintMgmtV51(); } finally { db.settings.warehouse_name = origWh; savedLogo = origLogo; }
+};
+const _origPrintFinV51 = printFinanceMonthlyPdf;
+printFinanceMonthlyPdf = function(size = "A4") {
+  const ps = getProgramSettings();
+  const origWh = db.settings.warehouse_name, origLogo = savedLogo;
+  if (ps.invoiceCustomTitle) db.settings.warehouse_name = ps.invoiceCustomTitle;
+  if (ps.showInvoiceLogo === false) savedLogo = "";
+  try { _origPrintFinV51(size); } finally { db.settings.warehouse_name = origWh; savedLogo = origLogo; }
+};
+const _origPrintRepSalV51 = printRepSalaryCardDetailed;
+printRepSalaryCardDetailed = function(format, customObj = null) {
+  const ps = getProgramSettings();
+  const origWh = db.settings.warehouse_name, origLogo = savedLogo;
+  if (ps.invoiceCustomTitle) db.settings.warehouse_name = ps.invoiceCustomTitle;
+  if (ps.showInvoiceLogo === false) savedLogo = "";
+  try { _origPrintRepSalV51(format, customObj); } finally { db.settings.warehouse_name = origWh; savedLogo = origLogo; }
+};
+const _origPrintDistSalV51 = printDistributorCardDetailed;
+printDistributorCardDetailed = function(format, customObj = null) {
+  const ps = getProgramSettings();
+  const origWh = db.settings.warehouse_name, origLogo = savedLogo;
+  if (ps.invoiceCustomTitle) db.settings.warehouse_name = ps.invoiceCustomTitle;
+  if (ps.showInvoiceLogo === false) savedLogo = "";
+  try { _origPrintDistSalV51(format, customObj); } finally { db.settings.warehouse_name = origWh; savedLogo = origLogo; }
 };
 
 </script>
