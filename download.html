@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1120">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
-<title>مركز التحميل — مستودع SKINITY</title>
+<title>مركز التحميل — ISC للحلول البرمجية</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -71,11 +71,11 @@
 </head>
 <body>
   <div class="card">
-    <div class="logo-wrap" id="dlLogo"><img src="./icon-192.png" alt="SKINITY"></div>
-    <h1 id="dlWhName">مستودع SKINITY — بوابة الصيدلي</h1>
+    <div class="logo-wrap" id="dlLogo"><img src="./icon-192.png" alt="ISC"></div>
+    <h1 id="dlWhName">ISC للحلول البرمجية — بوابة الصيدلي</h1>
     <div class="sub">العروض اللحظية • تتبع مراحل الطلبية • بطاقة الولاء الإلكترونية</div>
     <div>
-      <span class="ver-pill" id="dlVerPill">الإصدار المعتمد: 7.6</span>
+      <span class="ver-pill" id="dlVerPill">الإصدار المعتمد: 7.7</span>
       <span class="device-pill" id="dlDevicePill">جهازك: جاري التعرف...</span>
     </div>
 
@@ -131,7 +131,7 @@ const isAndroid = /Android/i.test(navigator.userAgent || "");
     const d = await res.json();
     if (!d.ok) return;
     if (d.warehouse_name) document.getElementById("dlWhName").textContent = d.warehouse_name + " — تطبيق الصيدلي";
-    if (d.warehouse_logo) document.getElementById("dlLogo").innerHTML = `<img src="${d.warehouse_logo}" alt="logo">`;
+    if (d.warehouse_logo) { document.getElementById("dlLogo").innerHTML = `<img src="${d.warehouse_logo}" alt="logo" style="object-fit:cover;padding:0;">`; const f=document.querySelector('link[rel="apple-touch-icon"]'); if(f) f.href=d.warehouse_logo; }
     const u = d.app_update || {};
     if (u.pharm_ver) document.getElementById("dlVerPill").textContent = "الإصدار المعتمد: " + u.pharm_ver;
     if (u.pharm_notes) document.getElementById("dlNotesBox").textContent = u.pharm_notes;

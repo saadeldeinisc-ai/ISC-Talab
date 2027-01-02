@@ -1,4 +1,4 @@
-const CACHE_NAME = 'skinity-order-v7-6';
+const CACHE_NAME = 'isc-erp-order-v7-7';
 const SHELL_FILES = [
   './order.html',
   './config.js',
@@ -12,7 +12,7 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && (k.startsWith('isc-pharmacy-order-') || k.startsWith('isc-talab-order-') || k.startsWith('skinity-order-'))).map((k) => caches.delete(k)))));
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && (k.startsWith('isc-pharmacy-order-') || k.startsWith('isc-talab-order-') || k.startsWith('skinity-order-') || k.startsWith('isc-erp-order-'))).map((k) => caches.delete(k)))));
   self.clients.claim();
 });
 self.addEventListener('fetch', (event) => {

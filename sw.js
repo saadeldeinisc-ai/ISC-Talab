@@ -1,4 +1,4 @@
-const CACHE_NAME = 'skinity-rep-v23-4';
+const CACHE_NAME = 'isc-erp-rep-v23-5';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -13,7 +13,7 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && (k.startsWith('isc-ziyarat-pwa-') || k.startsWith('isc-talab-rep-') || k.startsWith('skinity-rep-'))).map((k) => caches.delete(k)))));
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && (k.startsWith('isc-ziyarat-pwa-') || k.startsWith('isc-talab-rep-') || k.startsWith('skinity-rep-') || k.startsWith('isc-erp-rep-'))).map((k) => caches.delete(k)))));
   self.clients.claim();
 });
 self.addEventListener('fetch', (event) => {

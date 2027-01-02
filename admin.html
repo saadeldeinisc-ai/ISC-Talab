@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="إدارة SKINITY">
+<meta name="apple-mobile-web-app-title" content="إدارة ISC">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1120">
 <link rel="manifest" href="./manifest-admin.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<title>مستودع SKINITY — النظام المحاسبي والمستودعي المتكامل</title>
+<title>ISC للحلول البرمجية — النظام المحاسبي والمستودعي المتكامل</title>
 <style>
   :root {
     --navy: #0f172a;
@@ -976,6 +976,38 @@
   .eg-c { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
   .eg-d { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
 
+
+  /* === V52: تجميل اللوغو الديناميكي بالترويسة بدون إطار أبيض مزعج + أرقام إنجليزية (0-9) === */
+  .logo-box-sm {
+    width: 44px !important; height: 44px !important;
+    border-radius: 12px !important; padding: 0 !important;
+    border: 1.5px solid rgba(212, 175, 55, 0.7) !important;
+    background: linear-gradient(135deg, #0b1120 0%, #172554 100%) !important;
+    box-shadow: 0 4px 12px rgba(11, 17, 32, 0.2) !important;
+    overflow: hidden !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    flex-shrink: 0 !important; cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .logo-box-sm:hover { transform: scale(1.04); box-shadow: 0 6px 16px rgba(212, 175, 55, 0.35) !important; }
+  .logo-box-sm img {
+    width: 100% !important; height: 100% !important;
+    object-fit: cover !important; border-radius: 10px !important;
+    display: block !important;
+  }
+  .isc-default-monogram {
+    color: #fff; font-weight: 900; font-size: 13px; letter-spacing: 1px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
+  }
+  .isc-default-monogram small { font-size: 7px; color: #fde047; letter-spacing: 0.4px; margin-top: 2px; }
+  input[type="number"] {
+    font-family: 'Segoe UI', Consolas, Arial, sans-serif !important;
+    font-variant-numeric: lining-nums tabular-nums !important;
+    direction: ltr !important;
+    text-align: center;
+  }
+
 </style>
 </head>
 <body>
@@ -983,9 +1015,9 @@
 <div class="login-overlay" id="adminLogin">
   <div class="login-card">
     <div id="loginBrandLogoBox" style="width:86px;height:86px;margin:0 auto 12px auto;border-radius:20px;background:#0a1c34;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 10px 24px rgba(10,28,52,0.3);border:2px solid #86B4ED;padding:4px;">
-      <img src="./icon-512.png" alt="SKINITY" style="width:100%;height:100%;object-fit:contain;border-radius:14px;" onerror="this.style.display='none'">
+      <img src="./icon-512.png" alt="ISC" style="width:100%;height:100%;object-fit:contain;border-radius:14px;" onerror="this.style.display='none'">
     </div>
-    <h2 id="loginBrandTitle">مستودع SKINITY — الإدارة السحابية</h2>
+    <h2 id="loginBrandTitle">ISC للحلول البرمجية — الإدارة السحابية</h2>
     <p>نظام إدارة الكتل، المناطق، الزيارات اليومية، الوكالات والشركات، الحصص، والطلبيات</p>
     <input type="text" id="admUser" class="input" value="admin" placeholder="اسم المستخدم (الافتراضي: admin)" style="width:100%;margin-bottom:8px;text-align:center;font-weight:700;" onkeydown="if(event.key==='Enter')document.getElementById('admPass').focus()">
     <input type="password" id="admPass" class="input" placeholder="كلمة المرور (المدير: 123)" style="width:100%;margin-bottom:10px;text-align:center;" onkeydown="if(event.key==='Enter')loginAdmin()">
@@ -1003,8 +1035,8 @@
     <div class="brand-box" style="position:relative;">
       <button class="sidebar-close-btn" onclick="toggleMobileSidebar(false)" title="إغلاق القائمة الجانبية">✕</button>
       <div class="b1" style="display:flex;align-items:center;justify-content:center;gap:6px;">
-        <img src="./icon-192.png" alt="SKINITY" style="width:26px;height:26px;border-radius:7px;border:1px solid #86B4ED;object-fit:cover;" onerror="this.style.display='none'">
-        <span id="sidebarWhNameLbl">مستودع SKINITY</span>
+        <img id="sidebarBrandLogoImg" src="./icon-192.png" alt="ISC" style="width:28px;height:28px;border-radius:8px;border:1.5px solid #d4af37;object-fit:cover;" onerror="this.style.display='none'">
+        <span id="sidebarWhNameLbl">ISC للحلول البرمجية</span>
       </div>
       <div class="b2">النظام المحاسبي والمستودعي</div>
     </div>
@@ -1041,7 +1073,8 @@
     <div class="nav-section-title">الطلبيات والحسابات والتقارير</div>
     <button class="nav-btn" data-perm="view_orders" onclick="toggleMobileSidebar(false);openOrdersModal()"><span>📦 طلبيات المندوبين</span><span class="nav-badge" id="ordCountBadge">0</span></button>
     <button class="nav-btn" data-perm="view_orders" onclick="toggleMobileSidebar(false);openStatementModal()"><span>📑 كشف حساب الصيدليات</span><span>◀</span></button>
-    <button class="nav-btn" data-perm="manage_products" onclick="toggleMobileSidebar(false);openProductsQuotasModal()"><span>🏭 الوكالات والحصص</span><span>◀</span></button>
+    <button class="nav-btn" data-perm="manage_products" onclick="toggleMobileSidebar(false);openProductsQuotasModal()"><span>🏭 الوكالات والأصناف</span><span>◀</span></button>
+    <button class="nav-btn" data-perm="manage_products" onclick="toggleMobileSidebar(false);openStandaloneQuotasModal()"><span>⚖️ توزيع الحصص</span><span>◀</span></button>
     <button class="nav-btn" id="nav_cashbox" data-perm="view_orders" onclick="switchMainScreen('cashbox')"><span>💵 الصندوق اليومي (الكاش)</span><span>◀</span></button>
     <button class="nav-btn" id="nav_payroll_archive" data-perm="manage_reps" onclick="switchMainScreen('payroll_archive')"><span>💼 بيان وأرشيف الرواتب</span><span>◀</span></button>
     <button class="nav-btn" id="nav_finance_hub" data-perm="view_orders" onclick="switchMainScreen('finance_hub')"><span>🏦 الإدارة المالية ومراكز الكلفة</span><span>◀</span></button>
@@ -1072,7 +1105,7 @@
         <button class="btn-home-nav" onclick="switchMainScreen('home')" title="العودة إلى الشاشة الرئيسية للأزرار">🏠 الرئيسية</button>
         <div class="logo-box-sm" id="logoPreviewBox">لوغو</div>
         <div class="th-titles">
-          <div class="t1" id="whTitleLbl">مستودع SKINITY</div>
+          <div class="t1" id="whTitleLbl">ISC للحلول البرمجية</div>
           <div class="t2">النظام المحاسبي والمستودعي السحابي</div>
         </div>
       </div>
@@ -1080,6 +1113,7 @@
       <div class="th-actions">
         <button class="btn btn-teal" onclick="loadAllData()">🔄 مزامنة</button>
         <button class="btn btn-soft" id="desktopBackupPill" style="display:none;background:#ecfdf5;border-color:#6ee7b7;color:#065f46;font-size:11.5px;padding:6px 10px;" onclick="openBackupRestoreModal()" title="إدارة الحفظ التلقائي على الهارد واستعادة النسخة الاحتياطية">💾 محفوظ على الهارد</button>
+            <button class="dd-item" data-perm="manage_settings" onclick="closeAllDropdowns();triggerNewYearRollover()" style="color:#b91c1c;font-weight:800;">🗓️ إقفال السنة المالية وبدء عام جديد</button>
         <span class="auto-sync-chip" title="المزامنة التلقائية">
           ⏱️
           <select id="autoSyncIntervalSel" onchange="configureAutoSync()">
@@ -1115,7 +1149,8 @@
             <button class="dd-item" data-perm="view_orders" onclick="closeAllDropdowns();openLiveItemStockWindow()">📊 شاشة رصيد وجرد الصنف الحية</button>
             <button class="dd-item" data-perm="view_orders" onclick="closeAllDropdowns();openOrdersModal()">📦 طلبيات المندوبين والصيادلة</button>
             <button class="dd-item" data-perm="view_orders" onclick="closeAllDropdowns();openStatementModal()">📑 كشف حساب الصيدليات والدفعات</button>
-            <button class="dd-item" data-perm="manage_products" onclick="closeAllDropdowns();openProductsQuotasModal()">🏭 الوكالات والأصناف والحصص</button>
+            <button class="dd-item" data-perm="manage_products" onclick="closeAllDropdowns();openProductsQuotasModal()">🏭 الوكالات والشركات والأصناف</button>
+            <button class="dd-item" data-perm="manage_products" onclick="closeAllDropdowns();openStandaloneQuotasModal()">⚖️ توزيع الحصص للمندوبين</button>
             <button class="dd-item" data-perm="view_orders" onclick="closeAllDropdowns();openProfitsInventoryModal()">💰 الحسابات والأرباح والنواقص</button>
             <button class="dd-item" data-perm="manage_reps" onclick="closeAllDropdowns();openRepPayrollCardModal()">💳 بطاقة راتب مندوب</button>
             <button class="dd-item" data-perm="manage_reps" onclick="closeAllDropdowns();openBlocksModal()">🧱 الكتل الجغرافية</button>
@@ -1187,11 +1222,11 @@
         <div class="hero-top-row">
           <div class="hero-title-blk">
             <div class="hero-emblem v40-hero-logo" id="heroLogoWrap">
-              <img src="./icon-512.png" alt="SKINITY" style="width:100%;height:100%;object-fit:contain;border-radius:12px;" onerror="this.style.display='none'">
+              <img src="./icon-512.png" alt="ISC" style="width:100%;height:100%;object-fit:contain;border-radius:12px;" onerror="this.style.display='none'">
             </div>
             <div class="hero-title-text">
-              <h1 id="heroWhTitle">مستودع SKINITY — لوحة القيادة التنفيذية</h1>
-              <p>نرتقي بصيدليتك • إدارة المبيعات والمستودع والمندوبين وتطبيق الصيادلة وتنبيهات التوافر</p>
+              <h1 id="heroWhTitle">ISC للحلول البرمجية — لوحة القيادة التنفيذية</h1>
+              <p>النظام المحاسبي والمستودعي السحابي الشامل • إدارة المبيعات والمستودع والمندوبين وتطبيق الصيادلة</p>
             </div>
           </div>
           <div class="hero-clock-pill">
@@ -1309,8 +1344,13 @@
           </button>
           <button class="dash-tile" data-perm="manage_products" style="--tile-c:#7c3aed;--tile-bg:#f3e8ff;" onclick="openProductsQuotasModal()">
             <div class="tile-ico-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg></div>
-            <div class="tile-title">الوكالات والشركات والحصص</div>
-            <div class="tile-sub">إدارة الأصناف، الأسعار، الصور والحصص</div>
+            <div class="tile-title">الوكالات والشركات والأصناف</div>
+            <div class="tile-sub">إضافة وتعديل الأصناف، الأسعار، الصور</div>
+          </button>
+          <button class="dash-tile" data-perm="manage_products" style="--tile-c:#0284c7;--tile-bg:#e0f2fe;" onclick="openStandaloneQuotasModal()">
+            <div class="tile-ico-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2 7h4l-2-7z"/><path d="M19 7l-2 7h4l-2-7z"/></svg></div>
+            <div class="tile-title">توزيع الحصص للمندوبين</div>
+            <div class="tile-sub">تخصيص حصص الأصناف المحدودة بالتساوي أو يدوياً</div>
           </button>
           <button class="dash-tile" data-perm="manage_products" style="--tile-c:#b45309;--tile-bg:#fef3c7;" onclick="switchMainScreen('suppliers')">
             <div class="tile-ico-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></div>
@@ -1465,6 +1505,7 @@
           <button class="btn btn-green" style="padding:5px 9px;" data-perm="manage_settings" onclick="setViewedMonthAsActive()">اعتماد للمندوبين</button>
           <button class="btn btn-amber" style="padding:5px 9px;" data-perm="manage_settings" onclick="triggerMonthRollover()">🔄 إغلاق وترحيل الشهر</button>
           <button class="btn btn-indigo" style="padding:5px 9px;" data-perm="manage_settings" onclick="migrateLegacyArchiveNow()" title="نقل الأشهر القديمة إلى ورقة الأرشيف المنفصلة وتنظيف التكرار">🧹 فصل الأرشيف وتنظيف التكرار</button>
+          <button class="btn btn-red" style="padding:5px 9px;" data-perm="manage_settings" onclick="triggerNewYearRollover()" title="إقفال السنة المالية السابقة وبدء عام جديد مع تصفير أرقام الفواتير وترحيل الأرصدة والبضاعة">🗓️ إقفال السنة وبدء عام جديد</button>
         </div>
       </div>
 
@@ -3068,27 +3109,29 @@
 
 <!-- نافذة الوكالات والشركات، استيراد الأصناف، تعديل الكميات، وتوزيع الحصص المتعددة -->
 <div class="modal-bg" id="productsQuotasModal">
-  <div class="modal" style="max-width:940px;">
+  <div class="modal" style="max-width:1060px;">
     <h3>
-      <span>🏭 إدارة الوكالات والشركات، الأصناف، وتوزيع الحصص</span>
-      <div style="display:flex;gap:6px;">
-        <button class="btn btn-red" style="padding:5px 9px;font-size:11.5px;" onclick="exportEntityProductsPdf()">📄 الأصناف PDF</button>
-        <button class="btn btn-amber" style="padding:5px 9px;font-size:11.5px;" onclick="closeModal('productsQuotasModal');switchMainScreen('discounts_loyalty');switchDlTab('offers')">🎁 العروض المتعددة للأصناف</button>
-        <button class="btn btn-teal" style="padding:5px 9px;font-size:11.5px;" onclick="exportEntityProductsXlsx()">📥 الأصناف Excel</button>
+      <span>🏭 إدارة الوكالات والشركات والأصناف</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-green" style="padding:5px 11px;font-size:12px;" onclick="openProductEditorModal()">➕ إضافة صنف جديد</button>
+        <button class="btn btn-blue" style="padding:5px 10px;font-size:11.5px;" onclick="openBulkAddProductsModal()">➕➕ إضافة عدة أصناف</button>
+        <button class="btn btn-indigo" style="padding:5px 10px;font-size:11.5px;" onclick="closeModal('productsQuotasModal');openStandaloneQuotasModal()">⚖️ توزيع الحصص</button>
+        <button class="btn btn-amber" style="padding:5px 9px;font-size:11.5px;" onclick="closeModal('productsQuotasModal');switchMainScreen('discounts_loyalty');switchDlTab('offers')">🎁 العروض المتعددة</button>
+        <button class="btn btn-red" style="padding:5px 9px;font-size:11.5px;" onclick="exportEntityProductsPdf()">📄 PDF</button>
+        <button class="btn btn-teal" style="padding:5px 9px;font-size:11.5px;" onclick="exportEntityProductsXlsx()">📥 Excel</button>
         <button class="btn btn-slate" onclick="closeModal('productsQuotasModal')">إغلاق</button>
       </div>
     </h3>
 
-    <!-- 1. إضافة وكالة أو شركة وتحديد نوعها -->
-    <div class="section-box">
+    <div class="section-box" style="margin-bottom:0;">
       <div class="section-hd">
-        <b>1) إضافة وكالة أو شركة وتحديد نوعها:</b>
-        <span style="font-size:12px;color:#64748b;">اختر الاسم لتحديد الأصناف أو استيرادها أو تعديل كمياتها</span>
+        <b>1) إدارة الوكالة / الشركة واختيارها:</b>
+        <span style="font-size:12px;color:#64748b;">اختر الجهة لإضافة أصنافها (فردي / جماعي / Excel) أو تعديل الأسعار والصور</span>
       </div>
       <div class="toolbar-row" style="margin-bottom:10px;">
         <button class="btn btn-green" onclick="addNewEntity()">+ إضافة وكالة أو شركة</button>
-        <input id="newEntityName" class="input" style="width:200px;" placeholder="اسم الوكالة أو الشركة (مثال: حليب غروفيت)">
-        <select id="newEntityType" class="select" style="width:125px;">
+        <input id="newEntityName" class="input" style="width:195px;" placeholder="اسم الوكالة أو الشركة...">
+        <select id="newEntityType" class="select" style="width:115px;">
           <option value="وكالة">وكالة</option>
           <option value="شركة">شركة</option>
         </select>
@@ -3098,10 +3141,9 @@
         <button class="btn btn-red" onclick="deleteSelectedEntity()">🗑️ حذف الشركة</button>
       </div>
 
-      <!-- بحث سريع + تعديل نسبة شركة + البيع بالسالب + التقريب -->
       <div class="toolbar-row" style="padding-top:8px;border-top:1px dashed #cbd5e1;margin-bottom:6px;">
         <input id="pqFastSearchInp" class="input" style="flex:1;min-width:170px;" placeholder="🔍 بحث سريع فوري بالصنف أو العرض..." oninput="onEntitySelectionChange()">
-        <input id="pqBulkPctInp" type="number" step="any" class="input" style="width:95px;" placeholder="نسبة % (مثال 5)">
+        <input id="pqBulkPctInp" type="number" lang="en" dir="ltr" step="any" class="input" style="width:95px;" placeholder="نسبة %">
         <button class="btn btn-amber" style="padding:6px 9px;font-size:11.5px;" onclick="applyCompanyPricePercent()">📈 تعديل أسعار الشركة %</button>
         <label style="font-size:12px;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:4px;background:#fef2f2;border:1px solid #fecaca;padding:4px 8px;border-radius:8px;cursor:pointer;">
           <input type="checkbox" id="chkAllowNegStock" onchange="saveNegStockSetting()"> السماح بالبيع بالسالب
@@ -3113,63 +3155,212 @@
           <option value="1000">تقريب 1000</option>
         </select>
       </div>
-      <!-- استيراد أصناف الجهة المحددة من Excel -->
-      <div class="toolbar-row" style="padding-top:8px;border-top:1px dashed #cbd5e1;">
+
+      <div class="toolbar-row" style="padding-top:8px;border-top:1px dashed #cbd5e1;background:#f8fafc;padding:8px 10px;border-radius:10px;border:1px solid #e2e8f0;">
+        <button class="btn btn-green" onclick="openProductEditorModal()">➕ إضافة صنف جديد (بطاقة كاملة)</button>
+        <button class="btn btn-blue" onclick="openBulkAddProductsModal()">➕➕ إضافة عدة أصناف سريعة</button>
         <input type="file" id="pqFileInput" accept=".xlsx,.csv,.tsv,.txt" style="display:none;" onchange="importProductsExcel(this)">
-        <button class="btn btn-indigo" onclick="document.getElementById('pqFileInput').click()">⬆️ استيراد أصناف هذه الجهة (.xlsx)</button>
-        <button class="btn btn-slate" style="padding:5px 10px;font-size:11.5px;" onclick="exportProductsTemplateXlsx()">📄 نموذج Excel للأصناف</button>
-        <span style="font-size:11.5px;color:#64748b;">الأعمدة: A=اسم الصنف | B=النت | C=العموم | D=العرض | E=الكمية بالمستودع</span>
+        <button class="btn btn-indigo" onclick="document.getElementById('pqFileInput').click()">⬆️ استيراد Excel (.xlsx)</button>
+        <button class="btn btn-slate" style="padding:5px 10px;font-size:11.5px;" onclick="exportProductsTemplateXlsx()">📄 نموذج Excel</button>
       </div>
 
-      <!-- جدول أصناف الجهة المحددة مع إمكانية تعديل الكمية عند شراء كمية جديدة -->
-      <div style="max-height:190px;overflow:auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;margin-top:10px;">
+      <div style="max-height:430px;overflow:auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;margin-top:10px;">
         <table>
           <thead>
             <tr>
               <th>الصورة</th>
-              <th>الصنف</th>
+              <th>الصنف والتفاصيل</th>
               <th>الحالة</th>
               <th>النت</th>
               <th>العموم</th>
-              <th>العرض</th>
+              <th>العرض / صافي</th>
               <th>المتبقي بالمستودع</th>
-              <th>إجراءات (حفظ / إيقاف / حذف)</th>
+              <th>إجراءات (حفظ / تعديل كامل / إيقاف / حذف)</th>
             </tr>
           </thead>
           <tbody id="entityItemsTbody"></tbody>
         </table>
       </div>
     </div>
+  </div>
+</div>
 
-    <!-- 2. توزيع حصص صنف أو عدة أصناف على المندوبين الفعالين -->
+<!-- نافذة مستقلة ومنفردة: توزيع الحصص على المندوبين الفعالين -->
+<div class="modal-bg" id="quotasStandaloneModal">
+  <div class="modal" style="max-width:980px;">
+    <h3>
+      <span>⚖️ توزيع الحصص على المندوبين الفعالين</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-indigo" style="padding:5px 10px;font-size:11.5px;" onclick="closeModal('quotasStandaloneModal');openProductsQuotasModal()">🏭 العودة للوكالات والأصناف</button>
+        <button class="btn btn-slate" onclick="closeModal('quotasStandaloneModal')">إغلاق</button>
+      </div>
+    </h3>
     <div class="section-box" style="margin-bottom:0;">
       <div class="section-hd">
-        <b>2) توزيع الحصص على المندوبين الفعالين (اختيار صنف أو عدة أصناف):</b>
-        <span style="font-size:12px;color:#0369a1;font-weight:700;">مجموع الحصص الموزعة للصنف المحدد: <span id="pqAllocatedSumLbl">0</span> / الرصيد الأساسي: <span id="pqBaseStockLbl">0</span></span>
+        <b>اختر الشركة والصنف (أو عدة أصناف) ثم وزّع الحصص على المندوبين:</b>
+        <span style="font-size:12.5px;color:#0369a1;font-weight:800;">مجموع الحصص الموزعة: <span id="pqAllocatedSumLbl">0</span> / الرصيد الأساسي بالمستودع: <span id="pqBaseStockLbl">0</span></span>
       </div>
-
       <div class="toolbar-row" style="margin-bottom:10px;">
-        <span class="pf-lbl">الصنف الأساسي للعرض:</span>
-        <select id="pqItemSelect" class="select" style="flex:1;min-width:210px;" onchange="renderQuotaAllocationRows()"></select>
-        <span class="pf-lbl">عدد الحصص (أصناف متعددة):</span>
-        <select id="pqQuotaCountSelect" class="select" style="width:120px;" onchange="renderQuotaAllocationRows()">
-          <option value="1">حصة واحدة (صنف واحد)</option>
+        <span class="pf-lbl">الشركة / الوكالة:</span>
+        <select id="qStandaloneCompSel" class="select" style="width:200px;font-weight:800;" onchange="onStandaloneQuotaCompChange()"></select>
+        <span class="pf-lbl">الصنف الأساسي:</span>
+        <select id="pqItemSelect" class="select" style="flex:1;min-width:210px;font-weight:800;" onchange="renderQuotaAllocationRows()"></select>
+        <span class="pf-lbl">عدد الحصص:</span>
+        <select id="pqQuotaCountSelect" class="select" style="width:140px;" onchange="renderQuotaAllocationRows()">
+          <option value="1">حصة واحدة (صنف)</option>
           <option value="2">حصتان (صنفان)</option>
           <option value="3">3 حصص (3 أصناف)</option>
           <option value="4">4 حصص (4 أصناف)</option>
           <option value="5">5 حصص (5 أصناف)</option>
         </select>
-        <input id="pqEqualQtyInput" class="input" type="number" min="0" style="width:110px;" placeholder="كمية لكل مندوب">
-        <button class="btn btn-amber" onclick="distributeEquallyToReps()">⚖️ توزيع بالتساوي</button>
-        <button class="btn btn-green" onclick="saveRepQuotas()">💾 حفظ وتطبيق الحصص</button>
       </div>
-
-      <div style="max-height:250px;overflow:auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;">
+      <div class="toolbar-row" style="margin-bottom:10px;background:#f8fafc;padding:8px 10px;border-radius:10px;border:1px solid #e2e8f0;">
+        <span class="pf-lbl">توزيع سريع بالتساوي:</span>
+        <input id="pqEqualQtyInput" class="input" type="number" lang="en" dir="ltr" min="0" style="width:125px;font-weight:800;" placeholder="كمية لكل مندوب">
+        <button class="btn btn-amber" onclick="distributeEquallyToReps()">⚖️ توزيع بالتساوي</button>
+        <button class="btn btn-green" style="margin-right:auto;" onclick="saveRepQuotas()">💾 حفظ وتطبيق الحصص في السحابة</button>
+      </div>
+      <div style="max-height:420px;overflow:auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;">
         <table>
           <thead id="quotaAllocThead"></thead>
           <tbody id="quotaAllocTbody"></tbody>
         </table>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- النافذة الموحّدة الشاملة: إضافة / تعديل بطاقة صنف بكامل تفاصيله -->
+<div class="modal-bg" id="productEditorModal">
+  <div class="modal" style="max-width:740px;">
+    <h3>
+      <span id="peModalTitle">➕ إضافة صنف جديد — بطاقة الصنف الكاملة</span>
+      <button class="btn btn-slate" onclick="closeModal('productEditorModal')">إغلاق</button>
+    </h3>
+    <input type="hidden" id="peOldComp" value="">
+    <input type="hidden" id="peOldItem" value="">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <div>
+        <label class="pf-lbl" style="display:block;margin-bottom:4px;">🏭 الشركة / الوكالة *</label>
+        <select id="peCompSel" class="select" style="width:100%;font-weight:800;"></select>
+      </div>
+      <div>
+        <label class="pf-lbl" style="display:block;margin-bottom:4px;">💊 اسم الصنف *</label>
+        <input id="peItemName" class="input" style="width:100%;font-weight:800;" placeholder="مثال: كريم جليسولين 250 مل">
+      </div>
+    </div>
+
+    <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:11px;padding:10px;margin-bottom:10px;">
+      <div style="font-size:12px;font-weight:900;color:#0f172a;margin-bottom:8px;">💰 التسعير والتكلفة (قاعدة نسبة الربح الذكية):</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px;">
+        <div>
+          <label class="pf-lbl" style="display:block;margin-bottom:3px;">عملة الشراء</label>
+          <select id="peCostCurr" class="select" style="width:100%;font-weight:800;" onchange="recalcProductEditorSmart()">
+            <option value="SYP">ل.س جديدة</option>
+            <option value="USD">دولار ($)</option>
+          </select>
+        </div>
+        <div>
+          <label class="pf-lbl" style="display:block;margin-bottom:3px;">سعر الشراء / التكلفة</label>
+          <input id="peCostOrig" type="number" lang="en" dir="ltr" min="0" step="any" class="input" style="width:100%;font-weight:800;" placeholder="0" oninput="recalcProductEditorSmart()">
+        </div>
+        <div>
+          <label class="pf-lbl" style="display:block;margin-bottom:3px;">نسبة الربح %</label>
+          <input id="peMargin" type="number" lang="en" dir="ltr" min="0" step="any" class="input" style="width:100%;font-weight:800;background:#f0f9ff;" placeholder="15" oninput="recalcProductEditorSmart()">
+        </div>
+        <div>
+          <label class="pf-lbl" style="display:block;margin-bottom:3px;">التكلفة بالليرة الجديدة</label>
+          <input id="peCostSypLbl" type="text" dir="ltr" class="input" style="width:100%;background:#e2e8f0;font-weight:800;text-align:center;" readonly value="0">
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+        <div>
+          <label class="pf-lbl" style="display:block;margin-bottom:3px;color:#0284c7;">سعر النت (للصيدلي) *</label>
+          <input id="peNetPrice" type="number" lang="en" dir="ltr" min="0" step="any" class="input" style="width:100%;font-weight:900;border-color:#0284c7;" placeholder="0" oninput="recalcProductEditorSmart()">
+        </div>
+        <div>
+          <label class="pf-lbl" style="display:block;margin-bottom:3px;color:#059669;">سعر العموم</label>
+          <input id="pePubPrice" type="number" lang="en" dir="ltr" min="0" step="any" class="input" style="width:100%;font-weight:900;border-color:#059669;" placeholder="0" oninput="recalcProductEditorSmart()">
+        </div>
+        <div>
+          <label class="pf-lbl" style="display:block;margin-bottom:3px;">الرصيد بالمستودع</label>
+          <input id="peStockQty" type="number" lang="en" dir="ltr" step="any" class="input" style="width:100%;font-weight:900;" value="0">
+        </div>
+        <div>
+          <label class="pf-lbl" style="display:block;margin-bottom:3px;">تاريخ الصلاحية</label>
+          <input id="peExpiry" type="text" dir="ltr" class="input" style="width:100%;text-align:center;" placeholder="2028-12">
+        </div>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:800;">
+        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;"><input type="checkbox" id="peUsdLinked" onchange="this.dataset.userTouched='1'"> 💵 ربط التسعير تلقائياً بتغيّر سعر الدولار</label>
+        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:#5b21b6;"><input type="checkbox" id="peNetOnly" onchange="togglePeNetOnlyUI()"> 💎 سعر على الصافي (بدون عروض أو بونص)</label>
+        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:#059669;"><input type="checkbox" id="peIsActive" checked> ✔ الصنف مفعّل ويظهر للتطبيقات</label>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:10px;margin-bottom:12px;align-items:center;">
+      <div>
+        <label class="pf-lbl" style="display:block;margin-bottom:4px;">🎁 العرض الأساسي (مثال: 10+1)</label>
+        <input id="peOfferText" class="input" style="width:100%;font-weight:800;" placeholder="مثال: 10+1 (يُعطّل تلقائياً عند اختيار صافي)">
+        <div style="font-size:11px;color:#64748b;margin-top:4px;">* يمكنك أيضاً إضافة عدة عروض متدرجة ومؤقتة من شاشة «العروض المتعددة».</div>
+      </div>
+      <div style="background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:10px;">
+        <div id="peImgPreviewBox" style="width:62px;height:62px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:24px;">💊</div>
+        <div style="flex:1;">
+          <input type="file" id="peImgFile" accept="image/*" style="display:none;" onchange="handlePeImageUpload(this)">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-indigo" style="padding:5px 9px;font-size:11.5px;" onclick="document.getElementById('peImgFile').click()">📷 اختيار صورة (ضغط تلقائي)</button>
+            <button type="button" class="btn btn-soft" style="padding:5px 8px;font-size:11px;" onclick="clearPeImage()">مسح</button>
+          </div>
+          <div id="peImgStatusLbl" style="font-size:10.5px;color:#64748b;margin-top:4px;">أي حجم صورة يُصغّر تلقائياً لأقل من 16KB</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid #e2e8f0;padding-top:10px;">
+      <button type="button" class="btn btn-green" style="padding:8px 18px;" onclick="saveProductEditorForm(false)">💾 حفظ الصنف</button>
+      <button type="button" class="btn btn-blue" id="peSaveAndAddBtn" style="padding:8px 16px;" onclick="saveProductEditorForm(true)">💾 حفظ وإضافة صنف آخر</button>
+      <button type="button" class="btn btn-slate" onclick="closeModal('productEditorModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة الإضافة السريعة لعدة أصناف دفعة واحدة للشركة -->
+<div class="modal-bg" id="bulkAddProductsModal">
+  <div class="modal" style="max-width:1060px;">
+    <h3>
+      <span>➕➕ إضافة عدة أصناف دفعة واحدة للشركة</span>
+      <button class="btn btn-slate" onclick="closeModal('bulkAddProductsModal')">إغلاق</button>
+    </h3>
+    <div class="toolbar-row" style="margin-bottom:8px;">
+      <span class="pf-lbl">الشركة / الوكالة:</span>
+      <select id="baCompSel" class="select" style="width:220px;font-weight:800;"></select>
+      <button type="button" class="btn btn-blue" onclick="addBulkProductRows(5)">+ إضافة 5 أسطر</button>
+      <span style="font-size:11.5px;color:#64748b;">تنقّل بزر Enter بين الخانات — عند إدخال النت/العموم تتعطل نسبة الربح تلقائياً</span>
+    </div>
+    <div style="max-height:390px;overflow:auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;margin-bottom:10px;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:32px;">#</th>
+            <th>اسم الصنف *</th>
+            <th style="width:82px;">التكلفة</th>
+            <th style="width:74px;">العملة</th>
+            <th style="width:62px;">ربح %</th>
+            <th style="width:82px;">النت</th>
+            <th style="width:82px;">العموم</th>
+            <th style="width:74px;">العرض</th>
+            <th style="width:46px;text-align:center;">صافي؟</th>
+            <th style="width:74px;">الرصيد</th>
+            <th style="width:82px;">الصلاحية</th>
+          </tr>
+        </thead>
+        <tbody id="baRowsTbody"></tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" class="btn btn-green" style="padding:8px 20px;" onclick="saveBulkAddedProducts()">💾 حفظ جميع الأصناف دفعة واحدة</button>
+      <button type="button" class="btn btn-slate" onclick="closeModal('bulkAddProductsModal')">إلغاء</button>
     </div>
   </div>
 </div>
@@ -3917,11 +4108,11 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
       <!-- تطبيق الصيدلاني -->
       <div class="section-box" style="margin:0;border-top:3px solid #059669;">
-        <b style="font-size:14px;color:#065f46;display:block;margin-bottom:8px;">📱 تطبيق الصيدلاني (الإصدار المضمن: 7.6)</b>
+        <b style="font-size:14px;color:#065f46;display:block;margin-bottom:8px;">📱 تطبيق الصيدلاني (الإصدار المضمن: 7.7)</b>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">
           <div>
             <label class="pf-lbl">الإصدار المطلوب:</label>
-            <input id="auPharmVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="7.6" placeholder="7.6">
+            <input id="auPharmVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="7.7" placeholder="7.7">
           </div>
           <div style="display:flex;align-items:flex-end;">
             <label style="display:flex;align-items:center;gap:5px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:7px 9px;border-radius:8px;font-size:12px;font-weight:900;width:100%;cursor:pointer;">
@@ -3941,11 +4132,11 @@
 
       <!-- تطبيق المندوبين -->
       <div class="section-box" style="margin:0;border-top:3px solid #0284c7;">
-        <b style="font-size:14px;color:#0369a1;display:block;margin-bottom:8px;">🚚 تطبيق المندوبين (الإصدار المضمن: 23.4)</b>
+        <b style="font-size:14px;color:#0369a1;display:block;margin-bottom:8px;">🚚 تطبيق المندوبين (الإصدار المضمن: 23.5)</b>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">
           <div>
             <label class="pf-lbl">الإصدار المطلوب:</label>
-            <input id="auRepVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="23.4" placeholder="23.4">
+            <input id="auRepVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="23.5" placeholder="23.5">
           </div>
           <div style="display:flex;align-items:flex-end;">
             <label style="display:flex;align-items:center;gap:5px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:7px 9px;border-radius:8px;font-size:12px;font-weight:900;width:100%;cursor:pointer;">
@@ -11840,7 +12031,7 @@ updateLiveClock();
 const _origUpdateHomeV39 = updateHomeDashboardKPIs;
 updateHomeDashboardKPIs = function() {
   _origUpdateHomeV39();
-  const wh = db.settings?.warehouse_name || "مستودع SKINITY";
+  const wh = db.settings?.warehouse_name || "ISC للحلول البرمجية";
   const ht = document.getElementById("heroWhTitle");
   if (ht) ht.textContent = `${wh} — لوحة القيادة التنفيذية`;
 };
@@ -16553,7 +16744,7 @@ renderAll = function() {
   _origRenderAllV50();
 
   // Dynamic SKINITY / Warehouse branding sync (ISC appears ONLY in footer!)
-  const wh = (db.settings && db.settings.warehouse_name) ? db.settings.warehouse_name : "مستودع SKINITY";
+  const wh = (db.settings && db.settings.warehouse_name) ? db.settings.warehouse_name : "ISC للحلول البرمجية";
   const sbEl = document.getElementById("sidebarWhNameLbl"); if (sbEl) sbEl.textContent = wh;
   const htEl = document.getElementById("heroWhTitle"); if (htEl) htEl.textContent = `${wh} — لوحة القيادة التنفيذية`;
   const ltEl = document.getElementById("loginBrandTitle"); if (ltEl) ltEl.textContent = `${wh} — الإدارة السحابية`;
@@ -17161,7 +17352,7 @@ function renderRepsEvaluationTab() {
 function printRepsEvaluationPdf(size = "A4") {
   const { selM, rows } = computeRepsEvaluationData();
   const ps = getProgramSettings();
-  const wh = ps.invoiceCustomTitle || db.settings?.warehouse_name || "مستودع SKINITY";
+  const wh = ps.invoiceCustomTitle || db.settings?.warehouse_name || "ISC للحلول البرمجية";
   const logoH = (ps.showInvoiceLogo !== false && savedLogo) ? `<img src="${savedLogo}" style="max-height:48px;object-fit:contain;">` : "";
   const trs = rows.map((r, i) => `<tr>
     <td style="text-align:center;border:1px solid #cbd5e1;padding:5px;">${fmtInt(i + 1)}</td>
@@ -17487,6 +17678,433 @@ printDistributorCardDetailed = function(format, customObj = null) {
   if (ps.showInvoiceLogo === false) savedLogo = "";
   try { _origPrintDistSalV51(format, customObj); } finally { db.settings.warehouse_name = origWh; savedLogo = origLogo; }
 };
+
+
+// ==================== V52 ENGINE: ISC Core + Dynamic Warehouse Brand/Icon + Unified Product Editor + Bulk Add + Standalone Quotas + New Year Rollover + Western Digits ====================
+
+(function enforceWesternNumeralsAdmin() {
+  const apply = (root) => {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('input[type="number"]').forEach(el => {
+      if (el.getAttribute("lang") !== "en") el.setAttribute("lang", "en");
+      if (!el.getAttribute("dir")) el.setAttribute("dir", "ltr");
+    });
+  };
+  apply(document);
+  try {
+    const mo = new MutationObserver((muts) => {
+      muts.forEach(m => m.addedNodes.forEach(n => {
+        if (n.nodeType === 1) {
+          if (n.matches && n.matches('input[type="number"]')) { n.setAttribute("lang", "en"); if (!n.getAttribute("dir")) n.setAttribute("dir", "ltr"); }
+          else apply(n);
+        }
+      }));
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+})();
+
+function syncDynamicBrandAcrossAppAndDesktop() {
+  const wh = (db.settings && db.settings.warehouse_name && String(db.settings.warehouse_name).trim())
+    ? String(db.settings.warehouse_name).trim()
+    : "ISC للحلول البرمجية";
+  const hasLogo = Boolean(savedLogo && String(savedLogo).trim().startsWith("data:image"));
+
+  const box = document.getElementById("logoPreviewBox");
+  if (box) {
+    box.title = hasLogo ? `${wh} — اضغط لتغيير اللوغو` : "ISC للحلول البرمجية — اضغط لرفع لوغو المستودع";
+    box.onclick = () => document.getElementById("logoFileInput")?.click();
+    box.innerHTML = hasLogo
+      ? `<img src="${savedLogo}" alt="${escHtml(wh)}">`
+      : `<div class="isc-default-monogram"><span>ISC</span><small>ERP PRO</small></div>`;
+  }
+
+  const hl = document.getElementById("heroLogoWrap");
+  if (hl) {
+    hl.innerHTML = hasLogo
+      ? `<img src="${savedLogo}" alt="${escHtml(wh)}" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">`
+      : `<img src="./icon-512.png" alt="ISC" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">`;
+  }
+  const sbImg = document.getElementById("sidebarBrandLogoImg");
+  if (sbImg) sbImg.src = hasLogo ? savedLogo : "./icon-192.png";
+  const loginBox = document.getElementById("loginBrandLogoBox");
+  if (loginBox) {
+    loginBox.innerHTML = hasLogo
+      ? `<img src="${savedLogo}" alt="${escHtml(wh)}" style="width:100%;height:100%;object-fit:cover;border-radius:14px;">`
+      : `<img src="./icon-512.png" alt="ISC" style="width:100%;height:100%;object-fit:cover;border-radius:14px;">`;
+  }
+
+  const t1 = document.getElementById("whTitleLbl"); if (t1) t1.textContent = wh;
+  const sbLbl = document.getElementById("sidebarWhNameLbl"); if (sbLbl) sbLbl.textContent = wh;
+  const hLbl = document.getElementById("heroWhTitle"); if (hLbl) hLbl.textContent = `${wh} — لوحة القيادة التنفيذية`;
+  const lLbl = document.getElementById("loginBrandTitle"); if (lLbl) lLbl.textContent = `${wh} — الإدارة السحابية`;
+  document.title = `${wh} — ISC للحلول البرمجية`;
+
+  try {
+    let fav = document.querySelector('link[rel="icon"]');
+    if (!fav) { fav = document.createElement("link"); fav.rel = "icon"; document.head.appendChild(fav); }
+    fav.href = hasLogo ? savedLogo : "./icon-192.png";
+    let apl = document.querySelector('link[rel="apple-touch-icon"]');
+    if (!apl) { apl = document.createElement("link"); apl.rel = "apple-touch-icon"; document.head.appendChild(apl); }
+    apl.href = hasLogo ? savedLogo : "./icon-180.png";
+  } catch (e) {}
+
+  try {
+    if (window.chrome && window.chrome.webview) {
+      window.chrome.webview.postMessage(JSON.stringify({
+        cmd: "UPDATE_BRAND",
+        warehouse_name: wh,
+        warehouse_logo: hasLogo ? savedLogo : ""
+      }));
+    }
+  } catch (e) {}
+}
+
+renderLogo = function() {
+  syncDynamicBrandAcrossAppAndDesktop();
+};
+
+const _origRenderAllV52 = renderAll;
+renderAll = function() {
+  _origRenderAllV52();
+  syncDynamicBrandAcrossAppAndDesktop();
+};
+setTimeout(syncDynamicBrandAcrossAppAndDesktop, 120);
+
+let peDraftImageUrl = "";
+
+function populatePeCompanySelect(targetElId, preferredComp = "") {
+  const sel = document.getElementById(targetElId);
+  if (!sel) return;
+  const ents = getAllEntitiesList();
+  sel.innerHTML = ents.length > 0
+    ? ents.map(e => `<option value="${escHtml(e.name)}">${escHtml(e.name)} (${escHtml(e.entity_type)})</option>`).join("")
+    : `<option value="عام">عام</option>`;
+  const pref = preferredComp || document.getElementById("pqCompanySelect")?.value || "";
+  if (pref && [...sel.options].some(o => o.value === pref)) sel.value = pref;
+}
+
+function togglePeNetOnlyUI() {
+  const isNet = Boolean(document.getElementById("peNetOnly")?.checked);
+  const offEl = document.getElementById("peOfferText");
+  if (offEl) {
+    offEl.disabled = isNet;
+    offEl.style.background = isNet ? "#f1f5f9" : "#fff";
+    if (isNet) { offEl.value = ""; offEl.placeholder = "💎 على الصافي (بدون عروض)"; }
+    else { offEl.placeholder = "مثال: 10+1"; }
+  }
+}
+
+function recalcProductEditorSmart() {
+  const curr = document.getElementById("peCostCurr")?.value || "SYP";
+  const rate = Math.max(1, Number(db.settings?.usd_rate || 150));
+  const costOrig = Math.max(0, Number(document.getElementById("peCostOrig")?.value || 0));
+  const costSyp = curr === "USD" ? Math.round(costOrig * rate) : Math.round(costOrig);
+  const csLbl = document.getElementById("peCostSypLbl");
+  if (csLbl) csLbl.value = fmtInt(costSyp);
+
+  const netV = Math.max(0, Number(document.getElementById("peNetPrice")?.value || 0));
+  const pubV = Math.max(0, Number(document.getElementById("pePubPrice")?.value || 0));
+  const marEl = document.getElementById("peMargin");
+  if (marEl) {
+    const disableMar = (netV > 0 || pubV > 0);
+    marEl.disabled = disableMar;
+    marEl.style.background = disableMar ? "#f1f5f9" : "#f0f9ff";
+    marEl.style.color = disableMar ? "#94a3b8" : "#0f172a";
+  }
+  const usdChk = document.getElementById("peUsdLinked");
+  if (usdChk && curr === "USD" && !usdChk.dataset.userTouched) usdChk.checked = true;
+}
+
+function renderPeImagePreview() {
+  const box = document.getElementById("peImgPreviewBox");
+  const lbl = document.getElementById("peImgStatusLbl");
+  if (!box) return;
+  if (peDraftImageUrl) {
+    box.innerHTML = `<img src="${peDraftImageUrl}" style="width:100%;height:100%;object-fit:cover;">`;
+    if (lbl) lbl.textContent = `✅ الصورة جاهزة (${Math.round((peDraftImageUrl.length * 0.75) / 1024)} KB مضغوطة)`;
+  } else {
+    box.innerHTML = `💊`;
+    if (lbl) lbl.textContent = `أي حجم صورة يُصغّر تلقائياً لأقل من 16KB`;
+  }
+}
+
+function handlePeImageUpload(inp) {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  compressAnyImageForSheet(f, (dataUrl, kb) => {
+    peDraftImageUrl = dataUrl;
+    renderPeImagePreview();
+    showToast(`✅ تم ضغط الصورة تلقائياً إلى ${kb} KB`);
+  });
+  inp.value = "";
+}
+
+function clearPeImage() {
+  peDraftImageUrl = "";
+  renderPeImagePreview();
+}
+
+function openProductEditorModal(editIndex = -1) {
+  const curComp = document.getElementById("pqCompanySelect")?.value || "";
+  populatePeCompanySelect("peCompSel", curComp);
+  const fq = normAr(document.getElementById("pqFastSearchInp")?.value || "");
+  const items = (curComp ? (db.products || []).filter(p => normAr(p.company_name) === normAr(curComp)) : (db.products || []))
+    .filter(p => !fq || normAr((p.item_name || "") + " " + (p.company_name || "") + " " + (p.offer_text || "")).includes(fq));
+  const p = (editIndex >= 0 && items[editIndex]) ? items[editIndex] : null;
+
+  document.getElementById("peModalTitle").textContent = p ? `✏️ تعديل بطاقة الصنف: ${p.item_name}` : "➕ إضافة صنف جديد — بطاقة الصنف الكاملة";
+  document.getElementById("peOldComp").value = p ? String(p.company_name || "") : "";
+  document.getElementById("peOldItem").value = p ? String(p.item_name || "") : "";
+  if (p && p.company_name) populatePeCompanySelect("peCompSel", p.company_name);
+  document.getElementById("peItemName").value = p ? String(p.item_name || "") : "";
+  document.getElementById("peCostCurr").value = p ? (String(p.cost_currency || "SYP").toUpperCase() === "USD" ? "USD" : "SYP") : "SYP";
+  document.getElementById("peCostOrig").value = p ? (Number(p.cost_orig || p.cost_price || 0) || "") : "";
+  document.getElementById("peMargin").value = p ? (Number(p.profit_margin || 0) || "") : "";
+  document.getElementById("peNetPrice").value = p ? (Number(p.net_price || 0) || "") : "";
+  document.getElementById("pePubPrice").value = p ? (Number(p.public_price || 0) || "") : "";
+  document.getElementById("peStockQty").value = p ? Number(p.stock_qty || 0) : 0;
+  document.getElementById("peExpiry").value = p ? String(p.expiry_date || "") : "";
+  const isUsdL = p ? (p.is_usd_linked === true || String(p.is_usd_linked || "").toLowerCase() === "true") : false;
+  const usdChk = document.getElementById("peUsdLinked");
+  if (usdChk) { usdChk.checked = isUsdL; delete usdChk.dataset.userTouched; }
+  const isNet = p ? (p.is_net_only === true || String(p.is_net_only || "").toLowerCase() === "true") : false;
+  document.getElementById("peNetOnly").checked = isNet;
+  const isAct = p ? (p.is_active === undefined || p.is_active === "" || p.is_active === true || String(p.is_active).toLowerCase() === "true") : true;
+  document.getElementById("peIsActive").checked = isAct;
+  document.getElementById("peOfferText").value = p ? String(p.offer_text || "") : "";
+  peDraftImageUrl = p ? String(p.image_url || "") : "";
+
+  const btnAddAnother = document.getElementById("peSaveAndAddBtn");
+  if (btnAddAnother) btnAddAnother.style.display = p ? "none" : "inline-flex";
+
+  togglePeNetOnlyUI();
+  recalcProductEditorSmart();
+  renderPeImagePreview();
+  openModal("productEditorModal");
+  setTimeout(() => document.getElementById("peItemName")?.focus(), 80);
+}
+
+async function saveProductEditorForm(keepOpenForNext = false) {
+  const company_name = (document.getElementById("peCompSel")?.value || "").trim();
+  const item_name = (document.getElementById("peItemName")?.value || "").trim();
+  if (!company_name || !item_name) { alert("يرجى اختيار الشركة وإدخال اسم الصنف"); return; }
+
+  const payload = {
+    action: "admin_save_product",
+    old_company_name: document.getElementById("peOldComp").value || "",
+    old_item_name: document.getElementById("peOldItem").value || "",
+    company_name,
+    item_name,
+    cost_currency: document.getElementById("peCostCurr").value || "SYP",
+    cost_orig: Number(document.getElementById("peCostOrig").value || 0),
+    profit_margin: Number(document.getElementById("peMargin").value || 0),
+    net_price: Number(document.getElementById("peNetPrice").value || 0),
+    public_price: Number(document.getElementById("pePubPrice").value || 0),
+    stock_qty: Number(document.getElementById("peStockQty").value || 0),
+    expiry_date: (document.getElementById("peExpiry").value || "").trim(),
+    is_usd_linked: Boolean(document.getElementById("peUsdLinked").checked),
+    is_net_only: Boolean(document.getElementById("peNetOnly").checked),
+    is_active: Boolean(document.getElementById("peIsActive").checked),
+    offer_text: (document.getElementById("peOfferText").value || "").trim(),
+    image_url: peDraftImageUrl
+  };
+
+  showToast(`⏳ جاري حفظ الصنف [${item_name}]...`);
+  const res = await apiPost(payload);
+  if (res && res.ok) {
+    const extra = Number(res.notified_stock_alerts || 0) > 0 ? ` — 🔔 تم إعلام ${fmtInt(res.notified_stock_alerts)} صيدلية بتوفره!` : "";
+    showToast(`✅ تم ${res.mode === "updated" ? "تعديل" : "إضافة"} الصنف [${item_name}] بنجاح!` + extra);
+    await loadAllData(true);
+    populateEntitySelect(company_name);
+    onEntitySelectionChange();
+    if (keepOpenForNext) {
+      openProductEditorModal(-1);
+    } else {
+      closeModal("productEditorModal");
+    }
+  } else {
+    alert("تعذر الحفظ: " + (res?.message || "تأكد من تحديث السيرفر السحابي إلى V36"));
+  }
+}
+
+function openBulkAddProductsModal() {
+  populatePeCompanySelect("baCompSel", document.getElementById("pqCompanySelect")?.value || "");
+  const tb = document.getElementById("baRowsTbody");
+  if (tb) tb.innerHTML = "";
+  addBulkProductRows(6);
+  openModal("bulkAddProductsModal");
+  setTimeout(() => tb?.querySelector(".ba-item")?.focus(), 80);
+}
+
+function syncBaRowMargin(tr) {
+  const n = Number(tr.querySelector(".ba-net")?.value || 0);
+  const p = Number(tr.querySelector(".ba-pub")?.value || 0);
+  const m = tr.querySelector(".ba-mar");
+  if (m) { m.disabled = (n > 0 || p > 0); m.style.background = m.disabled ? "#f1f5f9" : "#f0f9ff"; }
+}
+
+function addBulkProductRows(cnt = 5) {
+  const tb = document.getElementById("baRowsTbody"); if (!tb) return;
+  for (let k = 0; k < cnt; k++) {
+    const idx = tb.children.length + 1;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td style="text-align:center;font-weight:800;">${idx}</td>
+      <td><input class="input ba-item" style="width:100%;" placeholder="اسم الصنف..."></td>
+      <td><input type="number" lang="en" dir="ltr" min="0" step="any" class="input ba-cost" style="width:100%;" placeholder="0"></td>
+      <td><select class="select ba-curr" style="width:100%;font-size:11px;"><option value="SYP">ل.س</option><option value="USD">$</option></select></td>
+      <td><input type="number" lang="en" dir="ltr" min="0" step="any" class="input ba-mar" style="width:100%;background:#f0f9ff;" placeholder="15"></td>
+      <td><input type="number" lang="en" dir="ltr" min="0" step="any" class="input ba-net" style="width:100%;" placeholder="0" oninput="syncBaRowMargin(this.closest('tr'))"></td>
+      <td><input type="number" lang="en" dir="ltr" min="0" step="any" class="input ba-pub" style="width:100%;" placeholder="0" oninput="syncBaRowMargin(this.closest('tr'))"></td>
+      <td><input class="input ba-off" style="width:100%;" placeholder="10+1"></td>
+      <td style="text-align:center;"><input type="checkbox" class="ba-netonly" onchange="const o=this.closest('tr').querySelector('.ba-off');if(o){o.disabled=this.checked;if(this.checked)o.value='';}"></td>
+      <td><input type="number" lang="en" dir="ltr" step="any" class="input ba-qty" style="width:100%;" value="0"></td>
+      <td><input class="input ba-exp" dir="ltr" style="width:100%;text-align:center;" placeholder="2028-12"></td>
+    `;
+    tb.appendChild(tr);
+  }
+}
+
+document.addEventListener("keydown", (ev) => {
+  if (ev.key !== "Enter") return;
+  const modal = ev.target?.closest("#bulkAddProductsModal, #productEditorModal");
+  if (!modal || !modal.classList.contains("open")) return;
+  if (ev.target.tagName === "BUTTON" || ev.target.tagName === "TEXTAREA") return;
+  const focusables = [...modal.querySelectorAll('input:not([type="hidden"]):not([disabled]):not([readonly]), select:not([disabled])')];
+  const idx = focusables.indexOf(ev.target);
+  if (idx >= 0 && idx < focusables.length - 1) {
+    ev.preventDefault();
+    const nxt = focusables[idx + 1];
+    nxt.focus();
+    if (typeof nxt.select === "function") nxt.select();
+  }
+});
+
+async function saveBulkAddedProducts() {
+  const company_name = (document.getElementById("baCompSel")?.value || "").trim();
+  if (!company_name) { alert("اختر الشركة أولاً"); return; }
+  const items = [];
+  [...document.querySelectorAll("#baRowsTbody tr")].forEach(tr => {
+    const item_name = (tr.querySelector(".ba-item")?.value || "").trim();
+    if (!item_name) return;
+    const cost_currency = tr.querySelector(".ba-curr")?.value || "SYP";
+    items.push({
+      company_name,
+      item_name,
+      cost_orig: Number(tr.querySelector(".ba-cost")?.value || 0),
+      cost_currency,
+      profit_margin: Number(tr.querySelector(".ba-mar")?.value || 0),
+      net_price: Number(tr.querySelector(".ba-net")?.value || 0),
+      public_price: Number(tr.querySelector(".ba-pub")?.value || 0),
+      offer_text: (tr.querySelector(".ba-off")?.value || "").trim(),
+      is_net_only: Boolean(tr.querySelector(".ba-netonly")?.checked),
+      stock_qty: Number(tr.querySelector(".ba-qty")?.value || 0),
+      expiry_date: (tr.querySelector(".ba-exp")?.value || "").trim(),
+      is_usd_linked: (cost_currency === "USD")
+    });
+  });
+  if (items.length === 0) { alert("أدخل صنفاً واحداً على الأقل"); return; }
+  showToast(`⏳ جاري حفظ ${fmtInt(items.length)} أصناف للشركة [${company_name}]...`);
+  const res = await apiPost({ action: "admin_import_products", company_name, items });
+  if (res && res.ok) {
+    showToast(`✅ تمت إضافة/تحديث ${fmtInt(res.count)} صنف بنجاح!`);
+    closeModal("bulkAddProductsModal");
+    await loadAllData(true);
+    populateEntitySelect(company_name);
+    onEntitySelectionChange();
+  }
+}
+
+const _origOnEntitySelV52 = onEntitySelectionChange;
+onEntitySelectionChange = function() {
+  _origOnEntitySelV52();
+  const company = document.getElementById("pqCompanySelect")?.value || "";
+  const fq = normAr(document.getElementById("pqFastSearchInp")?.value || "");
+  const items = (company ? (db.products || []).filter(p => normAr(p.company_name) === normAr(company)) : (db.products || []))
+    .filter(p => !fq || normAr((p.item_name || "") + " " + (p.company_name || "") + " " + (p.offer_text || "")).includes(fq));
+  const trs = [...document.querySelectorAll("#entityItemsTbody tr")];
+  items.forEach((p, i) => {
+    const tr = trs[i]; if (!tr) return;
+    const nameTd = tr.children[1];
+    if (nameTd && !nameTd.querySelector(".pq-sub-meta")) {
+      const metaParts = [];
+      if (Number(p.cost_price || 0) > 0) metaParts.push(`تكلفة: ${fmtInt(p.cost_price)}`);
+      if (p.expiry_date) metaParts.push(`صلاحية: ${escHtml(p.expiry_date)}`);
+      if (p.is_usd_linked === true || String(p.is_usd_linked || "").toLowerCase() === "true") metaParts.push("💵$");
+      if (metaParts.length > 0) {
+        const sub = document.createElement("div");
+        sub.className = "pq-sub-meta";
+        sub.style.cssText = "font-size:10.5px;color:#64748b;margin-top:2px;font-weight:700;";
+        sub.textContent = metaParts.join(" • ");
+        nameTd.appendChild(sub);
+      }
+    }
+    const actTd = tr.lastElementChild;
+    if (actTd && !actTd.querySelector(".pq-full-edit-btn")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-blue pq-full-edit-btn";
+      btn.style.cssText = "padding:4px 7px;font-size:11px;margin-left:3px;";
+      btn.textContent = "✏️ تعديل";
+      btn.title = "تعديل كامل معلومات الصنف (الاسم، التكلفة، الصلاحية، الصورة، صافي...)";
+      btn.onclick = () => openProductEditorModal(i);
+      const wrapDiv = actTd.querySelector("div") || actTd;
+      wrapDiv.insertBefore(btn, wrapDiv.firstChild);
+    }
+  });
+};
+
+function openStandaloneQuotasModal() {
+  const sel = document.getElementById("qStandaloneCompSel");
+  if (sel) {
+    const ents = getAllEntitiesList();
+    sel.innerHTML = `<option value="ALL">🌐 كل الشركات والوكالات</option>` +
+      ents.map(e => `<option value="${escHtml(e.name)}">${escHtml(e.name)} (${escHtml(e.entity_type)})</option>`).join("");
+  }
+  onStandaloneQuotaCompChange();
+  openModal("quotasStandaloneModal");
+}
+
+function onStandaloneQuotaCompChange() {
+  const comp = document.getElementById("qStandaloneCompSel")?.value || "ALL";
+  const itemSel = document.getElementById("pqItemSelect");
+  if (!itemSel) return;
+  const prods = (db.products || []).filter(p => comp === "ALL" || normAr(p.company_name) === normAr(comp));
+  itemSel.innerHTML = prods.length > 0
+    ? prods.map(p => `<option value="${escHtml(p.company_name)}||${escHtml(p.item_name)}">${escHtml(p.company_name)} — ${escHtml(p.item_name)} (رصيد: ${fmtInt(p.stock_qty || 0)})</option>`).join("")
+    : `<option value="">— لا توجد أصناف في هذه الشركة —</option>`;
+  renderQuotaAllocationRows();
+}
+
+async function triggerNewYearRollover() {
+  const curYear = String(new Date().getFullYear());
+  const targetYear = prompt(
+    `🗓️ إقفال السنة المالية وبدء عام جديد (تصفير أرقام الفواتير والزيارات):\n\n` +
+    `ما الذي سيحدث بأمان تام؟\n` +
+    `✅ 1. أخذ نسخة أرشيف كاملة للسنة السابقة في Google Drive.\n` +
+    `✅ 2. الاحتفاظ بـ 100% من الشركات والأصناف والكميات والأسعار والصور والمندوبين والصيدليات والإعدادات.\n` +
+    `✅ 3. ترحيل الرصيد الختامي الدقيق لكل صيدلية ومورد ورصيد الصندوق كأرصدة مدوّرة للعام الجديد.\n` +
+    `🔄 4. إعادة ترقيم الفواتير والسندات والمشتريات لتبدأ من الرقم (1) وتصفير الزيارات والتفعيل للعام الجديد.\n\n` +
+    `أدخل رقم السنة الجديدة (4 أرقام):`,
+    curYear
+  );
+  if (!targetYear || !/^\d{4}$/.test(targetYear.trim())) return;
+  if (!confirm(`⚠️ تأكيد نهائي:\nهل أنت متأكد من إقفال السنة السابقة وبدء عام [${targetYear.trim()}] الجديد الآن؟`)) return;
+  showToast(`⏳ جاري أرشفة السنة السابقة وترحيل الأرصدة لعام ${targetYear.trim()}...`);
+  const res = await apiPost({ action: "admin_rollover_new_year", target_year: targetYear.trim() });
+  if (res && res.ok) {
+    alert(
+      `✅ تم بدء السنة المالية الجديدة [${res.target_year}] بنجاح!\n` +
+      `• تم ترحيل أرصدة ${fmtInt(res.carried_pharmacies)} صيدلية و ${fmtInt(res.carried_suppliers)} مورد.\n` +
+      `• رصيد الصندوق المدوّر: ${fmtInt(res.carried_cash)} ل.س جديدة.\n` +
+      `• أرقام الفواتير والسندات تبدأ الآن من الرقم #1، وكافة الشركات والأصناف محفوظة بالكامل.`
+    );
+    await loadAllData(true);
+    jumpToActiveCloudMonth();
+  } else {
+    alert("تعذر التنفيذ: " + (res?.message || "تأكد من تحديث السيرفر السحابي إلى V36"));
+  }
+}
 
 </script>
 </body>

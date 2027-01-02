@@ -1,8 +1,8 @@
 {
   "id": "/ISC-Talab/admin.html",
-  "name": "SKINITY — لوحة الإدارة السحابية",
-  "short_name": "إدارة SKINITY",
-  "description": "لوحة الإدارة المحاسبية والمستودعية لمستودع SKINITY — تطوير شركة ISC للحلول البرمجية",
+  "name": "ISC للحلول البرمجية — لوحة الإدارة السحابية",
+  "short_name": "إدارة ISC",
+  "description": "النظام المحاسبي والمستودعي السحابي الشامل — ISC للحلول البرمجية",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "https://saadeldeinisc-ai.github.io/ISC-Talab/admin.html",
@@ -13,8 +13,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#0a1c34",
-  "theme_color": "#0a1c34",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
   "icons": [
     {
       "src": "./icon-180.png",

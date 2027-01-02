@@ -1,8 +1,8 @@
 {
   "id": "/ISC-Talab/index.html",
-  "name": "SKINITY — تطبيق المندوبين والزيارات",
-  "short_name": "SKINITY مندوب",
-  "description": "تطبيق المندوبين والزيارات اليومية والطلبيات لمستودع SKINITY — تطوير شركة ISC للحلول البرمجية",
+  "name": "ISC للحلول البرمجية — تطبيق المندوبين",
+  "short_name": "ISC مندوب",
+  "description": "نظام الزيارات اليومية والطلبيات للمندوبين — ISC للحلول البرمجية",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "https://saadeldeinisc-ai.github.io/ISC-Talab/index.html",
@@ -13,8 +13,8 @@
     "minimal-ui"
   ],
   "orientation": "portrait",
-  "background_color": "#0a1c34",
-  "theme_color": "#0a1c34",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
   "icons": [
     {
       "src": "./icon-180.png",

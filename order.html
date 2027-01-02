@@ -8,13 +8,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="SKINITY">
+<meta name="apple-mobile-web-app-title" content="ISC للطلبات">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1120">
 <link rel="manifest" href="./manifest-order.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<title>مستودع SKINITY — بوابة الصيدلي للطلبات المباشرة</title>
+<title>ISC للحلول البرمجية — بوابة الصيدلي للطلبات المباشرة</title>
 <style>
   :root {
     --primary: #0b1120;
@@ -518,9 +518,9 @@
 <!-- شاشة الترحيب الفاخرة بشعار المستودع (V7.5) -->
 <div class="welcome-splash" id="welcomeSplashScreen">
   <div class="ws-logo-ring" id="wsLogoBox">
-    <img src="./icon-512.png" alt="SKINITY" onerror="this.style.display='none'">
+    <img src="./icon-512.png" alt="ISC" onerror="this.style.display='none'">
   </div>
-  <div class="ws-title" id="wsWhTitle">مستودع SKINITY</div>
+  <div class="ws-title" id="wsWhTitle">ISC للحلول البرمجية</div>
   <div class="ws-sub">نرتقي بصيدليتك — بوابة الطلبات المباشرة، العروض الحصرية، وتتبع الطلبيات وبطاقة الولاء</div>
   <button class="ws-enter-btn" onclick="dismissWelcomeSplash()">✨ الدخول إلى بوابة الطلبات</button>
   <div class="ws-footer">تطوير شركة ISC للحلول البرمجية</div>
@@ -530,9 +530,9 @@
 <header class="app-header">
   <div class="hd-top">
     <div class="hd-brand">
-      <div class="hd-logo" id="hdLogoBox">✨</div>
+      <div class="hd-logo" id="hdLogoBox"><img src="./icon-192.png" alt="ISC" style="width:100%;height:100%;object-fit:cover;border-radius:10px;"></div>
       <div style="min-width:0;">
-        <div class="hd-title" id="hdWhName">مستودع SKINITY</div>
+        <div class="hd-title" id="hdWhName">بوابة الصيدلي للطلبات</div>
         <div class="hd-sub"><span id="hdPharmLbl">جاري التحميل...</span><span class="live-sync-pill" id="liveSyncPill"><span class="live-dot"></span>مباشر</span></div>
       </div>
     </div>
@@ -756,7 +756,7 @@
 <script>
 const API_URL = ((window.SKINITY_CONFIG && window.SKINITY_CONFIG.API_URL) || window.ISC_API_URL || "https://script.google.com/macros/s/AKfycbxXX-qw_H4-hb4zmgDQ5uca_r2JXRA0z-w-ft6g59msv8DYcDo1LIzjtihgG-keDBy_/exec").trim();
 let profile = JSON.parse(localStorage.getItem("ISC_PHARM_PROFILE_V4") || localStorage.getItem("ISC_PHARM_PROFILE") || "null") || { pharmacy_name: "", region_name: "", address: "", phone: "" };
-let catalog = { warehouse_name: "مستودع SKINITY", warehouse_logo: "", warehouse_phone: "", companies: [], products: [], balance: 0, rep_name: "", orders: [], notifications: [], discounts: [], app_orders_this_month: 0, total_saved: 0, loyalty_config: null, loyalty_card: null, completed_cards_count: 0 };
+let catalog = { warehouse_name: "ISC للحلول البرمجية", warehouse_logo: "", warehouse_phone: "", companies: [], products: [], balance: 0, rep_name: "", orders: [], notifications: [], discounts: [], app_orders_this_month: 0, total_saved: 0, loyalty_config: null, loyalty_card: null, completed_cards_count: 0 };
 let cart = JSON.parse(localStorage.getItem("ISC_PHARM_CART_V4") || "{}");
 let activeCompany = "";
 let viewMode = localStorage.getItem("ISC_PHARM_VIEW_MODE") || "grid";
@@ -866,11 +866,11 @@ function getDirectItemDiscount(pr) {
 }
 
 function renderAll() {
-  document.getElementById("hdWhName").textContent = catalog.warehouse_name || "مستودع SKINITY";
+  document.getElementById("hdWhName").textContent = catalog.warehouse_name || "ISC للحلول البرمجية";
   document.getElementById("hdPharmLbl").textContent = `🏥 ${profile.pharmacy_name}${catalog.region_name ? ' • ' + catalog.region_name : ''}`;
   const lBox = document.getElementById("hdLogoBox");
   if (catalog.warehouse_logo) lBox.innerHTML = `<img src="${esc(catalog.warehouse_logo)}" alt="logo">`;
-  else lBox.innerHTML = `<img src="./icon-192.png" alt="SKINITY" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" onerror="this.remove()">`;
+  else lBox.innerHTML = `<img src="./icon-192.png" alt="ISC" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" onerror="this.remove()">`;
 
   document.getElementById("stBalance").textContent = fmtInt(catalog.balance || 0);
   document.getElementById("stSaved").textContent = fmtInt(catalog.total_saved || 0);
@@ -1282,7 +1282,7 @@ function renderLoyaltyTab() {
   const wrap = document.getElementById("loyaltyContainer");
   const cfg = catalog.loyalty_config || { program_name: "برنامج الولاء والشراكة الموثوقة", required_orders: 5, min_order_value: 200000, target_total_value: 1000000, duration_days: 30, reward_text: "حسم أو هدية خاصة" };
   const card = catalog.loyalty_card;
-  const wh = catalog.warehouse_name || "مستودع SKINITY";
+  const wh = catalog.warehouse_name || "ISC للحلول البرمجية";
 
   const rulesHtml = `<div class="box-card" style="border-right:4px solid #d4af37;">
     <div style="font-size:14.5px;font-weight:900;margin-bottom:8px;">📜 تعليمات وشروط ${esc(cfg.program_name)}</div>
@@ -1320,7 +1320,7 @@ function renderLoyaltyTab() {
     if (st) {
       const sealInner = catalog.warehouse_logo
         ? `<img src="${esc(catalog.warehouse_logo)}" class="st-logo" alt="ختم">`
-        : `<div class="st-seal">SKINITY ✓</div>`;
+        : `<div class="st-seal">ISC ✓</div>`;
       slotsHtml += `<div class="stamp-slot stamped">${sealInner}<div class="st-date">${esc(String(st.date || '').slice(5,10))}</div></div>`;
     } else {
       slotsHtml += `<div class="stamp-slot"><span style="font-size:17px;font-weight:900;opacity:0.45;">${i + 1}</span><span style="font-size:9px;opacity:0.65;">ختم ${i + 1}</span></div>`;
@@ -1388,7 +1388,7 @@ function downloadLoyaltyCardPdf() {
   const card = catalog.loyalty_card;
   const cfg = catalog.loyalty_config || {};
   if (!card) return;
-  const wh = catalog.warehouse_name || "مستودع SKINITY";
+  const wh = catalog.warehouse_name || "ISC للحلول البرمجية";
   const reqOrd = Math.max(1, Number(cfg.required_orders || 5));
   const stamps = card.stamps || [];
   let slots = "";
@@ -1396,7 +1396,7 @@ function downloadLoyaltyCardPdf() {
     const st = stamps[i];
     const seal = catalog.warehouse_logo
       ? `<img src="${esc(catalog.warehouse_logo)}" style="width:52px;height:52px;object-fit:contain;border-radius:50%;">`
-      : `<div style="width:52px;height:52px;border-radius:50%;background:#0b1120;color:#fde047;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;">SKINITY ✓</div>`;
+      : `<div style="width:52px;height:52px;border-radius:50%;background:#0b1120;color:#fde047;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;">ISC ✓</div>`;
     slots += `<div style="width:94px;height:94px;border-radius:50%;border:2.5px solid #d4af37;background:#fefce8;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;">
       ${seal}
       <div style="font-size:9px;font-weight:900;color:#0f172a;margin-top:2px;direction:ltr;">${st ? esc(st.date) : ''}</div>
@@ -1532,7 +1532,7 @@ if (profile.pharmacy_name) loadCatalog(false);
 else openProfileModal();
 
 // ==================== V5 Live-APK Engine: Zero-Cache Updates + Auto Live Sync + Flash Offer Popup + WebView-Safe Loyalty Export ====================
-const APP_VERSION = "7.6";
+const APP_VERSION = "7.7";
 let pendingFlashOfferNotif = null;
 
 function compareSemVer(a, b) {
@@ -1684,7 +1684,7 @@ function drawLoyaltyCardOnCanvas() {
   ctx.textAlign = "right";
   ctx.fillStyle = "#fde047";
   ctx.font = "bold 30px Segoe UI, Tahoma, Arial";
-  ctx.fillText(catalog.warehouse_name || "مستودع SKINITY", W - 52, 78);
+  ctx.fillText(catalog.warehouse_name || "ISC للحلول البرمجية", W - 52, 78);
   ctx.fillStyle = "#93c5fd";
   ctx.font = "bold 21px Segoe UI, Tahoma, Arial";
   ctx.fillText("🏅 " + (cfg.program_name || "بطاقة الولاء والشراكة الموثوقة"), W - 52, 114);
@@ -1739,7 +1739,7 @@ function drawLoyaltyCardOnCanvas() {
           ctx.fillStyle = "#0b1120";
           ctx.textAlign = "center";
           ctx.font = "bold 20px Segoe UI, Arial";
-          ctx.fillText("SKINITY ✓", cx, y - 2);
+          ctx.fillText("ISC ✓", cx, y - 2);
         }
         ctx.fillStyle = "#0f172a";
         ctx.textAlign = "center";
@@ -2624,25 +2624,97 @@ function dismissWelcomeSplash() {
   try { sessionStorage.setItem("SKINITY_SPLASH_SEEN", "1"); } catch (e) {}
 }
 
-function hydrateWelcomeSplashBrand() {
-  const whName = (catalog && catalog.warehouse_name) || localStorage.getItem("SKINITY_CACHED_WH_NAME") || "مستودع SKINITY";
-  const whLogo = (catalog && catalog.warehouse_logo) || localStorage.getItem("SKINITY_CACHED_WH_LOGO") || "";
-  if (catalog && catalog.warehouse_name) {
-    try { localStorage.setItem("SKINITY_CACHED_WH_NAME", catalog.warehouse_name); } catch(e){}
+
+function applyDynamicAppBranding(whName, logoDataUrl, startPage) {
+  const cleanName = String(whName || "").trim() || "ISC للحلول البرمجية";
+  const cleanLogo = String(logoDataUrl || "").trim();
+  if (cleanName) document.title = cleanName + " — ISC";
+
+  // 1) Dynamic Favicon & Apple Touch Icon
+  const iconHref = cleanLogo || "./icon-192.png";
+  const appleHref = cleanLogo || "./icon-180.png";
+  let fav = document.querySelector('link[rel="icon"]');
+  if (!fav) { fav = document.createElement("link"); fav.rel = "icon"; document.head.appendChild(fav); }
+  fav.href = iconHref;
+  let apl = document.querySelector('link[rel="apple-touch-icon"]');
+  if (!apl) { apl = document.createElement("link"); apl.rel = "apple-touch-icon"; document.head.appendChild(apl); }
+  apl.href = appleHref;
+
+  // 2) Dynamic PWA Manifest (when a warehouse logo is configured)
+  if (cleanLogo) {
+    try {
+      const mLink = document.querySelector('link[rel="manifest"]');
+      if (mLink) {
+        const baseUrl = window.location.href.split("?")[0].split("#")[0];
+        const dynManifest = {
+          name: cleanName,
+          short_name: cleanName.slice(0, 14),
+          lang: "ar", dir: "rtl",
+          start_url: baseUrl,
+          display: "standalone",
+          background_color: "#0b1120",
+          theme_color: "#0b1120",
+          icons: [
+            { src: cleanLogo, sizes: "192x192", type: "image/png", purpose: "any" },
+            { src: cleanLogo, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(dynManifest)], { type: "application/manifest+json" });
+        if (window._dynManifestBlobUrl) URL.revokeObjectURL(window._dynManifestBlobUrl);
+        window._dynManifestBlobUrl = URL.createObjectURL(blob);
+        mLink.href = window._dynManifestBlobUrl;
+      }
+    } catch (e) {}
   }
-  if (catalog && catalog.warehouse_logo) {
-    try { localStorage.setItem("SKINITY_CACHED_WH_LOGO", catalog.warehouse_logo); } catch(e){}
+}
+
+(function enforceWesternDigitsGlobal() {
+  const fixNums = (root) => {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('input[type="number"]').forEach(el => {
+      if (el.getAttribute("lang") !== "en") el.setAttribute("lang", "en");
+      if (!el.getAttribute("dir")) el.setAttribute("dir", "ltr");
+    });
+  };
+  fixNums(document);
+  try {
+    const mo = new MutationObserver((muts) => {
+      muts.forEach(m => m.addedNodes.forEach(n => {
+        if (n.nodeType === 1) {
+          if (n.matches && n.matches('input[type="number"]')) { n.setAttribute("lang", "en"); if (!n.getAttribute("dir")) n.setAttribute("dir", "ltr"); }
+          else fixNums(n);
+        }
+      }));
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+})();
+
+function hydrateWelcomeSplashBrand() {
+  const hasSrv = Boolean(catalog && catalog.ok);
+  const whName = (hasSrv && catalog.warehouse_name) ? catalog.warehouse_name : (localStorage.getItem("ISC_CACHED_WH_NAME") || "ISC للحلول البرمجية");
+  const whLogo = hasSrv ? String(catalog.warehouse_logo || "") : (localStorage.getItem("ISC_CACHED_WH_LOGO") || "");
+  if (hasSrv) {
+    try {
+      localStorage.setItem("ISC_CACHED_WH_NAME", whName);
+      localStorage.setItem("ISC_CACHED_WH_LOGO", whLogo);
+    } catch (e) {}
   }
   const tEl = document.getElementById("wsWhTitle");
   if (tEl) tEl.textContent = whName;
   const lb = document.getElementById("wsLogoBox");
-  if (lb && whLogo) {
-    lb.innerHTML = `<img src="${esc(whLogo)}" alt="${esc(whName)}">`;
+  if (lb) {
+    lb.innerHTML = whLogo
+      ? `<img src="${esc(whLogo)}" alt="${esc(whName)}" style="width:100%;height:100%;object-fit:contain;border-radius:16px;">`
+      : `<img src="./icon-512.png" alt="ISC" style="width:100%;height:100%;object-fit:contain;border-radius:16px;">`;
   }
   const hdLogo = document.getElementById("hdLogoBox");
-  if (hdLogo && !whLogo) {
-    hdLogo.innerHTML = `<img src="./icon-192.png" alt="SKINITY" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" onerror="this.remove()">`;
+  if (hdLogo) {
+    hdLogo.innerHTML = whLogo
+      ? `<img src="${esc(whLogo)}" alt="${esc(whName)}" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">`
+      : `<img src="./icon-192.png" alt="ISC" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">`;
   }
+  applyDynamicAppBranding(whName, whLogo, "order.html");
 }
 
 (function initSplashState(){

@@ -1,8 +1,8 @@
 {
   "id": "/ISC-Talab/order.html",
-  "name": "SKINITY — بوابة الصيدلي للطلبات المباشرة",
-  "short_name": "SKINITY",
-  "description": "تطبيق الصيدلاني للطلبات المباشرة والعروض وبطاقة الولاء لمستودع SKINITY — تطوير شركة ISC للحلول البرمجية",
+  "name": "ISC للحلول البرمجية — بوابة الصيدلي للطلبات",
+  "short_name": "ISC للطلبات",
+  "description": "تطبيق الصيدلاني للطلبات المباشرة والعروض وبطاقة الولاء — ISC للحلول البرمجية",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "https://saadeldeinisc-ai.github.io/ISC-Talab/order.html",
@@ -13,8 +13,8 @@
     "minimal-ui"
   ],
   "orientation": "portrait",
-  "background_color": "#0a1c34",
-  "theme_color": "#0a1c34",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
   "icons": [
     {
       "src": "./icon-180.png",

@@ -7,13 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="SKINITY">
-<meta name="application-name" content="SKINITY الزيارات">
+<meta name="apple-mobile-web-app-title" content="ISC الزيارات">
+<meta name="application-name" content="ISC الزيارات">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
-<title>SKINITY — تطبيق المندوبين</title>
+<title>ISC للحلول البرمجية — تطبيق المندوبين</title>
 <style>
   :root {
     --navy: #0f172a; --slate: #1e293b; --bg: #f1f5f9; --card: #ffffff;
@@ -246,8 +246,8 @@
 
 <div class="login-screen" id="loginScreen">
   <div class="login-box">
-    <img src="./icon-192.png" class="app-icon-img" alt="الزيارات اليومية">
-    <div class="login-title" style="color:#0a1c34;margin-bottom:2px;">مستودع SKINITY</div>
+    <img src="./icon-192.png" id="repLoginLogoImg" class="app-icon-img" alt="ISC">
+    <div class="login-title" id="repLoginBrandTitle" style="color:#0a1c34;margin-bottom:2px;">ISC للحلول البرمجية</div>
     <div class="login-sub">نظام الزيارات اليومية — تفعيل الموبايل والمزامنة</div>
     <input type="text" id="inpRepName" class="l-input" placeholder="اسم المندوب">
     <input type="password" id="inpRepPass" class="l-input" placeholder="كلمة مرور المندوب">
@@ -264,8 +264,8 @@
     <div class="topbar-row">
       <div style="display:flex;flex-direction:column;gap:2px;">
         <div style="display:flex;align-items:center;gap:6px;">
-          <span id="repHeaderLogoWrap" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#0a1c34;overflow:hidden;border:1px solid #86B4ED;"><img src="./icon-192.png" alt="SKINITY" style="width:100%;height:100%;object-fit:cover;"></span>
-          <span class="wh-title" id="repBrandMainTitle" style="font-size:15px;">مستودع SKINITY</span>
+          <span id="repHeaderLogoWrap" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#0a1c34;overflow:hidden;border:1px solid #86B4ED;"><img src="./icon-192.png" alt="ISC" style="width:100%;height:100%;object-fit:cover;"></span>
+          <span class="wh-title" id="repBrandMainTitle" style="font-size:15px;">ISC للحلول البرمجية</span>
         </div>
         <div id="whName" style="font-size:12px;color:#38bdf8;font-weight:700;"></div>
       </div>
@@ -1150,7 +1150,7 @@ function generateReceiptCanvasImage(info) {
   ctx.textAlign = "center";
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 34px Tahoma, Arial, sans-serif";
-  ctx.fillText(info.warehouseName || "مستودع SKINITY", cv.width / 2, 74);
+  ctx.fillText(info.warehouseName || "ISC للحلول البرمجية", cv.width / 2, 74);
 
   ctx.fillStyle = "#38bdf8";
   ctx.font = "bold 24px Tahoma, Arial, sans-serif";
@@ -1268,7 +1268,7 @@ async function confirmSavePayment() {
     : (state.nextPaymentId || 1);
 
   lastReceiptDataUrl = generateReceiptCanvasImage({
-    warehouseName: state.settings.warehouse_name || "مستودع SKINITY",
+    warehouseName: state.settings.warehouse_name || "ISC للحلول البرمجية",
     receiptId: assignedId,
     dateStr: nowStr,
     pharmacyName: p.pharmacy_name,
@@ -1404,7 +1404,7 @@ function generateStatementCanvasImage(p) {
   ctx.textAlign = "center";
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 30px Tahoma, Arial, sans-serif";
-  ctx.fillText(state.settings.warehouse_name || "مستودع SKINITY", cv.width / 2, 62);
+  ctx.fillText(state.settings.warehouse_name || "ISC للحلول البرمجية", cv.width / 2, 62);
   ctx.fillStyle = "#38bdf8";
   ctx.font = "bold 20px Tahoma, Arial, sans-serif";
   ctx.fillText("كشف حساب صيدلية (من بداية السنة حتى اليوم)", cv.width / 2, 102);
@@ -1585,7 +1585,7 @@ function buildStatementCanvasObj(p) {
   ctx.textAlign = "center";
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 30px Tahoma, Arial, sans-serif";
-  ctx.fillText(state.settings.warehouse_name || "مستودع SKINITY", cv.width / 2, 62);
+  ctx.fillText(state.settings.warehouse_name || "ISC للحلول البرمجية", cv.width / 2, 62);
   ctx.fillStyle = "#38bdf8";
   ctx.font = "bold 20px Tahoma, Arial, sans-serif";
   ctx.fillText("كشف حساب صيدلية (من بداية السنة حتى اليوم)", cv.width / 2, 102);
@@ -1711,7 +1711,7 @@ function applyRepOfferChip(key, comp, item, netP, pubP, avail, oQty, oBon) {
 }
 
 
-const REP_APP_VERSION = "23.4";
+const REP_APP_VERSION = "23.5";
 function cmpVerRep(a, b) {
   const pa = String(a||"0").replace(/[^\d.]/g,"").split(".").map(Number);
   const pb = String(b||"0").replace(/[^\d.]/g,"").split(".").map(Number);
@@ -1752,19 +1752,101 @@ function checkRepAppUpdate(u) {
 
 
 // ==================== V23.3: SKINITY Dynamic Brand + Credit Limit Warning + Net-Only Items ====================
+
+function applyDynamicAppBranding(whName, logoDataUrl, startPage) {
+  const cleanName = String(whName || "").trim() || "ISC للحلول البرمجية";
+  const cleanLogo = String(logoDataUrl || "").trim();
+  if (cleanName) document.title = cleanName + " — ISC";
+
+  // 1) Dynamic Favicon & Apple Touch Icon
+  const iconHref = cleanLogo || "./icon-192.png";
+  const appleHref = cleanLogo || "./icon-180.png";
+  let fav = document.querySelector('link[rel="icon"]');
+  if (!fav) { fav = document.createElement("link"); fav.rel = "icon"; document.head.appendChild(fav); }
+  fav.href = iconHref;
+  let apl = document.querySelector('link[rel="apple-touch-icon"]');
+  if (!apl) { apl = document.createElement("link"); apl.rel = "apple-touch-icon"; document.head.appendChild(apl); }
+  apl.href = appleHref;
+
+  // 2) Dynamic PWA Manifest (when a warehouse logo is configured)
+  if (cleanLogo) {
+    try {
+      const mLink = document.querySelector('link[rel="manifest"]');
+      if (mLink) {
+        const baseUrl = window.location.href.split("?")[0].split("#")[0];
+        const dynManifest = {
+          name: cleanName,
+          short_name: cleanName.slice(0, 14),
+          lang: "ar", dir: "rtl",
+          start_url: baseUrl,
+          display: "standalone",
+          background_color: "#0b1120",
+          theme_color: "#0b1120",
+          icons: [
+            { src: cleanLogo, sizes: "192x192", type: "image/png", purpose: "any" },
+            { src: cleanLogo, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(dynManifest)], { type: "application/manifest+json" });
+        if (window._dynManifestBlobUrl) URL.revokeObjectURL(window._dynManifestBlobUrl);
+        window._dynManifestBlobUrl = URL.createObjectURL(blob);
+        mLink.href = window._dynManifestBlobUrl;
+      }
+    } catch (e) {}
+  }
+}
+
+(function enforceWesternDigitsGlobal() {
+  const fixNums = (root) => {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('input[type="number"]').forEach(el => {
+      if (el.getAttribute("lang") !== "en") el.setAttribute("lang", "en");
+      if (!el.getAttribute("dir")) el.setAttribute("dir", "ltr");
+    });
+  };
+  fixNums(document);
+  try {
+    const mo = new MutationObserver((muts) => {
+      muts.forEach(m => m.addedNodes.forEach(n => {
+        if (n.nodeType === 1) {
+          if (n.matches && n.matches('input[type="number"]')) { n.setAttribute("lang", "en"); if (!n.getAttribute("dir")) n.setAttribute("dir", "ltr"); }
+          else fixNums(n);
+        }
+      }));
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+})();
+
 const _origApplyUiRepV233 = applyUiFromState;
 applyUiFromState = function() {
   _origApplyUiRepV233();
-  const wh = (state.settings && state.settings.warehouse_name) ? state.settings.warehouse_name : "مستودع SKINITY";
+  const wh = (state.settings && state.settings.warehouse_name) ? state.settings.warehouse_name : "ISC للحلول البرمجية";
+  const logo = (state.settings && state.settings.warehouse_logo) ? String(state.settings.warehouse_logo) : "";
+  try { localStorage.setItem("ISC_REP_CACHED_WH", wh); localStorage.setItem("ISC_REP_CACHED_LOGO", logo); } catch (e) {}
   const mt = document.getElementById("repBrandMainTitle");
   if (mt) mt.textContent = wh;
+  const lt = document.getElementById("repLoginBrandTitle");
+  if (lt) lt.textContent = wh;
   const wn = document.getElementById("whName");
   if (wn) wn.textContent = "تطبيق المندوبين — " + (state.repName || "");
   const lw = document.getElementById("repHeaderLogoWrap");
-  if (lw && state.settings && state.settings.warehouse_logo) {
-    lw.innerHTML = `<img src="${escHtml(state.settings.warehouse_logo)}" alt="${escHtml(wh)}" style="width:100%;height:100%;object-fit:contain;background:#fff;">`;
+  if (lw) {
+    lw.innerHTML = logo
+      ? `<img src="${escHtml(logo)}" alt="${escHtml(wh)}" style="width:100%;height:100%;object-fit:cover;border-radius:7px;">`
+      : `<img src="./icon-192.png" alt="ISC" style="width:100%;height:100%;object-fit:cover;border-radius:7px;">`;
   }
+  const li = document.getElementById("repLoginLogoImg");
+  if (li) li.src = logo || "./icon-192.png";
+  applyDynamicAppBranding(wh, logo, "index.html");
 };
+(function hydrateCachedRepBrand(){
+  const cWh = localStorage.getItem("ISC_REP_CACHED_WH") || "ISC للحلول البرمجية";
+  const cLogo = localStorage.getItem("ISC_REP_CACHED_LOGO") || "";
+  const lt = document.getElementById("repLoginBrandTitle"); if (lt) lt.textContent = cWh;
+  const li = document.getElementById("repLoginLogoImg"); if (li && cLogo) li.src = cLogo;
+  applyDynamicAppBranding(cWh, cLogo, "index.html");
+})();
 
 // Wrap renderCompanyItemsForOrder to clearly mark is_net_only items and lock bonus input
 const _origRenderCompItemsV233 = renderCompanyItemsForOrder;

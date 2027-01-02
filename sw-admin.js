@@ -1,4 +1,4 @@
-const CACHE_NAME = 'skinity-admin-v51';
+const CACHE_NAME = 'isc-erp-admin-v52';
 const SHELL_FILES = [
   './admin.html',
   './config.js',
@@ -12,7 +12,7 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && (k.startsWith('isc-admin-pwa-') || k.startsWith('isc-talab-admin-') || k.startsWith('skinity-admin-'))).map((k) => caches.delete(k)))));
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && (k.startsWith('isc-admin-pwa-') || k.startsWith('isc-talab-admin-') || k.startsWith('skinity-admin-') || k.startsWith('isc-erp-admin-'))).map((k) => caches.delete(k)))));
   self.clients.claim();
 });
 self.addEventListener('fetch', (event) => {
