@@ -1,8 +1,8 @@
 {
   "id": "/ISC-Talab/order.html",
-  "name": "بوابة الصيدلي للطلبات المباشرة — ISC",
-  "short_name": "بوابة الصيدلي",
-  "description": "تطبيق الصيدلاني للطلبات المباشرة والعروض اللحظية وتتبع مراحل الطلبية وبطاقة الولاء — شركة ISC التجارية",
+  "name": "SKINITY — بوابة الصيدلي للطلبات المباشرة",
+  "short_name": "SKINITY صيدلي",
+  "description": "تطبيق الصيدلاني للطلبات المباشرة والعروض اللحظية وبطاقة الولاء — مستودع SKINITY",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "https://saadeldeinisc-ai.github.io/ISC-Talab/order.html",

@@ -187,6 +187,15 @@
   .avail-ok { background: #dcfce7; color: #166534; }
   .avail-low { background: #fef3c7; color: #92400e; }
   .avail-quota { background: #e0f2fe; color: #0369a1; }
+  .avail-out { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  .notify-bar { display: flex; gap: 5px; align-items: center; width: 100%; }
+  .notify-btn {
+    flex: 1; border: none; border-radius: 9px; padding: 8px 8px; font-size: 11.5px; font-weight: 900;
+    font-family: inherit; cursor: pointer; background: linear-gradient(135deg, #d97706, #b45309);
+    color: #fff; box-shadow: 0 3px 8px rgba(217,119,6,0.28); transition: transform 0.12s;
+  }
+  .notify-btn:active { transform: scale(0.97); }
+  .notify-btn.waiting { background: linear-gradient(135deg, #059669, #047857); box-shadow: none; }
   .app-disc-badge {
     position: absolute; top: 8px; left: 8px; background: linear-gradient(135deg,#dc2626,#ea580c);
     color: #fff; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 99px;
@@ -905,7 +914,11 @@ function productCardHtml(pr) {
     }
   }
   const stk = Number(pr.stock_qty || 0);
-  const avHtml = stk > 50 ? `<span class="avail-pill avail-ok">✔ متوفر</span>` : (stk > 10 ? `<span class="avail-pill avail-quota">⚖️ حصة</span>` : `<span class="avail-pill avail-low">⚡ محدود</span>`);
+  const isOut = stk <= 0;
+  const avHtml = isOut
+    ? `<span class="avail-pill avail-out">⏳ غير متوفر حالياً</span>`
+    : (stk > 50 ? `<span class="avail-pill avail-ok">✔ متوفر</span>` : (stk > 10 ? `<span class="avail-pill avail-quota">⚖️ حصة</span>` : `<span class="avail-pill avail-low">⚡ محدود</span>`));
+  const isWaitingNotify = isOut && (catalog.my_stock_requests || []).some(r => normAr(r.item_name) === normAr(pr.item_name));
 
   const offers = (pr.offers || []).filter(o => o.audience !== "rep");
   const safeC = esc(pr.company_name).replace(/'/g,"\\'");
@@ -937,11 +950,16 @@ function productCardHtml(pr) {
       ${offersHtml}
     </div>
     <div class="prod-ctrl">
+      ${isOut ? `
+      <div class="notify-bar">
+        <input class="qty-inp" type="number" min="1" placeholder="كمية" style="width:58px;flex:none;" id="nq_${safeI.replace(/[^a-zA-Z0-9؀-ۿ]/g,'')}">
+        <button class="notify-btn ${isWaitingNotify ? 'waiting' : ''}" onclick="requestStockNotify('${safeC}','${safeI}', this)">${isWaitingNotify ? '✅ سيتم إعلامك عند التوافر' : '🔔 أعلمني عند التوافر'}</button>
+      </div>` : `
       <div class="qty-bar">
         <button class="qty-btn" onclick="stepCartQty('${safeC}','${safeI}', 1)">+</button>
         <input class="qty-inp" type="number" min="0" value="${qty || ''}" placeholder="العدد" onchange="setCartQty('${safeC}','${safeI}', this.value)">
         <button class="qty-btn" style="background:#64748b;" onclick="stepCartQty('${safeC}','${safeI}', -1)">−</button>
-      </div>
+      </div>`}
     </div>
   </div>`;
 }
@@ -1465,7 +1483,7 @@ if (profile.pharmacy_name) loadCatalog(false);
 else openProfileModal();
 
 // ==================== V5 Live-APK Engine: Zero-Cache Updates + Auto Live Sync + Flash Offer Popup + WebView-Safe Loyalty Export ====================
-const APP_VERSION = "7.3";
+const APP_VERSION = "7.5";
 let pendingFlashOfferNotif = null;
 
 function compareSemVer(a, b) {
@@ -2546,6 +2564,45 @@ saveProfile = function() {
   }
   _origSaveProfileV6();
 };
+
+
+async function requestStockNotify(compName, itemName, btnEl) {
+  if (!profile.pharmacy_name) { openProfileModal(); return; }
+  const bar = btnEl ? btnEl.closest(".notify-bar") : null;
+  const qtyInp = bar ? bar.querySelector("input") : null;
+  const reqQty = Math.max(1, parseInt(qtyInp?.value || "1", 10) || 1);
+  if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ جاري التسجيل..."; }
+  try {
+    const res = await apiCall({
+      action: "pharmacy_request_stock_notify",
+      pharmacy_name: profile.pharmacy_name,
+      region_name: profile.region_name,
+      address: profile.address,
+      phone: profile.phone,
+      company_name: compName,
+      item_name: itemName,
+      requested_qty: reqQty
+    });
+    if (res && res.ok) {
+      if (!Array.isArray(catalog.my_stock_requests)) catalog.my_stock_requests = [];
+      if (!catalog.my_stock_requests.some(r => normAr(r.item_name) === normAr(itemName))) {
+        catalog.my_stock_requests.push({ company_name: compName, item_name: itemName, requested_qty: reqQty });
+      }
+      if (btnEl) {
+        btnEl.classList.add("waiting");
+        btnEl.textContent = "✅ سيتم إعلامك عند التوافر";
+        btnEl.disabled = false;
+      }
+      showToast("✅ " + (res.message || "تم تسجيل طلبك — سيتم إعلامك فور توفر الصنف!"));
+    } else {
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔔 أعلمني عند التوافر"; }
+      alert((res && res.message) || "تعذر تسجيل الطلب حالياً");
+    }
+  } catch (e) {
+    if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔔 أعلمني عند التوافر"; }
+    alert("تعذر الاتصال بالسيرفر، تأكد من الإنترنت.");
+  }
+}
 
 </script>
 </body>

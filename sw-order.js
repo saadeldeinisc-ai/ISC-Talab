@@ -1,4 +1,4 @@
-const CACHE_NAME = 'isc-talab-order-v7-4';
+const CACHE_NAME = 'isc-talab-order-v7-5';
 const SHELL_FILES = [
   './order.html',
   './config.js',

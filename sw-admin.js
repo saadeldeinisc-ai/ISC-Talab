@@ -1,4 +1,4 @@
-const CACHE_NAME = 'isc-talab-admin-v49';
+const CACHE_NAME = 'isc-talab-admin-v50';
 const SHELL_FILES = [
   './admin.html',
   './config.js',

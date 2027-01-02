@@ -1,8 +1,8 @@
 {
   "id": "/ISC-Talab/admin.html",
-  "name": "إدارة ISC — النظام المحاسبي والمستودعي",
-  "short_name": "إدارة ISC",
-  "description": "لوحة الإدارة السحابية للموبايل والآيفون والأندرويد — شركة ISC التجارية",
+  "name": "SKINITY — الإدارة السحابية ERP",
+  "short_name": "SKINITY إدارة",
+  "description": "لوحة الإدارة السحابية والمحاسبية لمستودع SKINITY",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "https://saadeldeinisc-ai.github.io/ISC-Talab/admin.html",

@@ -1,8 +1,8 @@
 {
   "id": "/ISC-Talab/index.html",
-  "name": "شركة ISC التجارية — الزيارات اليومية",
-  "short_name": "ISC الزيارات",
-  "description": "نظام الزيارات اليومية والطلبيات للمندوبين — شركة ISC التجارية",
+  "name": "SKINITY — تطبيق المندوبين والزيارات",
+  "short_name": "SKINITY مندوب",
+  "description": "نظام الزيارات اليومية والطلبيات للمندوبين — مستودع SKINITY",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "https://saadeldeinisc-ai.github.io/ISC-Talab/index.html",

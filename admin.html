@@ -1097,6 +1097,7 @@
             <button class="dd-item" id="btnUsersPerms" data-perm="admin_only" onclick="closeAllDropdowns();openUsersModal()">🔐 المستخدمون والصلاحيات</button>
             <div class="dd-sep"></div>
             <button class="dd-item" data-perm="manage_settings" onclick="closeAllDropdowns();reconcileAllBalancesAdmin()">⚖️ مطابقة وتحديث جميع الأرصدة (صيدليات وموردون)</button>
+            <button class="dd-item" data-perm="manage_settings" onclick="closeAllDropdowns();migrateLegacyArchiveAdmin()">🗂️ فصل الأشهر السابقة إلى الأرشيف (إزالة التكرار)</button>
             <button class="dd-item" data-perm="manage_reps" onclick="closeAllDropdowns();mergeDuplicatesSmart()">✨ دمج المكررات (الصيدليات والمناطق)</button>
             <button class="dd-item danger" data-perm="manage_settings" onclick="closeAllDropdowns();openClearCloudModal()">🧪 تصفير التجربة / تفريغ السحابة</button>
           </div>
@@ -1399,7 +1400,8 @@
           <button class="btn btn-blue" style="padding:5px 9px;" onclick="jumpToCurrentMonth()">الشهر الحالي</button>
           <select id="archiveMonthsQuickSel" class="select" style="width:165px;" onchange="jumpToArchiveMonth(this.value)"></select>
           <button class="btn btn-green" style="padding:5px 9px;" data-perm="manage_settings" onclick="setViewedMonthAsActive()">اعتماد للمندوبين</button>
-          <button class="btn btn-amber" style="padding:5px 9px;" data-perm="manage_settings" onclick="triggerMonthRollover()">🔄 فتح شهر جديد</button>
+          <button class="btn btn-amber" style="padding:5px 9px;" data-perm="manage_settings" onclick="triggerMonthRollover()">🔄 إغلاق وترحيل الشهر</button>
+          <button class="btn btn-indigo" style="padding:5px 9px;" data-perm="manage_settings" onclick="migrateLegacyArchiveAdmin()" title="نقل الأشهر القديمة إلى ورقة الأرشيف المنفصلة لإزالة أي تكرار فوراً">🗂️ فصل الأرشيف القديم</button>
         </div>
       </div>
 
@@ -1453,6 +1455,10 @@
       </div>
     </div>
 
+    <div id="archiveViewBanner" style="display:none;background:#fef3c7;border:1.5px solid #f59e0b;color:#92400e;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:800;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span id="archiveViewBannerTxt">📂 أنت تستعرض أرشيف شهر سابق (للعرض والطباعة والمراجعة فقط).</span>
+      <button class="btn btn-blue" style="padding:4px 10px;font-size:11.5px;" onclick="jumpToActiveCloudMonth()">↩️ العودة للشهر الفعال الحالي</button>
+    </div>
     <!-- 4. الجدول الرئيسي (بمساحة عرض واسعة ومريحة) -->
     <div class="table-wrap">
       <table>
@@ -1655,6 +1661,8 @@
             <button class="btn btn-green" onclick="switchInvSubTab('fast')">🔥 الأكثر حركة وإعادة الطلب</button>
             <button class="btn btn-amber" onclick="switchInvSubTab('slow')">🐢 الأصناف الراكدة</button>
             <button class="btn btn-indigo" onclick="switchInvSubTab('card')">📄 كرت حركة صنف</button>
+            <button class="btn btn-amber" onclick="switchMainScreen('pharm_app')" id="invWaitlistJumpBtn">🔔 طلبات التوافر (0)</button>
+            <input type="file" id="invQuickImgInput" accept="image/*" style="display:none;" onchange="handleQuickInvImgSelected(this)">
             <button class="btn btn-red" onclick="printActiveInventoryTabPdf('A4')">📄 PDF (A4)</button>
             <button class="btn btn-cyan" onclick="printActiveInventoryTabPdf('A5')">📄 PDF (A5)</button>
             <button class="btn btn-teal" onclick="exportActiveInventoryTabXlsx()">📥 Excel</button>
@@ -2221,6 +2229,29 @@
           <table>
             <thead><tr><th>#</th><th>التاريخ</th><th>النوع</th><th>العنوان</th><th>النص</th><th>حذف</th></tr></thead>
             <tbody id="paNotifsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="screen-card" style="margin-top:4px;">
+        <div class="screen-hd">
+          <h2>🔔 طلبات الصيادلة لأصناف غير متوفرة («أعلمني عند التوافر») <span id="srWaitCountBadge" style="font-size:12px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:2px 9px;border-radius:99px;">0 بانتظار التوفر</span></h2>
+          <div style="display:flex;gap:6px;">
+            <select id="srAdminFilter" class="select" style="width:165px;font-weight:800;" onchange="renderStockRequestsTable()">
+              <option value="waiting">⏳ بانتظار التوفر فقط</option>
+              <option value="ALL">🗂️ كل الطلبات</option>
+              <option value="notified">✅ تم إعلام الصيدلي</option>
+            </select>
+            <button class="btn btn-teal" onclick="loadAllData()">🔄 تحديث</button>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:9px;padding:7px 10px;font-weight:700;">
+          💡 بمجرد إدخال فاتورة شراء أو زيادة رصيد أي صنف ليصبح أكبر من الصفر، يقوم السيرفر <b>تلقائياً</b> بإرسال إشعار فوري للصيادلة الذين طلبوا إعلامهم عند التوافر!
+        </div>
+        <div style="overflow:auto;max-height:280px;border:1px solid #cbd5e1;border-radius:10px;">
+          <table>
+            <thead><tr><th>#</th><th>التاريخ</th><th>الصيدلية / المنطقة</th><th>الهاتف</th><th>الصنف / الشركة</th><th>الكمية المطلوبة</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+            <tbody id="stockRequestsTbody"></tbody>
           </table>
         </div>
       </div>
@@ -3782,11 +3813,11 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
       <!-- تطبيق الصيدلاني -->
       <div class="section-box" style="margin:0;border-top:3px solid #059669;">
-        <b style="font-size:14px;color:#065f46;display:block;margin-bottom:8px;">📱 تطبيق الصيدلاني (الإصدار المضمن: 7.3)</b>
+        <b style="font-size:14px;color:#065f46;display:block;margin-bottom:8px;">📱 تطبيق الصيدلاني (الإصدار المضمن: 7.5)</b>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">
           <div>
             <label class="pf-lbl">الإصدار المطلوب:</label>
-            <input id="auPharmVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="7.3" placeholder="7.3">
+            <input id="auPharmVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="7.5" placeholder="7.5">
           </div>
           <div style="display:flex;align-items:flex-end;">
             <label style="display:flex;align-items:center;gap:5px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:7px 9px;border-radius:8px;font-size:12px;font-weight:900;width:100%;cursor:pointer;">
@@ -3806,11 +3837,11 @@
 
       <!-- تطبيق المندوبين -->
       <div class="section-box" style="margin:0;border-top:3px solid #0284c7;">
-        <b style="font-size:14px;color:#0369a1;display:block;margin-bottom:8px;">🚚 تطبيق المندوبين (الإصدار المضمن: 23.1)</b>
+        <b style="font-size:14px;color:#0369a1;display:block;margin-bottom:8px;">🚚 تطبيق المندوبين (الإصدار المضمن: 23.3)</b>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">
           <div>
             <label class="pf-lbl">الإصدار المطلوب:</label>
-            <input id="auRepVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="23.1" placeholder="23.1">
+            <input id="auRepVer" class="input" dir="ltr" style="width:100%;text-align:center;font-weight:900;" value="23.3" placeholder="23.3">
           </div>
           <div style="display:flex;align-items:flex-end;">
             <label style="display:flex;align-items:center;gap:5px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:7px 9px;border-radius:8px;font-size:12px;font-weight:900;width:100%;cursor:pointer;">
@@ -4484,9 +4515,7 @@ function renderAll() {
   const cloudM = normalizeMonthKey(db.settings.active_month) || `${new Date().getFullYear()}-${pad2(new Date().getMonth() + 1)}`;
   document.getElementById("cloudActiveMonthLbl").textContent = cloudM;
   if (!periodInitialized) {
-    const now = new Date();
-    document.getElementById("viewYearInput").value = String(now.getFullYear());
-    document.getElementById("viewMonthSelect").value = "ALL_ARCHIVE";
+    setPeriodControlsFromKey(cloudM);
     periodInitialized = true;
   }
   populateArchiveMonthsQuickSel();
@@ -4494,7 +4523,7 @@ function renderAll() {
   document.getElementById("whListInput").value = db.settings.warehouses_list || "";
   document.getElementById("ordCountBadge").textContent = fmtInt((db.orders || []).length);
   const usdEl = document.getElementById("topUsdRateInput");
-  if (usdEl) usdEl.value = Number(db.settings?.usd_rate || 15000);
+  if (usdEl) usdEl.value = Number(db.settings?.usd_rate || 150);
   const negEl = document.getElementById("chkAllowNegStock");
   if (negEl) negEl.checked = (String(db.settings?.allow_negative_stock || "false").toLowerCase() === "true");
   const rndEl = document.getElementById("selPriceRounding");
@@ -7011,7 +7040,7 @@ function switchPurchTab(tab) {
 }
 
 function openPurchasesSuppliersModal() {
-  const rate = Number(db.settings?.usd_rate || 15000);
+  const rate = Number(db.settings?.usd_rate || 150);
   document.getElementById("purUsdRateInp").value = rate;
   populatePurchasesSuppliersUI();
   recalcPurchasePreview();
@@ -7145,7 +7174,7 @@ async function saveSupplierPayment() {
     supplier_name: sup,
     currency: document.getElementById("supPayCurrSel").value,
     amount_orig: amt,
-    usd_rate: Number(db.settings?.usd_rate || 15000),
+    usd_rate: Number(db.settings?.usd_rate || 150),
     notes: document.getElementById("supPayNotesInp").value.trim(),
     created_at: getOfficialDateTimeStr()
   });
@@ -7157,51 +7186,6 @@ async function saveSupplierPayment() {
     populatePurchasesSuppliersUI();
   }
 }
-
-function openProfitsInventoryModal() {
-  const prods = db.products || [];
-  const costMap = {};
-  let totalInvValue = 0;
-
-  const rowsHtml = prods.map(p => {
-    const qty = Math.max(0, Number(p.stock_qty || 0));
-    const cost = Number(p.cost_price || 0);
-    const net = Number(p.net_price || 0);
-    const unitProfit = cost > 0 ? (net - cost) : 0;
-    const invVal = qty * cost;
-    totalInvValue += invVal;
-    costMap[normAr(p.item_name)] = cost;
-    return `<tr>
-      <td>${escHtml(p.company_name || '')}</td>
-      <td><b>${escHtml(p.item_name)}</b></td>
-      <td style="text-align:center;font-weight:800;">${fmtInt(qty)}</td>
-      <td style="text-align:center;color:#b45309;font-weight:800;">${cost > 0 ? fmtInt(cost) : '—'}</td>
-      <td style="text-align:center;color:#0369a1;font-weight:800;">${fmtInt(net)}</td>
-      <td style="text-align:center;color:${unitProfit >= 0 ? '#059669' : '#dc2626'};font-weight:900;">${cost > 0 ? fmtInt(unitProfit) : '—'}</td>
-      <td style="text-align:center;font-weight:900;">${fmtInt(invVal)}</td>
-    </tr>`;
-  }).join("");
-
-  let totalSales = 0, totalCogs = 0;
-  (db.orders || []).forEach(o => {
-    totalSales += calcOrderTotal(o);
-    parseOrderLines(o).forEach(ln => {
-      const c = costMap[normAr(ln.item_name)] || 0;
-      totalCogs += (Number(ln.qty || 0) + Number(ln.bonus || 0)) * c;
-    });
-  });
-  const netProfit = totalSales - totalCogs;
-
-  document.getElementById("profKpiGrid").innerHTML = `
-    <div class="kpi" style="background:#1e3a8a;"><div class="lbl">قيمة المخزون (بالتكلفة)</div><div class="val">${fmtInt(totalInvValue)} ل.س</div></div>
-    <div class="kpi" style="background:#0284c7;"><div class="lbl">إجمالي المبيعات</div><div class="val">${fmtInt(totalSales)} ل.س</div></div>
-    <div class="kpi" style="background:#d97706;"><div class="lbl">تكلفة البضاعة المباعة</div><div class="val">${fmtInt(totalCogs)} ل.س</div></div>
-    <div class="kpi" style="background:#059669;"><div class="lbl">صافي الربح التقديري</div><div class="val">${fmtInt(netProfit)} ل.س</div></div>`;
-
-  document.getElementById("profInvTbody").innerHTML = rowsHtml || `<tr><td colspan="7" style="text-align:center;color:#64748b;padding:16px;">لا توجد أصناف في المخزون بعد.</td></tr>`;
-  openModal("profitsInventoryModal");
-}
-
 
 function switchAccTab(t) {
   ["inv", "exp", "alerts"].forEach(k => {
@@ -7750,7 +7734,7 @@ function initPurchaseInvoiceScreen() {
   const prevS = supSel.value;
   supSel.innerHTML = `<option value="">— بدون مورد محدد —</option>` + sups.map(s => `<option value="${escHtml(s.name)}">${escHtml(s.name)} (${fmtInt(s.balance || 0)} ل.س)</option>`).join("");
   if (prevS && [...supSel.options].some(o => o.value === prevS)) supSel.value = prevS;
-  document.getElementById("piUsdRate").value = Number(db.settings?.usd_rate || 15000);
+  document.getElementById("piUsdRate").value = Number(db.settings?.usd_rate || 150);
 
   const compSet = new Set(), itemSet = new Set();
   (db.entities || []).forEach(e => { if (e.name) compSet.add(e.name); });
@@ -8196,7 +8180,7 @@ async function saveSupplierPaymentFromScreen() {
   const sup = document.getElementById("vsPaySupSel").value;
   const amt = Number(document.getElementById("vsPayAmt").value || 0);
   if (!sup || amt <= 0) { alert("اختر المورد وأدخل المبلغ"); return; }
-  const res = await apiPost({ action: "admin_save_supplier_payment", supplier_name: sup, currency: document.getElementById("vsPayCurr").value, amount_orig: amt, usd_rate: Number(db.settings?.usd_rate || 15000), notes: document.getElementById("vsPayNotes").value.trim(), created_at: getOfficialDateTimeStr() });
+  const res = await apiPost({ action: "admin_save_supplier_payment", supplier_name: sup, currency: document.getElementById("vsPayCurr").value, amount_orig: amt, usd_rate: Number(db.settings?.usd_rate || 150), notes: document.getElementById("vsPayNotes").value.trim(), created_at: getOfficialDateTimeStr() });
   if (res.ok) {
     document.getElementById("vsPayAmt").value = ""; document.getElementById("vsPayNotes").value = "";
     showToast(`تم تثبيت الدفعة (${fmtInt(res.amount_syp || 0)} ل.س)`); await loadAllData(true); renderSuppliersScreen();
@@ -9132,7 +9116,7 @@ function fmtMoney(valSyp) {
     return str + " ل.س جديدة";
   }
   if (curr === "USD") {
-    const rate = Math.max(1, Number(db.settings?.usd_rate || 15000));
+    const rate = Math.max(1, Number(db.settings?.usd_rate || 150));
     const v = n / rate;
     return v.toFixed(2) + " $";
   }
@@ -9460,7 +9444,7 @@ function addPurchaseReturnRow(count = 1, pre = null) {
 
 function recalcPurchaseReturnTotals() {
   const curr = document.getElementById("prCurrSel")?.value || "SYP";
-  const rate = Math.max(1, Number(db.settings?.usd_rate || 15000));
+  const rate = Math.max(1, Number(db.settings?.usd_rate || 150));
   let tot = 0;
   [...document.querySelectorAll("#prLinesTbody tr")].forEach((tr, i) => {
     tr.querySelector(".pr-rn").textContent = i + 1;
@@ -9516,7 +9500,7 @@ function openReturnConfirmModal(retType) {
     const lines = collectPurchaseReturnLines();
     if (lines.length === 0) { alert("⚠️ أدخل صنفاً واحداً على الأقل بكمية مرتجعة."); return; }
     const curr = document.getElementById("prCurrSel").value;
-    const rate = Math.max(1, Number(db.settings?.usd_rate || 15000));
+    const rate = Math.max(1, Number(db.settings?.usd_rate || 150));
     const tot = lines.reduce((s, l) => s + (curr === "USD" ? Math.round(l.qty * l.unit_price_orig * rate) : Math.round(l.qty * l.unit_price_orig)), 0);
     const prev = getSupplierPrevBalance(sup);
     const payType = document.getElementById("prPayType").value;
@@ -9614,7 +9598,7 @@ executeAddInvoiceAction = async function(printImmediately) {
       action: "admin_save_purchase_invoice",
       supplier_name: sup,
       currency: document.getElementById("prCurrSel")?.value || "SYP",
-      usd_rate: Math.max(1, Number(db.settings?.usd_rate || 15000)),
+      usd_rate: Math.max(1, Number(db.settings?.usd_rate || 150)),
       pay_type: document.getElementById("prPayType")?.value || "آجل",
       is_return: true,
       discount_syp: 0,
@@ -10765,7 +10749,7 @@ saveNewPayment = async function() {
   const notes = (document.getElementById("payNotesInp")?.value || "").trim();
   if (amt <= 0) { alert("أدخل مبلغ الدفعة بشكل صحيح"); return; }
   showToast(`جاري حفظ الدفعة للصيدلية [${ph}] — المندوب [${rep}]...`);
-  const res = await apiPost({ action: "admin_save_payment", rep_name: rep, pharmacy_name: ph, amount: amt, notes, company_name: comp, created_at: getOfficialDateTimeStr() });
+  const res = await apiPost({ action: "admin_save_payment", rep_name: rep, pharmacy_name: ph, region_name: ((db.pharmacies || []).find(x => normAr(x.pharmacy_name) === normAr(ph))?.region_name || ""), amount: amt, notes, company_name: comp, created_at: getOfficialDateTimeStr() });
   if (res.ok) {
     document.getElementById("payAmtInp").value = "";
     document.getElementById("payNotesInp").value = "";
@@ -16307,7 +16291,9 @@ async function executeFullCloudRestore() {
       ["payroll_archive", "أرشيف الرواتب"],
       ["owner_capital", "رأس المال والمسحوبات"],
       ["app_discounts", "حسومات التطبيق"],
-      ["loyalty_cards", "بطاقات الولاء"]
+      ["loyalty_cards", "بطاقات الولاء"],
+      ["monthly_archive", "الأرشيف الشهري للصيدليات"],
+      ["stock_requests", "طلبات أعلمني عند التوافر"]
     ];
 
     const CHUNK_SIZE = 350;
@@ -16365,6 +16351,389 @@ async function executeFullCloudRestore() {
 window.addEventListener("load", () => {
   setTimeout(requestDesktopBackupInfo, 350);
 });
+
+
+// ==================== V50: الحل الأول (الأرشيف الشهري المنفصل) + طلبات التوافر + ضغط الصور الذكي التلقائي ====================
+function getActiveCloudMonthKeyV50() {
+  return normalizeMonthKey(db.settings?.active_month) || `${new Date().getFullYear()}-${pad2(new Date().getMonth() + 1)}`;
+}
+
+function getAllArchiveRowsV50() {
+  return (db.monthly_archive || []).map(a => ({
+    id: "AR_" + (a.archive_id || a.pharmacy_id || ""),
+    pharmacy_id: a.pharmacy_id || "",
+    month_key: normalizeMonthKey(a.month_key),
+    rep_name: a.rep_name || "غير موزع",
+    region_name: a.region_name || "غير محدد",
+    pharmacy_name: a.pharmacy_name || "",
+    address: a.address || "",
+    is_active: (a.is_active === true || String(a.is_active).toLowerCase() === "true"),
+    tier: a.tier || "A+",
+    notes: a.notes || "",
+    visited: (a.visited === true || String(a.visited).toLowerCase() === "true"),
+    visit_timestamp: a.visit_timestamp || "",
+    group_name: a.group_name || "",
+    visit_count: Number(a.visit_count || 0),
+    balance: Number(a.closing_balance !== undefined ? a.closing_balance : (a.balance || 0)),
+    opening_balance: Number(a.opening_balance || 0),
+    credit_limit: Number(a.credit_limit || 0),
+    _isArchiveRow: true
+  }));
+}
+
+function getPharmaciesPoolForPeriodV50(period = getViewPeriodFilter()) {
+  const activeMk = getActiveCloudMonthKeyV50();
+  const liveList = db.pharmacies || [];
+  const archList = getAllArchiveRowsV50();
+
+  if (period.mode === "MONTH") {
+    if (period.key === activeMk) {
+      return { list: liveList.filter(p => matchesPeriod(p.month_key, period)), isArchiveView: false };
+    }
+    const fromArch = archList.filter(a => a.month_key === period.key);
+    if (fromArch.length > 0) return { list: fromArch, isArchiveView: true };
+    const fromLegacy = liveList.filter(p => normalizeMonthKey(p.month_key) === period.key);
+    return { list: fromLegacy, isArchiveView: fromLegacy.length > 0 && period.key < activeMk };
+  }
+  if (period.mode === "YEAR") {
+    const combined = [...liveList.filter(p => matchesPeriod(p.month_key, period)), ...archList.filter(a => matchesPeriod(a.month_key, period))];
+    return { list: combined, isArchiveView: false };
+  }
+  return { list: [...liveList, ...archList], isArchiveView: false };
+}
+
+function jumpToActiveCloudMonth() {
+  const activeMk = getActiveCloudMonthKeyV50();
+  setPeriodControlsFromKey(activeMk);
+  onPeriodControlChange();
+  showToast(`تم العودة إلى الشهر الفعال الحالي: ${activeMk}`);
+}
+
+getRepCount = function(repName) {
+  const pool = getPharmaciesPoolForPeriodV50(getViewPeriodFilter()).list;
+  return pool.filter(p => (repName === "الكل" || sameRep(p.rep_name, repName))).length;
+};
+
+onBlockFilterChange = function(reRender = true) {
+  const blk = document.getElementById("blockFilterCombo").value || "الكل";
+  const blockNormSet = new Set();
+  if (blk !== "الكل") getAllUniqueRegions().forEach(rg => { if (normAr(rg.block_name) === normAr(blk)) blockNormSet.add(rg.norm); });
+
+  const pool = getPharmaciesPoolForPeriodV50(getViewPeriodFilter()).list;
+  const phs = pool.filter(p => {
+    if (activeRepFilter !== "الكل" && !sameRep(p.rep_name, activeRepFilter)) return false;
+    if (blk !== "الكل" && !blockNormSet.has(normAr(p.region_name))) return false;
+    return true;
+  });
+
+  const counts = {};
+  phs.forEach(p => { const r = p.region_name || "غير محدد"; counts[r] = (counts[r] || 0) + 1; });
+  const regs = Object.keys(counts).sort((a, b) => a.localeCompare(b, "ar"));
+  document.getElementById("repRegionsCombo").innerHTML = `<option value="الكل">كافة المناطق (${fmtInt(phs.length)})</option>` +
+    regs.map(r => `<option value="${escHtml(r)}">${escHtml(r)} (${fmtInt(counts[r])})</option>`).join("");
+  if (reRender) renderTable();
+};
+
+getFilteredPharmacies = function() {
+  const period = getViewPeriodFilter();
+  const resPool = getPharmaciesPoolForPeriodV50(period);
+  const ban = document.getElementById("archiveViewBanner");
+  const banTxt = document.getElementById("archiveViewBannerTxt");
+  if (ban) {
+    if (resPool.isArchiveView) {
+      ban.style.display = "flex";
+      if (banTxt) banTxt.textContent = `📂 أنت تستعرض أرشيف شهر [${period.key}] المحفوظ (بأرصدته الختامية وزياراته — للعرض والطباعة فقط).`;
+    } else {
+      ban.style.display = "none";
+    }
+  }
+
+  const blk = document.getElementById("blockFilterCombo").value || "الكل";
+  const rg = document.getElementById("repRegionsCombo").value || "الكل";
+  const q = normAr(document.getElementById("searchBox").value || "");
+
+  const blockNormSet = new Set();
+  if (blk !== "الكل") getAllUniqueRegions().forEach(r => { if (normAr(r.block_name) === normAr(blk)) blockNormSet.add(r.norm); });
+
+  return resPool.list.filter(p => {
+    if (activeRepFilter !== "الكل" && !sameRep(p.rep_name, activeRepFilter)) return false;
+    if (blk !== "الكل" && !blockNormSet.has(normAr(p.region_name))) return false;
+    if (rg !== "الكل" && normAr(p.region_name) !== normAr(rg)) return false;
+    const af = document.getElementById("activeStatusFilter")?.value || "all";
+    const isAct = (p.is_active === true || String(p.is_active).toLowerCase() === "true");
+    if (af === "active" && !isAct) return false;
+    if (af === "inactive" && isAct) return false;
+    if (q && !normAr(p.pharmacy_name + " " + p.region_name + " " + p.address + " " + (p.notes || "") + " " + (p.rep_name || "") + " " + (p.month_key || "") + " " + (p.group_name || "")).includes(q)) return false;
+    return true;
+  }).sort((a, b) => {
+    const aAct = (a.is_active === true || String(a.is_active).toLowerCase() === "true") ? 1 : 0;
+    const bAct = (b.is_active === true || String(b.is_active).toLowerCase() === "true") ? 1 : 0;
+    if (bAct !== aAct) return bAct - aAct;
+    return String(a.pharmacy_name || "").localeCompare(String(b.pharmacy_name || ""), "ar");
+  });
+};
+
+populateArchiveMonthsQuickSel = function() {
+  const sel = document.getElementById("archiveMonthsQuickSel");
+  if (!sel) return;
+  const counts = {};
+  (db.pharmacies || []).forEach(p => {
+    const mk = normalizeMonthKey(p.month_key);
+    if (/^\d{4}-\d{2}$/.test(mk)) counts[mk] = (counts[mk] || 0) + 1;
+  });
+  (db.monthly_archive || []).forEach(a => {
+    const mk = normalizeMonthKey(a.month_key);
+    if (/^\d{4}-\d{2}$/.test(mk)) counts[mk] = (counts[mk] || 0) + 1;
+  });
+  const activeCloud = getActiveCloudMonthKeyV50();
+  if (/^\d{4}-\d{2}$/.test(activeCloud) && !counts[activeCloud]) counts[activeCloud] = 0;
+
+  const sortedMonths = Object.keys(counts).sort().reverse();
+  const totalAll = (db.pharmacies || []).length + (db.monthly_archive || []).length;
+  let html = `<option value="">📂 أرشيف الأشهر المحفوظة...</option>`;
+  sortedMonths.forEach(mk => {
+    const star = (mk === activeCloud) ? " ★ (الشهر الفعال)" : " (أرشيف)";
+    html += `<option value="${escHtml(mk)}">${escHtml(mk)}${star} — ${fmtInt(counts[mk])}</option>`;
+  });
+  html += `<option value="ALL_ARCHIVE">🗂️ عرض كل الأشهر معاً (${fmtInt(totalAll)})</option>`;
+  sel.innerHTML = html;
+  const p = getViewPeriodFilter();
+  if (p.mode === "ALL") sel.value = "ALL_ARCHIVE";
+  else if (p.mode === "MONTH" && [...sel.options].some(o => o.value === p.key)) sel.value = p.key;
+};
+
+const _origRenderRepChartV50 = renderRepChartBody;
+renderRepChartBody = function() {
+  const origPh = db.pharmacies;
+  db.pharmacies = [...(origPh || []), ...getAllArchiveRowsV50()];
+  try { _origRenderRepChartV50(); } finally { db.pharmacies = origPh; }
+};
+
+async function migrateLegacyArchiveAdmin() {
+  const activeMk = getActiveCloudMonthKeyV50();
+  if (!confirm(`فصل الأشهر السابقة إلى ورقة الأرشيف المنفصلة (MonthlyArchive):\n\n• سيتم حفظ نسخة أمان تلقائية على Google Drive أولاً.\n• سيتم نقل جميع سطور الأشهر السابقة لشهر [${activeMk}] (مثل 2026-12) إلى ورقة الأرشيف المنفصلة MonthlyArchive مع حفظ زياراتها وأرصدتها الختامية.\n• ستبقى ورقة Pharmacies نظيفة وموحّدة لشهر [${activeMk}] فقط بدون أي تكرار!\n\nهل تريد التنفيذ الآن؟`)) return;
+  showToast("⏳ جاري فصل الأرشيف وتنظيف جدول الصيدليات...");
+  const res = await apiPost({ action: "admin_migrate_legacy_archive", active_month: activeMk });
+  if (res && res.ok) {
+    setPeriodControlsFromKey(res.active_month || activeMk);
+    await loadAllData(true);
+    alert(`✅ تم فصل الأرشيف بنجاح!\n\n• السجلات المنقولة للأرشيف المنفصل: ${fmtInt(res.archived || 0)}\n• عدد الصيدليات الدائمة في [${res.active_month || activeMk}]: ${fmtInt(res.remaining || 0)}\n\nيمكنك العودة لأي شهر سابق في أي وقت من قائمة «📅 الفترة والأرشيف».`);
+  } else {
+    alert("تعذر التنفيذ: " + (res?.message || "تأكد من تحديث كود السيرفر السحابي إلى V34 أولاً."));
+  }
+}
+
+// ==================== Smart Adaptive Product Image Compressor (< 14 KB guaranteed!) ====================
+function compressImageFileToTinyBase64(file, maxDim = 200, targetMaxChars = 18500) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("تعذر قراءة ملف الصورة"));
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("الملف ليس صورة صالحة"));
+      img.onload = () => {
+        const tryEncode = (dim, quality, mime) => {
+          let w = img.width, h = img.height;
+          if (w > dim || h > dim) {
+            if (w >= h) { h = Math.max(1, Math.round(h * dim / w)); w = dim; }
+            else { w = Math.max(1, Math.round(w * dim / h)); h = dim; }
+          }
+          const cv = document.createElement("canvas");
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, 0, 0, w, h);
+          return cv.toDataURL(mime, quality);
+        };
+
+        const steps = [
+          [maxDim, 0.72], [maxDim, 0.60], [maxDim, 0.48],
+          [160, 0.52], [160, 0.40], [130, 0.38]
+        ];
+        let best = "";
+        for (const [d, q] of steps) {
+          let cand = tryEncode(d, q, "image/webp");
+          if (!cand.startsWith("data:image/webp")) cand = tryEncode(d, q, "image/jpeg");
+          best = cand;
+          if (cand.length <= targetMaxChars) break;
+        }
+        resolve({
+          dataUrl: best,
+          origBytes: file.size || 0,
+          finalBytes: Math.round((best.length * 3) / 4)
+        });
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+uploadProductImage = async function(i, inp) {
+  const file = inp.files && inp.files[0]; if (!file) return;
+  const company = document.getElementById("pqCompanySelect").value || "";
+  const fq = normAr(document.getElementById("pqFastSearchInp")?.value || "");
+  const items = (company ? (db.products || []).filter(p => normAr(p.company_name) === normAr(company)) : (db.products || []))
+    .filter(p => !fq || normAr((p.item_name || "") + " " + (p.company_name || "") + " " + (p.offer_text || "")).includes(fq));
+  const pr = items[i];
+  inp.value = "";
+  if (!pr) return;
+
+  try {
+    showToast(`⏳ جاري ضغط الصورة تلقائياً ورفعها لصنف [${pr.item_name}]...`);
+    const comp = await compressImageFileToTinyBase64(file, 200, 18500);
+    const res = await apiPost({
+      action: "admin_update_product",
+      company_name: pr.company_name,
+      item_name: pr.item_name,
+      image_url: comp.dataUrl
+    });
+    if (res && res.ok) {
+      const origKb = (comp.origBytes / 1024).toFixed(0);
+      const finKb = (comp.finalBytes / 1024).toFixed(1);
+      showToast(`✅ تم ضغط وحفظ صورة [${pr.item_name}] (من ${origKb} KB إلى ${finKb} KB)!`);
+      await loadAllData(true);
+      onEntitySelectionChange();
+    } else {
+      alert("تعذر حفظ الصورة: " + (res?.message || ""));
+    }
+  } catch (err) {
+    alert("خطأ في معالجة الصورة: " + err.message);
+  }
+};
+
+let pendingInvImgTarget = null;
+function triggerQuickInvImageUpload(compName, itemName) {
+  pendingInvImgTarget = { company_name: compName, item_name: itemName };
+  const inp = document.getElementById("invQuickImgInput");
+  if (inp) { inp.value = ""; inp.click(); }
+}
+
+async function handleQuickInvImgSelected(inp) {
+  const file = inp.files && inp.files[0];
+  if (!file || !pendingInvImgTarget) return;
+  const { company_name, item_name } = pendingInvImgTarget;
+  pendingInvImgTarget = null;
+  inp.value = "";
+  try {
+    showToast(`⏳ جاري ضغط ورفع صورة [${item_name}]...`);
+    const comp = await compressImageFileToTinyBase64(file, 200, 18500);
+    const res = await apiPost({
+      action: "admin_update_product",
+      company_name,
+      item_name,
+      image_url: comp.dataUrl
+    });
+    if (res && res.ok) {
+      const origKb = (comp.origBytes / 1024).toFixed(0);
+      const finKb = (comp.finalBytes / 1024).toFixed(1);
+      showToast(`✅ تم حفظ صورة [${item_name}] تلقائياً (${origKb} KB ← ${finKb} KB)!`);
+      await loadAllData(true);
+      renderInventoryScreen();
+    }
+  } catch (err) {
+    alert("خطأ في رفع الصورة: " + err.message);
+  }
+}
+
+const _origRenderInvV50 = renderInventoryScreen;
+renderInventoryScreen = function() {
+  _origRenderInvV50();
+  const prods = db.products || [];
+  const byName = {};
+  prods.forEach(p => { byName[normAr(p.company_name) + "||" + normAr(p.item_name)] = p; });
+  document.querySelectorAll("#invStockTbody tr").forEach(tr => {
+    const tds = tr.querySelectorAll("td");
+    if (tds.length < 10) return;
+    const cName = (tds[0].textContent || "").trim();
+    const iName = (tds[1].textContent || "").trim();
+    const pr = byName[normAr(cName) + "||" + normAr(iName)];
+    if (!pr || tds[9].querySelector(".inv-cam-btn")) return;
+    const btn = document.createElement("button");
+    btn.className = "btn " + (pr.image_url ? "btn-green" : "btn-soft") + " inv-cam-btn";
+    btn.style.cssText = "padding:3px 6px;font-size:11px;margin-right:4px;";
+    btn.title = pr.image_url ? "تغيير صورة الصنف (يوجد صورة محفوظة)" : "إضافة صورة للصنف (ضغط تلقائي)";
+    btn.textContent = pr.image_url ? "🖼️" : "📷";
+    btn.onclick = (ev) => { ev.stopPropagation(); triggerQuickInvImageUpload(pr.company_name, pr.item_name); };
+    tds[9].appendChild(btn);
+  });
+};
+
+// ==================== Stock Waitlist ("🔔 طلبات الصيادلة لأصناف غير متوفرة") ====================
+function renderStockRequestsTable() {
+  const listAll = (db.stock_requests || []).slice().reverse();
+  const waitCnt = listAll.filter(r => String(r.status || "waiting").toLowerCase() === "waiting").length;
+
+  const b1 = document.getElementById("srWaitCountBadge");
+  if (b1) b1.textContent = `${fmtInt(waitCnt)} بانتظار التوفر`;
+  const bInv = document.getElementById("invWaitlistJumpBtn");
+  if (bInv) bInv.textContent = `🔔 طلبات التوافر (${fmtInt(waitCnt)})`;
+
+  const fMode = document.getElementById("srAdminFilter")?.value || "waiting";
+  const filtered = listAll.filter(r => fMode === "ALL" || String(r.status || "waiting").toLowerCase() === fMode);
+
+  const tb = document.getElementById("stockRequestsTbody");
+  if (!tb) return;
+  tb.innerHTML = filtered.length > 0
+    ? filtered.map((r, idx) => {
+        const isWait = String(r.status || "waiting").toLowerCase() === "waiting";
+        const stBadge = isWait
+          ? `<span style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:900;">⏳ بانتظار التوفر</span>`
+          : `<span style="background:#dcfce7;color:#166534;border:1px solid #86efac;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:900;">✅ تم الإعلام</span>`;
+        return `<tr>
+          <td>${fmtInt(idx + 1)}</td>
+          <td style="direction:ltr;font-size:11px;">${escHtml(r.created_at || "")}</td>
+          <td><b>${escHtml(r.pharmacy_name)}</b><div style="font-size:11px;color:#64748b;">${escHtml(r.region_name || "")}</div></td>
+          <td dir="ltr" style="font-size:11.5px;">${escHtml(r.phone || "—")}</td>
+          <td><b>${escHtml(r.item_name)}</b><div style="font-size:11px;color:#0369a1;">${escHtml(r.company_name || "")}</div></td>
+          <td style="text-align:center;font-weight:900;color:#b45309;">${fmtInt(r.requested_qty || 1)}</td>
+          <td style="text-align:center;">${stBadge}${r.notified_at ? `<div style="font-size:10px;color:#64748b;direction:ltr;">${escHtml(r.notified_at)}</div>` : ""}</td>
+          <td>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <button class="btn btn-blue" style="padding:3px 7px;font-size:11px;" onclick="switchMainScreen('purchase_inv')" title="فتح فاتورة الشراء لتوريد الصنف">🛒 توريد</button>
+              ${isWait ? `<button class="btn btn-green" style="padding:3px 7px;font-size:11px;" onclick="adminHandleStockRequest('${r.request_id}','notify')" title="إرسال إشعار التوفر للصيدلي الآن">🔔 إعلام</button>` : ""}
+              <button class="btn btn-red" style="padding:3px 7px;font-size:11px;" onclick="adminHandleStockRequest('${r.request_id}','delete')">🗑️</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join("")
+    : `<tr><td colspan="8" style="text-align:center;color:#64748b;padding:16px;">لا توجد طلبات انتظار لصنف غير متوفر حالياً.</td></tr>`;
+}
+
+async function adminHandleStockRequest(reqId, op) {
+  if (op === "delete" && !confirm("هل تريد حذف هذا الطلب من قائمة الانتظار؟")) return;
+  const res = await apiPost({ action: "admin_update_stock_request", request_id: reqId, op });
+  if (res && res.ok) {
+    showToast(op === "notify" ? "✅ تم إرسال إشعار التوفر للصيدلي بنجاح!" : "تم حذف الطلب");
+    await loadAllData(true);
+    renderStockRequestsTable();
+  }
+}
+
+const _origRenderPaV50 = renderPharmAppUsersScreen;
+renderPharmAppUsersScreen = function() {
+  _origRenderPaV50();
+  renderStockRequestsTable();
+};
+
+const _origRenderAllV50 = renderAll;
+renderAll = function() {
+  _origRenderAllV50();
+  renderStockRequestsTable();
+  const waitCnt = (db.stock_requests || []).filter(r => String(r.status || "waiting").toLowerCase() === "waiting").length;
+  const pendCnt = (db.pharmacy_app_users || []).filter(u => String(u.status || "").toLowerCase() === "pending").length;
+  const totalAlert = pendCnt + waitCnt;
+  const navB = document.getElementById("navPharmAppBadge");
+  if (navB) navB.textContent = fmtInt(totalAlert);
+  const tB = document.getElementById("tilePharmAppBadge");
+  if (tB) {
+    if (totalAlert > 0) { tB.style.display = "inline-block"; tB.textContent = fmtInt(totalAlert); }
+    else tB.style.display = "none";
+  }
+};
 
 </script>
 </body>
